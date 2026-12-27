@@ -12,7 +12,7 @@ import { servicio } from "@/content/servicio";
 
 export const metadata: Metadata = {
   title: "Cómo funciona el alquiler de máquina lanzapelotas de pádel",
-  description: `Reserva, te llevamos la máquina Hammer Padel a tu pista y entrenas ${alquiler.duracionTexto} por ${alquiler.precioTexto}. ${localidades.map((l) => l.nombre).join(", ")}.`,
+  description: `Reserva, te llevamos la máquina Hammer Tech Sports a tu pista y entrenas ${alquiler.duracionTexto} por ${alquiler.precioTexto}. ${localidades.map((l) => l.nombre).join(", ")}.`,
   alternates: { canonical: "/como-funciona" },
 };
 
@@ -32,7 +32,7 @@ export default function ComoFunciona() {
       <BreadcrumbJsonLd nombre="Cómo funciona" ruta="/como-funciona" />
       <PageHead kicker="Cómo funciona" titulo="Tú golpeas. Ella repite.">
         <p className="lede">
-          Alquila la máquina lanzapelotas Hammer Padel por sesiones de {alquiler.duracionTexto}: la
+          Alquila la máquina lanzapelotas Hammer Tech Sports por sesiones de {alquiler.duracionTexto}: la
           llevamos a tu pista y tú solo te preocupas de entrenar.
         </p>
       </PageHead>

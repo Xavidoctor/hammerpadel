@@ -7,7 +7,7 @@ export function ProductJsonLd({ p }: { p: Producto }) {
     "@type": "Product",
     name: p.nombre,
     description: p.descripcion,
-    brand: { "@type": "Brand", name: "Hammer Padel" },
+    brand: { "@type": "Brand", name: "Hammer Tech Sports" },
     offers: {
       "@type": "Offer",
       price: (p.precioCentimos / 100).toFixed(2),

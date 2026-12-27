@@ -16,12 +16,12 @@ export const PROTOTIPO = true;
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITIO),
   title: {
-    default: "Hammer Padel · Alquiler de máquina lanzapelotas de pádel",
-    template: "%s · Hammer Padel",
+    default: "Hammer Tech Sports · Máquina lanzapelotas de pádel y tenis",
+    template: "%s · Hammer Tech Sports",
   },
-  description: `Alquila la máquina lanzapelotas Hammer Padel por sesiones de 90 minutos en ${listaLocalidades}. También a la venta, con su recogebolas.`,
+  description: `Alquila la máquina lanzapelotas Hammer Tech Sports por sesiones de 90 minutos en ${listaLocalidades}. También a la venta, con su recogebolas.`,
   robots: PROTOTIPO ? { index: false, follow: false } : undefined,
-  openGraph: { locale: "es_ES", type: "website", siteName: "Hammer Padel" },
+  openGraph: { locale: "es_ES", type: "website", siteName: "Hammer Tech Sports" },
 };
 
 export const viewport: Viewport = {

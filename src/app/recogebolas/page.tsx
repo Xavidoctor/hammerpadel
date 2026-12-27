@@ -26,7 +26,7 @@ export default function Recogebolas() {
           className="pvideo--hero"
         />
         <div className="stack">
-          <p className="kicker">Accesorio</p>
+          <p className="kicker">Accesorio para pádel y tenis</p>
           <h1 className="display">Recogebolas Hammer</h1>
           <p className="lede">{lemas.recoger} {recogebolas.descripcion}</p>
           <Price texto={recogebolas.precioTexto} envio={envio.recogebolas} />

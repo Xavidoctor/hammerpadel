@@ -1,6 +1,6 @@
 /**
  * Datos del titular y de los textos legales.
- * [PENDIENTE] Todo lo que vale `null` falta por confirmar con Hammer Padel y se
+ * [PENDIENTE] Todo lo que vale `null` falta por confirmar con Hammer Tech Sports y se
  * muestra en la web como un marcador visible. No rellenar con datos supuestos.
  * Los textos son un BORRADOR: deben revisarse por un profesional antes de publicar.
  */
@@ -10,7 +10,7 @@ export type DatoPendiente = string | null;
 export const titular = {
   /** Nombre o razón social (persona física autónoma o sociedad). */
   razonSocial: null as DatoPendiente,
-  nombreComercial: "Hammer Padel",
+  nombreComercial: "Hammer Tech Sports",
   nif: null as DatoPendiente,
   domicilio: null as DatoPendiente,
   email: null as DatoPendiente,

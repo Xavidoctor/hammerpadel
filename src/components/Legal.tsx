@@ -8,7 +8,7 @@ export function Dato({ valor, falta }: { valor: DatoPendiente; falta: string }) 
   return <mark className="falta">[Pendiente: {falta}]</mark>;
 }
 
-/** Condición comercial que Hammer Padel aún no ha decidido. */
+/** Condición comercial que Hammer Tech Sports aún no ha decidido. */
 export function Pendiente({ children }: { children: React.ReactNode }) {
   return (
     <p className="pendiente-legal">

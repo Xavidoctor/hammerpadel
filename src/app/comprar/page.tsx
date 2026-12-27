@@ -8,8 +8,8 @@ import { ProductGallery } from "@/components/ProductGallery";
 import { alquiler, envio, maquina } from "@/content/catalogo";
 
 export const metadata: Metadata = {
-  title: "Hammer X MAX · Comprar máquina lanzapelotas de pádel",
-  description: `Máquina lanzapelotas ${maquina.nombre} de Hammer Padel para entrenar pádel de forma autónoma. ${maquina.precioTexto}.`,
+  title: "Hammer X MAX · Comprar máquina lanzapelotas de pádel y tenis",
+  description: `Máquina lanzapelotas ${maquina.nombre} de Hammer Tech Sports para entrenar pádel y tenis de forma autónoma. ${maquina.precioTexto}.`,
   alternates: { canonical: "/comprar" },
 };
 
@@ -28,7 +28,7 @@ export default function Comprar() {
           ]}
         />
         <div className="stack">
-          <p className="kicker">Máquina lanzapelotas de pádel · Hammer Padel</p>
+          <p className="kicker">Máquina lanzapelotas de pádel y tenis · Hammer Tech Sports</p>
           <h1 className="display">{maquina.nombre}</h1>
           <p className="lede">
             {maquina.descripcion} Pensada para jugadores que quieren entrenar individualmente,

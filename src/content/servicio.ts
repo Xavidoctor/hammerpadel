@@ -1,6 +1,6 @@
 /**
  * Cómo funciona el servicio de alquiler.
- * [CONFIRMADO] por Xavi (14/11/2026): Hammer Padel lleva la máquina a la pista
+ * [CONFIRMADO] por Xavi (14/11/2026): Hammer Tech Sports lleva la máquina a la pista
  * del cliente; última hora de inicio 20:30, primera 8:00; pago en efectivo en la
  * sesión mientras no haya pago online.
  * [CONFIRMADO] (14/11/2026): de lunes a domingo, antelación mínima 6 h, confirmación

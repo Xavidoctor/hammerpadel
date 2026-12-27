@@ -1,5 +1,5 @@
 /**
- * Fotografía real de producto (aportada por Hammer Padel).
+ * Fotografía real de producto (aportada por Hammer Tech Sports).
  * `claro` envuelve las fotos de fondo blanco en un panel claro para que no
  * choquen con el lienzo oscuro.
  */

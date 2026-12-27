@@ -8,7 +8,7 @@ import { ASUNTOS, contacto, enlaceWhatsapp } from "@/content/contacto";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: `Contacta con Hammer Padel: alquiler de máquina lanzapelotas en ${localidades.map((l) => l.nombre).join(", ")}, compra, clubes y soporte.`,
+  description: `Contacta con Hammer Tech Sports: alquiler de máquina lanzapelotas en ${localidades.map((l) => l.nombre).join(", ")}, compra, clubes y soporte.`,
   alternates: { canonical: "/contacto" },
 };
 
@@ -17,7 +17,7 @@ export default async function Contacto({ searchParams }: { searchParams: Promise
   // Se lee en el servidor para que el formulario funcione también sin JavaScript.
   const { asunto } = await searchParams;
   const asuntoInicial = ASUNTOS.find((a) => a.id === asunto)?.id ?? "alquiler";
-  const wa = enlaceWhatsapp("Hola, escribo desde la web de Hammer Padel.");
+  const wa = enlaceWhatsapp("Hola, escribo desde la web de Hammer Tech Sports.");
   return (
     <div className="page">
       <BreadcrumbJsonLd nombre="Contacto" ruta="/contacto" />

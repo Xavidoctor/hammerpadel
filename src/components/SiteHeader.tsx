@@ -35,7 +35,7 @@ export function SiteHeader() {
 
   return (
     <header className="bar" data-open={abierto || undefined}>
-      <Link href="/" className="bar__mark" aria-label="Hammer Padel, inicio">
+      <Link href="/" className="bar__mark" aria-label="Hammer Tech Sports, inicio">
         <Logo className="bar__logo" />
         <span>TECH SPORTS</span>
       </Link>

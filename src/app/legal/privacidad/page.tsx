@@ -5,7 +5,7 @@ import { titular } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
-  description: "Cómo trata Hammer Padel los datos personales de quienes reservan, compran o escriben.",
+  description: "Cómo trata Hammer Tech Sports los datos personales de quienes reservan, compran o escriben.",
   alternates: { canonical: "/legal/privacidad" },
 };
 
@@ -64,7 +64,7 @@ export default function Privacidad() {
         <li>Reservas y compras: mientras dure la relación y, después, durante los plazos legales de reclamación.</li>
         <li>Facturas y documentación contable: seis años (Código de Comercio) y lo que exija la normativa tributaria.</li>
       </ul>
-      <Pendiente>Confirmar con el asesor los plazos exactos de conservación que aplicará Hammer Padel.</Pendiente>
+      <Pendiente>Confirmar con el asesor los plazos exactos de conservación que aplicará Hammer Tech Sports.</Pendiente>
 
       <h2>5. A quién se comunican</h2>
       <p>
@@ -99,7 +99,7 @@ export default function Privacidad() {
       <p>
         Aplicamos medidas técnicas y organizativas adecuadas para proteger tus datos frente a pérdidas, accesos no
         autorizados o alteraciones. Los datos de pago, cuando haya pago online, los gestionará directamente la
-        pasarela de pago; Hammer Padel no verá ni guardará los datos de tu tarjeta.
+        pasarela de pago; Hammer Tech Sports no verá ni guardará los datos de tu tarjeta.
       </p>
 
       <h2>9. Cookies</h2>

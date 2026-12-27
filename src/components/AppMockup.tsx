@@ -1,7 +1,7 @@
 import { app } from "@/content/app";
 
 /**
- * Maqueta de la app HammerPadel Control en dos móviles.
+ * Maqueta de la app 2train Hammer en dos móviles.
  * ILUSTRACIÓN: no hay capturas reales todavía. Solo enseña funciones confirmadas por Xavi
  * (Bluetooth con la máquina, entrenamientos preparados para 1 a 4 personas, personalizables,
  * se preparan antes de llegar a la pista). Sin batería, velocidades ni otros datos inventados.
