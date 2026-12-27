@@ -7,7 +7,7 @@ import { alquiler, listaLocalidades, localidades } from "@/content/catalogo";
 import { rutaLocalidad } from "@/content/localidades";
 
 export const metadata: Metadata = {
-  title: "Alquiler de máquina lanzapelotas de pádel en la Marina Alta",
+  title: "Alquiler de máquina lanzapelotas de pádel y tenis en la Marina Alta",
   description: `Alquila la máquina Hammer Tech Sports por ${alquiler.resumen} en ${listaLocalidades}.`,
   alternates: { canonical: "/alquiler" },
 };
@@ -27,14 +27,14 @@ export default function Alquiler() {
       </div>
 
       <section className="page__body prose" aria-labelledby="t-local">
-        <h2 id="t-local">Alquiler de máquina de pádel por localidad</h2>
+        <h2 id="t-local">Alquiler de máquina de pádel y tenis por localidad</h2>
         <p>
           Llevamos la máquina a tu pista. Consulta cómo funciona el alquiler en cada localidad:
         </p>
         <ul className="cards">
           {localidades.map((l) => (
             <li key={l.id} className="card">
-              <h3><Link href={rutaLocalidad(l.id)}>Alquiler de máquina de pádel en {l.nombre}</Link></h3>
+              <h3><Link href={rutaLocalidad(l.id)}>Alquiler de máquina de pádel y tenis en {l.nombre}</Link></h3>
             </li>
           ))}
         </ul>

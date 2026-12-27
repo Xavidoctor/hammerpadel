@@ -42,12 +42,12 @@ export type PaginaLocalidad = {
 };
 
 const keywords: Record<LocalidadId, string> = {
-  denia: "Alquiler de máquina de pádel en Dénia",
-  ondara: "Alquiler de máquina de pádel en Ondara",
-  "la-xara": "Alquiler de máquina de pádel en La Xara",
+  denia: "Alquiler de máquina de pádel y tenis en Dénia",
+  ondara: "Alquiler de máquina de pádel y tenis en Ondara",
+  "la-xara": "Alquiler de máquina de pádel y tenis en La Xara",
   pedreguer: "Alquiler de máquina lanzapelotas en Pedreguer",
-  "el-verger": "Alquiler de máquina de pádel en El Verger",
-  "els-poblets": "Alquiler de máquina de pádel en Els Poblets",
+  "el-verger": "Alquiler de máquina de pádel y tenis en El Verger",
+  "els-poblets": "Alquiler de máquina de pádel y tenis en Els Poblets",
 };
 
 const entregaCerca = "Montamos la máquina en unos minutos y nos quedamos cerca durante toda la sesión, por si necesitas algo. Al terminar, la recogemos.";

@@ -11,7 +11,7 @@ import { app } from "@/content/app";
 import { servicio } from "@/content/servicio";
 
 export const metadata: Metadata = {
-  title: "Cómo funciona el alquiler de máquina lanzapelotas de pádel",
+  title: "Cómo funciona el alquiler de máquina lanzapelotas de pádel y tenis",
   description: `Reserva, te llevamos la máquina Hammer Tech Sports a tu pista y entrenas ${alquiler.duracionTexto} por ${alquiler.precioTexto}. ${localidades.map((l) => l.nombre).join(", ")}.`,
   alternates: { canonical: "/como-funciona" },
 };

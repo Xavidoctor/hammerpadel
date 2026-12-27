@@ -93,7 +93,7 @@ export default async function AlquilerLocalidad({ params }: Props) {
         </section>
 
         <section className="prose" aria-labelledby="t-local">
-          <h2 id="t-local">Alquiler de máquina de pádel en {p.nombre}</h2>
+          <h2 id="t-local">Alquiler de máquina de pádel y tenis en {p.nombre}</h2>
           {p.local ? (
             <>
               <h3>Zonas donde la llevamos</h3>
