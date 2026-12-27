@@ -19,7 +19,7 @@ export function SiteFooter() {
         <div className="foot__brand">
           <p className="foot__mark">
             <Logo className="foot__logo" />
-            <span className="sr-only">Hammer Padel</span>
+            <span className="sr-only">Hammer Tech Sports</span>
           </p>
           <p className="foot__lema">Tu entrenamiento. Tu ritmo. Tu pista.</p>
           <p className="foot__soft">
@@ -54,7 +54,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="foot__base">
-        <p>© {anio} Hammer Padel</p>
+        <p>© {anio} Hammer Tech Sports</p>
         <p className="foot__proto">
           Prototipo local. Sin pagos, sin reservas reales y sin especificaciones técnicas hasta
           disponer de documentación verificada.

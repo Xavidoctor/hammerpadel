@@ -16,7 +16,7 @@ export function RentalJsonLd({ p, base }: { p: PaginaLocalidad; base: string }) 
       serviceType: "Alquiler de máquina lanzapelotas de pádel",
       description: `Alquiler de la máquina lanzapelotas ${maquina.nombre} en ${p.nombre}: la llevamos a tu pista. ${alquiler.resumen}.`,
       url,
-      provider: { "@type": "Organization", name: "Hammer Padel" },
+      provider: { "@type": "Organization", name: "Hammer Tech Sports" },
       areaServed: {
         "@type": "City",
         name: p.nombre,

@@ -1,13 +1,13 @@
 /**
  * App de la máquina.
- * [CONFIRMADO] por Xavi (14/11/2026): se llama «HammerPadel Control»; es gratis, para
+ * [CONFIRMADO] por Xavi (14/11/2026): se llamaba «HammerPadel Control»; desde el 27/12/2026 se llama «2train Hammer». Es gratis, para
  * iPhone y Android, se conecta a la máquina por Bluetooth y es la forma de controlarla
  * (también en las sesiones de alquiler). Entrenamientos preparados para jugar solo y
  * para grupos de hasta 4 personas; personalizables; se preparan antes de llegar a la pista.
  * [PENDIENTE] enlaces de descarga y capturas reales.
  */
 export const app = {
-  nombre: "HammerPadel Control",
+  nombre: "2train Hammer",
   lema: "Prepara el entrenamiento en casa. En la pista, solo entrena.",
   datos: ["Gratis", "iPhone y Android", "Bluetooth"],
   plataformasTexto: "Gratis para iPhone y Android",

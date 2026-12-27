@@ -141,7 +141,7 @@ export function ContactForm({
         <label className="check" htmlFor={id("p")}>
           <input id={id("p")} type="checkbox" name="privacidad" value="si" required defaultChecked={v.privacidad === "si"} {...a11y("privacidad")} />
           <span>
-            Acepto que Hammer Padel use estos datos solo para responder a mi consulta (
+            Acepto que Hammer Tech Sports use estos datos solo para responder a mi consulta (
             <Link href="/legal/privacidad">privacidad</Link>).
           </span>
         </label>

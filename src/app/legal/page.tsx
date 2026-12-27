@@ -5,7 +5,7 @@ import { documentosLegales } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Información legal",
-  description: "Aviso legal, privacidad, cookies y condiciones de alquiler y de venta de Hammer Padel.",
+  description: "Aviso legal, privacidad, cookies y condiciones de alquiler y de venta de Hammer Tech Sports.",
   alternates: { canonical: "/legal" },
 };
 

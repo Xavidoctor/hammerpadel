@@ -9,7 +9,7 @@ import { faqAlquiler, faqProducto } from "@/content/faq";
 export const metadata: Metadata = {
   title: "Soporte: preguntas frecuentes, garantía y manuales",
   description:
-    "Preguntas frecuentes sobre el alquiler y la compra de la máquina lanzapelotas Hammer Padel, garantía, manuales y asistencia.",
+    "Preguntas frecuentes sobre el alquiler y la compra de la máquina lanzapelotas Hammer Tech Sports, garantía, manuales y asistencia.",
   alternates: { canonical: "/soporte" },
 };
 

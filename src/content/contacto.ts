@@ -1,5 +1,5 @@
 /**
- * Datos de contacto públicos de Hammer Padel.
+ * Datos de contacto públicos de Hammer Tech Sports.
  * [PENDIENTE] Xavi debe confirmar qué email y qué número se publican.
  * Mientras valgan null, la web no muestra ningún dato inventado.
  *

@@ -1,4 +1,4 @@
-/** Logotipo Hammer (vectorizado a partir del original aportado por Hammer Padel). */
+/** Logotipo Hammer (vectorizado a partir del original aportado por Hammer Tech Sports). */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <svg className={`logo ${className}`} viewBox="0 0 3455 1033" aria-hidden="true" focusable="false">

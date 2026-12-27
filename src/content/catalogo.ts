@@ -1,6 +1,6 @@
 /**
  * Fuente única de precios y datos comerciales del prototipo.
- * [CONFIRMADO] por Hammer Padel: precios y localidades de alquiler.
+ * [CONFIRMADO] por Hammer Tech Sports: precios y localidades de alquiler.
  * [CONFIRMADO] 14/11/2026: precios con IVA incluido; envío de la máquina incluido;
  * recogebolas 6,99 € de envío por 1 unidad, gratis desde 2; devoluciones con envío a cargo del cliente.
  * Nada de especificaciones técnicas: están pendientes de documentación oficial.
@@ -28,7 +28,7 @@ export const maquina: Producto = {
   id: "maquina",
   /** [CONFIRMADO] 14/11/2026: el modelo se llama Hammer X MAX. */
   nombre: "Hammer X MAX",
-  descripcion: "Máquina lanzapelotas para entrenar pádel de forma autónoma.",
+  descripcion: "Máquina lanzapelotas para entrenar pádel y tenis de forma autónoma.",
   precioCentimos: 249900,
   precioTexto: "2.499 €",
   ruta: "/comprar",
@@ -37,7 +37,7 @@ export const maquina: Producto = {
 export const recogebolas: Producto = {
   id: "recogebolas",
   nombre: "Recogebolas Hammer",
-  descripcion: "Accesorio para recoger pelotas de forma cómoda y rápida.",
+  descripcion: "Accesorio para recoger pelotas de pádel y tenis de forma cómoda y rápida.",
   precioCentimos: 7500,
   precioTexto: "75 €",
   ruta: "/recogebolas",

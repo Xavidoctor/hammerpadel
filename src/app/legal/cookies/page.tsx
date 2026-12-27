@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/Legal";
 
 export const metadata: Metadata = {
   title: "Política de cookies",
-  description: "Qué guarda la web de Hammer Padel en tu navegador. Hoy no usamos cookies de analítica ni de publicidad.",
+  description: "Qué guarda la web de Hammer Tech Sports en tu navegador. Hoy no usamos cookies de analítica ni de publicidad.",
   alternates: { canonical: "/legal/cookies" },
 };
 

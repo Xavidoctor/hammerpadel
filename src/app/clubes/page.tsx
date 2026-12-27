@@ -9,8 +9,8 @@ import { alquiler, localidades, maquina, recogebolas } from "@/content/catalogo"
 import { servicio } from "@/content/servicio";
 
 export const metadata: Metadata = {
-  title: "Máquina lanzapelotas para clubes, academias y entrenadores de pádel",
-  description: `Hammer Padel para clubes, academias y entrenadores: alquiler por sesiones en la Marina Alta (${alquiler.resumen}) y compra de la máquina.`,
+  title: "Máquina lanzapelotas para clubes, academias y entrenadores de pádel y tenis",
+  description: `Hammer Tech Sports para clubes, academias y entrenadores: alquiler por sesiones en la Marina Alta (${alquiler.resumen}) y compra de la máquina.`,
   alternates: { canonical: "/clubes" },
 };
 

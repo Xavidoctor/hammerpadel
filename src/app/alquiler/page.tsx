@@ -8,14 +8,14 @@ import { rutaLocalidad } from "@/content/localidades";
 
 export const metadata: Metadata = {
   title: "Alquiler de máquina lanzapelotas de pádel en la Marina Alta",
-  description: `Alquila la máquina Hammer Padel por ${alquiler.resumen} en ${listaLocalidades}.`,
+  description: `Alquila la máquina Hammer Tech Sports por ${alquiler.resumen} en ${listaLocalidades}.`,
   alternates: { canonical: "/alquiler" },
 };
 
 export default function Alquiler() {
   return (
     <div className="page">
-      <PageHead kicker="Alquiler" titulo="Alquila Hammer Padel">
+      <PageHead kicker="Alquiler" titulo="Alquila Hammer Tech Sports">
         <Price texto={alquiler.precioTexto} sufijo={`/ ${alquiler.duracionTexto} · ${alquiler.pelotasTexto}`} />
         <p className="lede">
           Entrena sin comprar la máquina, o pruébala antes de decidir. Disponible inicialmente en{" "}
@@ -48,7 +48,7 @@ export default function Alquiler() {
           <li>Te llevamos la máquina a clubes, urbanizaciones y pistas privadas.</li>
           <li>Incluye un recogebolas para recoger más rápido y aprovechar el entrenamiento. {alquiler.recogebolasExtraFrase}.</li>
           <li>Pelotas perdidas: 1 € por pelota.</li>
-          <li>La máquina se controla desde el móvil con la app gratuita HammerPadel Control (iPhone y Android, por Bluetooth): descárgala antes de la sesión.</li>
+          <li>La máquina se controla desde el móvil con la app gratuita 2train Hammer (iPhone y Android, por Bluetooth): descárgala antes de la sesión.</li>
         </ul>
         <p className="pending">
           Cancelaciones, reprogramaciones, fianza y responsabilidad por daños: pendientes de aprobación.

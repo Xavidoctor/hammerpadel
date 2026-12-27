@@ -1,8 +1,8 @@
 /**
  * Contenido de las páginas locales de alquiler (/alquiler/[localidad]).
  *
- * [CONFIRMADO] por Hammer Padel (2026-11-14): el alquiler se hace en la pista
- * del cliente (Hammer Padel lleva la máquina), 32 € / 90 min con 60 pelotas, reservas con
+ * [CONFIRMADO] por Hammer Tech Sports (2026-11-14): el alquiler se hace en la pista
+ * del cliente (Hammer Tech Sports lleva la máquina), 32 € / 90 min con 60 pelotas, reservas con
  * inicio entre las 8:00 y las 20:30, de lunes a domingo, con 6 h de antelación
  * mínima, confirmadas a mano por el equipo, solo desde la web; se atienden
  * urbanizaciones y pistas privadas; 1 € por pelota perdida; al principio, pago
@@ -65,7 +65,7 @@ const entregas: Record<LocalidadId, string> = {
   "els-poblets": entregaSegun,
 };
 
-/** Datos locales verificados. Vacío hasta que Hammer Padel los facilite. */
+/** Datos locales verificados. Vacío hasta que Hammer Tech Sports los facilite. */
 const datosLocales: Partial<Record<LocalidadId, DatosLocales>> = {};
 
 export const paginasLocalidad: PaginaLocalidad[] = localidades.map((l) => ({
@@ -91,7 +91,7 @@ export const rutaLocalidad = (id: LocalidadId) => `/alquiler/${id}`;
 /** Horario confirmado: primera y última hora de inicio de una reserva. */
 export const horarioAlquiler = { primeraReserva: "8:00", ultimaReserva: "20:30" } as const;
 
-/** Condiciones confirmadas por Hammer Padel (2026-11-14). */
+/** Condiciones confirmadas por Hammer Tech Sports (2026-11-14). */
 export const condicionesAlquiler = {
   dias: "De lunes a domingo",
   antelacionHoras: 6,

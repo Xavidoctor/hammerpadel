@@ -6,7 +6,7 @@ import { titular } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Condiciones de venta",
-  description: "Condiciones de compra de la máquina lanzapelotas Hammer Padel y del recogebolas Hammer.",
+  description: "Condiciones de compra de la máquina lanzapelotas Hammer Tech Sports y del recogebolas Hammer.",
   alternates: { canonical: "/legal/condiciones-venta" },
 };
 
@@ -14,7 +14,7 @@ export default function CondicionesVenta() {
   return (
     <LegalPage titulo="Condiciones de venta" ruta="/legal/condiciones-venta">
       <p>
-        Estas condiciones regulan la compra de productos Hammer Padel a{" "}
+        Estas condiciones regulan la compra de productos Hammer Tech Sports a{" "}
         <Dato valor={titular.razonSocial} falta="nombre o razón social" />, con NIF{" "}
         <Dato valor={titular.nif} falta="NIF" /> y domicilio en <Dato valor={titular.domicilio} falta="dirección completa" />.
       </p>
@@ -32,14 +32,14 @@ export default function CondicionesVenta() {
       <h2>2. Cómo comprar</h2>
       <p>
         De momento la compra no se hace online: solicitas el producto desde la{" "}
-        <Link href="/contacto?asunto=compra-maquina">página de contacto</Link> y Hammer Padel te confirma por escrito el
+        <Link href="/contacto?asunto=compra-maquina">página de contacto</Link> y Hammer Tech Sports te confirma por escrito el
         pedido, el precio final, la forma de pago y la entrega antes de que pagues nada.
       </p>
       <Pendiente>Formas de pago aceptadas y si habrá financiación.</Pendiente>
 
       <h2>3. Envío y entrega</h2>
       <ul>
-        <li>Máquina Hammer Padel: el envío está incluido en el precio.</li>
+        <li>Máquina Hammer Tech Sports: el envío está incluido en el precio.</li>
         <li>Recogebolas Hammer: 6,99 € de envío si compras uno; envío gratis a partir de dos unidades.</li>
       </ul>
       <Pendiente>Zonas de envío, plazos, transportista y qué hacer si el producto llega dañado.</Pendiente>

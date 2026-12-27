@@ -61,7 +61,7 @@ export function validar(f: FormData): Validacion {
 }
 
 export function asuntoCorreo(m: Mensaje) {
-  return `[Web Hammer Padel] ${textoAsunto(m.asunto)} · ${m.nombre}`.slice(0, 160);
+  return `[Web Hammer Tech Sports] ${textoAsunto(m.asunto)} · ${m.nombre}`.slice(0, 160);
 }
 
 export function cuerpoCorreo(m: Mensaje) {

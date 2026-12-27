@@ -23,7 +23,7 @@ const recoger = (f: FormData) =>
 
 /**
  * Envío gratuito, sin contratar servicios: el servidor de la web manda el
- * mensaje por SMTP con una cuenta de correo que Hammer Padel ya tiene
+ * mensaje por SMTP con una cuenta de correo que Hammer Tech Sports ya tiene
  * (p. ej. Gmail con una «contraseña de aplicación»). Variables de entorno:
  *   CONTACTO_SMTP_USER   cuenta que envía (p. ej. la de Gmail)
  *   CONTACTO_SMTP_PASS   contraseña de aplicación de esa cuenta
@@ -74,7 +74,7 @@ async function procesar(f: FormData): Promise<EstadoContacto> {
       auth: { user: usuario, pass: clave },
     });
     await transporte.sendMail({
-      from: { name: "Web Hammer Padel", address: usuario },
+      from: { name: "Web Hammer Tech Sports", address: usuario },
       to: destino,
       replyTo: { name: v.datos.nombre, address: v.datos.email },
       subject: asuntoCorreo(v.datos),

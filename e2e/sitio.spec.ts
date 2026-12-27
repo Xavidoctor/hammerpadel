@@ -326,7 +326,7 @@ test.describe("formulario de contacto", () => {
     await page.getByLabel("Nombre").fill("Ana");
     await page.getByLabel("Email").fill("ana@correo.com");
     await page.getByLabel("Mensaje").fill("Quiero reservar una sesión el sábado.");
-    await page.getByLabel(/Acepto que Hammer Padel/).check();
+    await page.getByLabel(/Acepto que Hammer Tech Sports/).check();
     await page.getByRole("button", { name: "Enviar mensaje" }).click();
     await expect(page.getByRole("status")).toContainText(/no se ha enviado|Abrir mi correo/);
     await expect(page.getByText("Mensaje enviado")).toHaveCount(0);

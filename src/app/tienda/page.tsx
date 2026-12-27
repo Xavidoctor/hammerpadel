@@ -31,7 +31,7 @@ export default function Tienda() {
                 {/* eslint-disable-next-line @next/next/no-img-element -- export estático, imagen ya optimizada */}
                 <img src={p.foto.src} alt={p.foto.alt} width={p.foto.ancho} height={p.foto.alto} loading="eager" decoding="async" />
                 <span className="propio__texto">
-                  <span className="art__marca">Hammer Padel</span>
+                  <span className="art__marca">Hammer Tech Sports</span>
                   <span className="propio__nombre">{p.nombre}</span>
                   <span className="hint">{p.resumen}</span>
                   <span className="art__precio">{p.precioTexto}</span>

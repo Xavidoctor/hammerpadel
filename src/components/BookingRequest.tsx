@@ -123,7 +123,7 @@ export function BookingRequest() {
           confirmarla</strong> antes de la sesión.
         </p>
         <p>
-          Antes de la sesión, descarga en tu móvil la app gratuita <strong>HammerPadel Control</strong>{" "}
+          Antes de la sesión, descarga en tu móvil la app gratuita <strong>2train Hammer</strong>{" "}
           (iPhone y Android): con ella controlas la máquina por Bluetooth.
         </p>
       </div>

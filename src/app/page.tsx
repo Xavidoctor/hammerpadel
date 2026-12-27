@@ -40,7 +40,7 @@ export default function Inicio() {
           {medios.foto && !medios.video ? (
             <div className="pista__frame">
               <img className="pista__layer pista__foto" src={medios.foto} width={2200} height={1238}
-                alt="Máquina Hammer Padel en una pista de pádel azul" fetchPriority="high" />
+                alt="Máquina Hammer Tech Sports en una pista de pádel azul" fetchPriority="high" />
               {medios.luces.map((src, n) => (
                 <img key={src} className="pista__layer pista__luz" src={src} alt="" aria-hidden="true"
                   style={{ ["--n" as string]: n }} />
@@ -90,12 +90,12 @@ export default function Inicio() {
           <div className="sc-scrim sc-scrim--lead only-wide" aria-hidden="true" />
           {medios.fotoIncluyeMaquina ? null : (
             <div className="pista__product">
-              <ProductSlot producto="Máquina Hammer Padel" variante="pista" />
+              <ProductSlot producto="Máquina Hammer Tech Sports" variante="pista" />
             </div>
           )}
           <div className="pista__copy" data-sc-cue="0 1 0 0">
             <h1 id="t-hero" className="hero-title">
-              <span className="hero-title__brand">Hammer Padel</span>
+              <span className="hero-title__brand">Hammer Tech Sports</span>
               <span className="hero-title__claim">Tu entrenamiento. Tu ritmo. Tu pista.</span>
             </h1>
             <p className="hero-sub">
@@ -268,16 +268,16 @@ export default function Inicio() {
       {/* Resumen indexable, útil también sin animación */}
       <section className="flow flow--about" aria-labelledby="t-about">
         <div className="wrap about">
-          <h2 id="t-about" className="display display--sm">Qué es Hammer Padel</h2>
+          <h2 id="t-about" className="display display--sm">Qué es Hammer Tech Sports</h2>
           <div className="about__cols">
             <p>
-              Hammer Padel alquila una máquina lanzapelotas para entrenar pádel de forma autónoma:
+              Hammer Tech Sports alquila una máquina lanzapelotas para entrenar pádel y tenis de forma autónoma:
               repetir golpes, trabajar situaciones de juego y aprovechar mejor el tiempo en pista.
               El alquiler de máquina de pádel está disponible en {listaLocalidades}{" "}
               por {alquiler.resumen}.
             </p>
             <p>
-              Si prefieres tenerla siempre, puedes comprar la máquina de entrenamiento de pádel por{" "}
+              Si prefieres tenerla siempre, puedes comprar la máquina de entrenamiento de pádel y tenis por{" "}
               {maquina.precioTexto} y el recogebolas Hammer por {recogebolas.precioTexto}.
             </p>
           </div>

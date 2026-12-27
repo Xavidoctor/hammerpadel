@@ -5,7 +5,7 @@ import { titular } from "@/content/legal";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
-  description: "Datos del titular de la web de Hammer Padel y condiciones de uso.",
+  description: "Datos del titular de la web de Hammer Tech Sports y condiciones de uso.",
   alternates: { canonical: "/legal/aviso-legal" },
 };
 
@@ -31,8 +31,8 @@ export default function AvisoLegal() {
 
       <h2>2. Objeto</h2>
       <p>
-        Esta web presenta los productos y servicios de Hammer Padel: el alquiler de máquinas lanzapelotas de pádel
-        por sesiones y la venta de la máquina Hammer Padel y del recogebolas Hammer. Las condiciones de cada
+        Esta web presenta los productos y servicios de Hammer Tech Sports: el alquiler de máquinas lanzapelotas de pádel
+        por sesiones y la venta de la máquina Hammer Tech Sports y del recogebolas Hammer. Las condiciones de cada
         servicio están en las <Link href="/legal/condiciones-alquiler">condiciones de alquiler</Link> y en las{" "}
         <Link href="/legal/condiciones-venta">condiciones de venta</Link>.
       </p>
@@ -46,21 +46,21 @@ export default function AvisoLegal() {
 
       <h2>4. Propiedad intelectual e industrial</h2>
       <p>
-        La marca y el logotipo Hammer Padel, los textos, fotografías, vídeos, diseños y el código de esta web
+        La marca y el logotipo Hammer Tech Sports, los textos, fotografías, vídeos, diseños y el código de esta web
         pertenecen a su titular o se usan con permiso de sus autores. No se pueden reproducir, distribuir ni
         transformar sin autorización expresa, salvo para uso personal y privado.
       </p>
 
       <h2>5. Responsabilidad</h2>
       <p>
-        Hammer Padel procura que la información publicada sea correcta y esté actualizada, pero puede contener
-        errores puntuales que se corregirán en cuanto se detecten. Hammer Padel no responde de interrupciones
+        Hammer Tech Sports procura que la información publicada sea correcta y esté actualizada, pero puede contener
+        errores puntuales que se corregirán en cuanto se detecten. Hammer Tech Sports no responde de interrupciones
         del servicio ajenas a su control ni del uso indebido de la web por parte de terceros.
       </p>
 
       <h2>6. Enlaces</h2>
       <p>
-        Si la web enlaza a sitios de terceros, Hammer Padel no controla ni responde de su contenido. Retiraremos
+        Si la web enlaza a sitios de terceros, Hammer Tech Sports no controla ni responde de su contenido. Retiraremos
         cualquier enlace en cuanto tengamos conocimiento de que lleva a contenidos ilícitos.
       </p>
 
