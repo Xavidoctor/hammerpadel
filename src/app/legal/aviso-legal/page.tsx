@@ -31,7 +31,7 @@ export default function AvisoLegal() {
 
       <h2>2. Objeto</h2>
       <p>
-        Esta web presenta los productos y servicios de Hammer Tech Sports: el alquiler de máquinas lanzapelotas de pádel
+        Esta web presenta los productos y servicios de Hammer Tech Sports: el alquiler de máquinas lanzapelotas de pádel y tenis
         por sesiones y la venta de la máquina Hammer Tech Sports y del recogebolas Hammer. Las condiciones de cada
         servicio están en las <Link href="/legal/condiciones-alquiler">condiciones de alquiler</Link> y en las{" "}
         <Link href="/legal/condiciones-venta">condiciones de venta</Link>.

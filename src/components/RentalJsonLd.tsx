@@ -13,7 +13,7 @@ export function RentalJsonLd({ p, base }: { p: PaginaLocalidad; base: string }) 
       "@context": "https://schema.org",
       "@type": "Service",
       name: p.keyword,
-      serviceType: "Alquiler de máquina lanzapelotas de pádel",
+      serviceType: "Alquiler de máquina lanzapelotas de pádel y tenis",
       description: `Alquiler de la máquina lanzapelotas ${maquina.nombre} en ${p.nombre}: la llevamos a tu pista. ${alquiler.resumen}.`,
       url,
       provider: { "@type": "Organization", name: "Hammer Tech Sports" },

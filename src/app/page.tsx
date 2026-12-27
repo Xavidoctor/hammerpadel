@@ -183,7 +183,7 @@ export default function Inicio() {
           <div className="sc-scrim sc-scrim--lead" aria-hidden="true" />
           <div className="rent__intro" data-sc-cue="0 0.4 0 0.15">
             <p className="kicker">Alquiler en la Marina Alta</p>
-            <h2 id="t-rent" className="display display--md">Elige tu pueblo. Te la llevamos a tu pista.</h2>
+            <h2 id="t-rent" className="display display--md">Elige tu pista. Nosotros te llevamos la máquina.</h2>
             <ul className="rent__towns" aria-label="Disponible inicialmente en">
               {localidades.map((l) => <li key={l.id}>{l.nombre}</li>)}
             </ul>
@@ -273,7 +273,7 @@ export default function Inicio() {
             <p>
               Hammer Tech Sports alquila una máquina lanzapelotas para entrenar pádel y tenis de forma autónoma:
               repetir golpes, trabajar situaciones de juego y aprovechar mejor el tiempo en pista.
-              El alquiler de máquina de pádel está disponible en {listaLocalidades}{" "}
+              El alquiler de máquina de pádel y tenis está disponible en {listaLocalidades}{" "}
               por {alquiler.resumen}.
             </p>
             <p>

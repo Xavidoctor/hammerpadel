@@ -280,7 +280,7 @@ test.describe("alquiler por localidad", () => {
   test("/alquiler enlaza a todas las localidades", async ({ page }) => {
     await page.goto("/alquiler");
     for (const nombre of ["Dénia", "Ondara", "La Xara", "Pedreguer", "El Verger", "Els Poblets"]) {
-      await expect(page.getByRole("link", { name: `Alquiler de máquina de pádel en ${nombre}` })).toBeVisible();
+      await expect(page.getByRole("link", { name: `Alquiler de máquina de pádel y tenis en ${nombre}` })).toBeVisible();
     }
   });
 });
