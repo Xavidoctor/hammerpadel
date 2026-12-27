@@ -19,6 +19,7 @@ export const ASUNTOS = [
   { id: "alquiler", texto: "Alquiler de máquina" },
   { id: "compra-maquina", texto: "Comprar la máquina Hammer X MAX" },
   { id: "compra-recogebolas", texto: "Comprar el recogebolas" },
+  { id: "tienda", texto: "Pedido de la tienda" },
   { id: "clubes", texto: "Clubes, academias y entrenadores" },
   { id: "soporte", texto: "Soporte" },
   { id: "otro", texto: "Otro" },

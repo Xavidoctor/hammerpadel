@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navegacion } from "@/content/catalogo";
 import { Logo } from "./Logo";
+import { CestaEnlace } from "./tienda/CestaEnlace";
 
 export function SiteHeader() {
   const [abierto, setAbierto] = useState(false);
@@ -42,13 +43,14 @@ export function SiteHeader() {
         <ul>
           {navegacion.map((n) => (
             <li key={n.href}>
-              <Link href={n.href} onClick={() => setAbierto(false)} aria-current={ruta === n.href ? "page" : undefined}>
+              <Link href={n.href} onClick={() => setAbierto(false)} aria-current={ruta === n.href || (n.href === "/tienda" && ruta.startsWith("/tienda/")) ? "page" : undefined}>
                 {n.texto}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
+      <CestaEnlace />
       <Link href="/alquiler" className="bar__cta">Reservar</Link>
       <button
         type="button"

@@ -1,0 +1,2178 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-27",
+  "moneda": "EUR",
+  "ivaIncluido": true,
+  "muestra": true,
+  "avisoMuestra": "Catálogo de muestra: los artículos y precios son orientativos y las imágenes no son las fotos oficiales. Los pedidos online se activarán cuando la tienda abra.",
+  "envio": {
+    "costeCentimos": 495,
+    "gratisDesdeCentimos": 6000,
+    "texto": "Envío 4,95 €. Gratis desde 60 €.",
+    "propuesta": true
+  },
+  "categorias": [
+    {
+      "id": "palas",
+      "nombre": "Palas de pádel"
+    },
+    {
+      "id": "raquetas",
+      "nombre": "Raquetas de tenis"
+    },
+    {
+      "id": "pelotas",
+      "nombre": "Pelotas"
+    },
+    {
+      "id": "bolsas",
+      "nombre": "Paleteros y mochilas"
+    },
+    {
+      "id": "accesorios",
+      "nombre": "Accesorios"
+    },
+    {
+      "id": "textil",
+      "nombre": "Textil"
+    }
+  ],
+  "deportes": [
+    {
+      "id": "padel",
+      "nombre": "Pádel"
+    },
+    {
+      "id": "tenis",
+      "nombre": "Tenis"
+    }
+  ],
+  "propios": [
+    {
+      "id": "maquina",
+      "nombre": "Hammer X MAX",
+      "resumen": "Máquina lanzapelotas para entrenar pádel de forma autónoma.",
+      "precioCentimos": 249900,
+      "precioTexto": "2.499 €",
+      "ruta": "/comprar",
+      "foto": {
+        "src": "/medios/maquina/maquina.webp",
+        "ancho": 888,
+        "alto": 1156,
+        "alt": "Máquina lanzapelotas Hammer X MAX"
+      }
+    },
+    {
+      "id": "recogebolas",
+      "nombre": "Recogebolas Hammer",
+      "resumen": "Accesorio para recoger pelotas de forma cómoda y rápida.",
+      "precioCentimos": 7500,
+      "precioTexto": "75 €",
+      "ruta": "/recogebolas",
+      "foto": {
+        "src": "/medios/recogebolas/completo.webp",
+        "ancho": 898,
+        "alto": 1123,
+        "alt": "Recogebolas Hammer"
+      }
+    }
+  ],
+  "productos": [
+    {
+      "id": "bullpadel-vertex-05-2027",
+      "marca": "Bullpadel",
+      "nombre": "Bullpadel Vertex 05 2027",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 29995,
+      "precioTexto": "299,95 €",
+      "resumen": "La pala de potencia de Juan Tello: forma de diamante y caras de carbono 12K.",
+      "descripcion": [
+        "La Vertex es una de las líneas de ataque más conocidas de Bullpadel. La forma de diamante sube el punto dulce y da salida de bola en remates y bandejas.",
+        "Para jugadores de nivel avanzado que juegan en el lado del revés y buscan cerrar los puntos."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Diamante"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "365-375 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Xtend Carbon 12K"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "MultiEVA"
+        },
+        {
+          "nombre": "Balance",
+          "valor": "Medio"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Novedad",
+        "Potencia"
+      ],
+      "destacado": true,
+      "fotos": [
+        {
+          "src": "/tienda/img/bullpadel-vertex-05-2027-a.webp",
+          "miniatura": "/tienda/img/bullpadel-vertex-05-2027-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Vertex 05 2027, negra con detalles rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/bullpadel-vertex-05-2027-b.webp",
+          "miniatura": "/tienda/img/bullpadel-vertex-05-2027-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Vertex 05 2027, negra con detalles rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "bullpadel-hack-05-2027",
+      "marca": "Bullpadel",
+      "nombre": "Bullpadel Hack 05 2027",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 28495,
+      "precioTexto": "284,95 €",
+      "resumen": "La pala de Paquito Navarro, con caras Tricarbon 18K para un juego explosivo.",
+      "descripcion": [
+        "La Hack 05 mantiene la forma de diamante de la línea y apuesta por un tacto rígido y una pegada contundente.",
+        "Pensada para jugadores avanzados con buena técnica que buscan la máxima potencia."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Diamante"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "365-375 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Tricarbon 18K"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "MultiEVA"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Novedad",
+        "Potencia"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/bullpadel-hack-05-2027-a.webp",
+          "miniatura": "/tienda/img/bullpadel-hack-05-2027-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Hack 05 2027, negra con detalles naranjas y amarillos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/bullpadel-hack-05-2027-b.webp",
+          "miniatura": "/tienda/img/bullpadel-hack-05-2027-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Hack 05 2027, negra con detalles naranjas y amarillos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "bullpadel-neuron-02-2027",
+      "marca": "Bullpadel",
+      "nombre": "Bullpadel Neuron 02 2027",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 31495,
+      "precioTexto": "314,95 €",
+      "resumen": "La pala de Fede Chingotto: lágrima polivalente con caras de carbono 3K.",
+      "descripcion": [
+        "Forma de lágrima y balance medio para un juego completo: control en defensa y salida de bola cuando toca atacar.",
+        "Una buena elección para jugadores avanzados que valoran la manejabilidad."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Lágrima"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "365-375 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "X-Tend Carbon 3K"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "MultiEVA"
+        },
+        {
+          "nombre": "Balance",
+          "valor": "Medio"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Novedad",
+        "Polivalente"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/bullpadel-neuron-02-2027-a.webp",
+          "miniatura": "/tienda/img/bullpadel-neuron-02-2027-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Neuron 02 2027, blanca con detalles turquesa",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/bullpadel-neuron-02-2027-b.webp",
+          "miniatura": "/tienda/img/bullpadel-neuron-02-2027-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Neuron 02 2027, blanca con detalles turquesa, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nox-at10-genius-18k-2026",
+      "marca": "Nox",
+      "nombre": "Nox AT10 Genius 18K Alum 2026",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 24995,
+      "precioTexto": "249,95 €",
+      "resumen": "La pala de Agustín Tapia: lágrima con carbono 18K aluminizado.",
+      "descripcion": [
+        "La AT10 Genius es la referencia de Nox para jugadores completos: forma de lágrima, mucho control y potencia cuando se necesita.",
+        "Caras de carbono 18K aluminizado y núcleo de goma EVA negra de alta densidad."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Lágrima"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "360-375 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Carbono 18K aluminizado"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "MLD Black EVA"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Polivalente"
+      ],
+      "destacado": true,
+      "fotos": [
+        {
+          "src": "/tienda/img/nox-at10-genius-18k-2026-a.webp",
+          "miniatura": "/tienda/img/nox-at10-genius-18k-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Nox AT10 Genius 18K Alum 2026, negra con detalles dorados",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nox-at10-genius-18k-2026-b.webp",
+          "miniatura": "/tienda/img/nox-at10-genius-18k-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Nox AT10 Genius 18K Alum 2026, negra con detalles dorados, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nox-at10-genius-attack-18k-2026",
+      "marca": "Nox",
+      "nombre": "Nox AT10 Genius Attack 18K Alum 2026",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 23495,
+      "precioTexto": "234,95 €",
+      "resumen": "La versión de ataque de la AT10: forma de diamante y balance alto.",
+      "descripcion": [
+        "Misma tecnología que la AT10 Genius en forma de diamante, con el peso desplazado hacia la cabeza para ganar pegada.",
+        "Para jugadores avanzados de perfil ofensivo."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Diamante"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "360-375 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Carbono 18K aluminizado"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "MLD Black EVA"
+        },
+        {
+          "nombre": "Balance",
+          "valor": "Alto"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Potencia"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nox-at10-genius-attack-18k-2026-a.webp",
+          "miniatura": "/tienda/img/nox-at10-genius-attack-18k-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Nox AT10 Genius Attack 18K Alum 2026, negra con detalles dorados y rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nox-at10-genius-attack-18k-2026-b.webp",
+          "miniatura": "/tienda/img/nox-at10-genius-attack-18k-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Nox AT10 Genius Attack 18K Alum 2026, negra con detalles dorados y rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "adidas-metalbone-hrd-plus-2026",
+      "marca": "Adidas",
+      "nombre": "Adidas Metalbone HRD+ 2026",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 24995,
+      "precioTexto": "249,95 €",
+      "resumen": "La pala de Ale Galán en su versión más rígida, con goma EVA High Memory.",
+      "descripcion": [
+        "La Metalbone HRD+ es la variante dura de la Metalbone: más rigidez y más potencia en los golpes planos y el remate.",
+        "Caras de carbono aluminizado 16K y balance alto."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Diamante"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "345-360 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Carbono aluminizado 16K"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "EVA High Memory"
+        },
+        {
+          "nombre": "Balance",
+          "valor": "Alto"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Potencia"
+      ],
+      "destacado": true,
+      "fotos": [
+        {
+          "src": "/tienda/img/adidas-metalbone-hrd-plus-2026-a.webp",
+          "miniatura": "/tienda/img/adidas-metalbone-hrd-plus-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Adidas Metalbone HRD+ 2026, gris y negra con detalles rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/adidas-metalbone-hrd-plus-2026-b.webp",
+          "miniatura": "/tienda/img/adidas-metalbone-hrd-plus-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Adidas Metalbone HRD+ 2026, gris y negra con detalles rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "adidas-metalbone-2026",
+      "marca": "Adidas",
+      "nombre": "Adidas Metalbone 2026",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 18995,
+      "precioTexto": "189,95 €",
+      "resumen": "Pala de diamante con peso ajustable y carbono aluminizado 16K.",
+      "descripcion": [
+        "La Metalbone permite ajustar el peso y el balance según tu juego.",
+        "Núcleo EVA Soft Performance para un tacto algo más blando que la versión HRD+."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Diamante"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Carbono aluminizado 16K"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "EVA Soft Performance"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "Ajustable"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Potencia"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/adidas-metalbone-2026-a.webp",
+          "miniatura": "/tienda/img/adidas-metalbone-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Adidas Metalbone 2026, negra con detalles grises y amarillos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/adidas-metalbone-2026-b.webp",
+          "miniatura": "/tienda/img/adidas-metalbone-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Adidas Metalbone 2026, negra con detalles grises y amarillos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "kombat-fuji-2026",
+      "marca": "Kombat",
+      "nombre": "Kombat Fuji 2026",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 19795,
+      "precioTexto": "197,95 €",
+      "resumen": "La pala de Manu Martín: lágrima con carbono aluminizado 18K.",
+      "descripcion": [
+        "Forma de lágrima para combinar control y potencia, con caras de carbono aluminizado 18K.",
+        "Una alternativa con mucha calidad a las marcas más conocidas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Lágrima"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "Carbono aluminizado 18K"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Polivalente"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/kombat-fuji-2026-a.webp",
+          "miniatura": "/tienda/img/kombat-fuji-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Kombat Fuji 2026, blanca con detalles rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/kombat-fuji-2026-b.webp",
+          "miniatura": "/tienda/img/kombat-fuji-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Kombat Fuji 2026, blanca con detalles rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "starvie-raptor-2026-plus",
+      "marca": "StarVie",
+      "nombre": "StarVie Raptor 2026 Plus",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 14995,
+      "precioTexto": "149,95 €",
+      "resumen": "Pala redonda de control con carbono 3D, cómoda y manejable.",
+      "descripcion": [
+        "La Raptor es la pala redonda de StarVie: punto dulce amplio y mucho control para construir el punto desde el fondo.",
+        "Buena opción para quien da el salto a una pala de carbono sin perder comodidad."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Redonda"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "350-365 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "3D Carbon"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "M-EVA Balance"
+        },
+        {
+          "nombre": "Balance",
+          "valor": "Medio"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Intermedio y avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Control"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/starvie-raptor-2026-plus-a.webp",
+          "miniatura": "/tienda/img/starvie-raptor-2026-plus-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de StarVie Raptor 2026 Plus, azul con detalles celestes",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/starvie-raptor-2026-plus-b.webp",
+          "miniatura": "/tienda/img/starvie-raptor-2026-plus-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de StarVie Raptor 2026 Plus, azul con detalles celestes, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "starvie-black-titan-2027",
+      "marca": "StarVie",
+      "nombre": "StarVie Black Titan 2027",
+      "categoria": "palas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 22995,
+      "precioTexto": "229,95 €",
+      "resumen": "Lágrima de carbono 24K y balance alto para jugadores ofensivos.",
+      "descripcion": [
+        "Carbono 24K en las caras y goma H-EVA Power: una pala rígida que premia el golpe firme.",
+        "Para jugadores avanzados con buena técnica."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Forma",
+          "valor": "Lágrima"
+        },
+        {
+          "nombre": "Peso",
+          "valor": "350-370 g"
+        },
+        {
+          "nombre": "Caras",
+          "valor": "24K Carbon Master"
+        },
+        {
+          "nombre": "Núcleo",
+          "valor": "H-EVA Power"
+        },
+        {
+          "nombre": "Balance",
+          "valor": "Alto"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Novedad",
+        "Potencia"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/starvie-black-titan-2027-a.webp",
+          "miniatura": "/tienda/img/starvie-black-titan-2027-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de StarVie Black Titan 2027, negra con detalles dorados",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/starvie-black-titan-2027-b.webp",
+          "miniatura": "/tienda/img/starvie-black-titan-2027-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de StarVie Black Titan 2027, negra con detalles dorados, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-pure-aero-2026",
+      "marca": "Babolat",
+      "nombre": "Babolat Pure Aero 2026",
+      "categoria": "raquetas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 20995,
+      "precioTexto": "209,95 €",
+      "resumen": "La raqueta de efecto por excelencia, en su versión 2026.",
+      "descripcion": [
+        "La Pure Aero está pensada para jugar con mucho efecto liftado desde el fondo de la pista.",
+        "Tamiz de 100 pulgadas y 300 g: potencia y efecto con estabilidad. Se entrega sin cordar."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Tamiz",
+          "valor": "100 in² (645 cm²)"
+        },
+        {
+          "nombre": "Peso sin cordar",
+          "valor": "300 g"
+        },
+        {
+          "nombre": "Balance sin cordar",
+          "valor": "32 cm"
+        },
+        {
+          "nombre": "Patrón",
+          "valor": "16 × 19"
+        },
+        {
+          "nombre": "Longitud",
+          "valor": "68,5 cm"
+        },
+        {
+          "nombre": "Rigidez",
+          "valor": "66 RA"
+        }
+      ],
+      "etiquetas": [
+        "Novedad"
+      ],
+      "destacado": true,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-pure-aero-2026-a.webp",
+          "miniatura": "/tienda/img/babolat-pure-aero-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Babolat Pure Aero 2026, gris con detalles amarillos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-pure-aero-2026-b.webp",
+          "miniatura": "/tienda/img/babolat-pure-aero-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Babolat Pure Aero 2026, gris con detalles amarillos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-pure-aero-lite-2026",
+      "marca": "Babolat",
+      "nombre": "Babolat Pure Aero Lite 2026",
+      "categoria": "raquetas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 17995,
+      "precioTexto": "179,95 €",
+      "resumen": "La Pure Aero en versión ligera, para juniors avanzados y jugadores que buscan manejabilidad.",
+      "descripcion": [
+        "El mismo diseño de la Pure Aero con menos peso, para mover la raqueta más rápido con menos esfuerzo.",
+        "Tamiz de 100 pulgadas y patrón 16 × 19."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Tamiz",
+          "valor": "100 in²"
+        },
+        {
+          "nombre": "Peso sin cordar",
+          "valor": "270 g"
+        },
+        {
+          "nombre": "Patrón",
+          "valor": "16 × 19"
+        }
+      ],
+      "etiquetas": [
+        "Novedad",
+        "Ligera"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-pure-aero-lite-2026-a.webp",
+          "miniatura": "/tienda/img/babolat-pure-aero-lite-2026-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Babolat Pure Aero Lite 2026, amarilla con detalles negros",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-pure-aero-lite-2026-b.webp",
+          "miniatura": "/tienda/img/babolat-pure-aero-lite-2026-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Babolat Pure Aero Lite 2026, amarilla con detalles negros, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "wilson-blade-98-v9",
+      "marca": "Wilson",
+      "nombre": "Wilson Blade 98 16x19 v9",
+      "categoria": "raquetas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 23995,
+      "precioTexto": "239,95 €",
+      "resumen": "Raqueta de control y sensaciones para jugadores de nivel medio-alto.",
+      "descripcion": [
+        "La Blade es la raqueta de Wilson para jugadores que buscan control y tacto en cada golpe.",
+        "Tamiz de 98 pulgadas y 305 g. Se entrega sin cordar."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Tamiz",
+          "valor": "98 in²"
+        },
+        {
+          "nombre": "Peso sin cordar",
+          "valor": "305 g"
+        },
+        {
+          "nombre": "Patrón",
+          "valor": "16 × 19"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Intermedio y avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Control"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/wilson-blade-98-v9-a.webp",
+          "miniatura": "/tienda/img/wilson-blade-98-v9-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Wilson Blade 98 16x19 v9, verde con detalles dorados",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/wilson-blade-98-v9-b.webp",
+          "miniatura": "/tienda/img/wilson-blade-98-v9-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Wilson Blade 98 16x19 v9, verde con detalles dorados, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-speed-mp-2024",
+      "marca": "Head",
+      "nombre": "Head Speed MP 2024",
+      "categoria": "raquetas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 21995,
+      "precioTexto": "219,95 €",
+      "resumen": "La raqueta de la línea de Djokovic: equilibrio entre velocidad, control y potencia.",
+      "descripcion": [
+        "La Speed MP es una de las raquetas más polivalentes del mercado, cómoda para jugadores de club.",
+        "Tamiz de 100 pulgadas y 300 g. Se entrega sin cordar."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Tamiz",
+          "valor": "100 in²"
+        },
+        {
+          "nombre": "Peso sin cordar",
+          "valor": "300 g"
+        },
+        {
+          "nombre": "Patrón",
+          "valor": "16 × 19"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Intermedio y avanzado"
+        }
+      ],
+      "etiquetas": [
+        "Polivalente"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-speed-mp-2024-a.webp",
+          "miniatura": "/tienda/img/head-speed-mp-2024-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Speed MP 2024, blanca con detalles negros",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-speed-mp-2024-b.webp",
+          "miniatura": "/tienda/img/head-speed-mp-2024-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Speed MP 2024, blanca con detalles negros, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-evo-aero",
+      "marca": "Babolat",
+      "nombre": "Babolat Evo Aero",
+      "categoria": "raquetas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 12995,
+      "precioTexto": "129,95 €",
+      "resumen": "Raqueta encordada y fácil de jugar, inspirada en la Pure Aero.",
+      "descripcion": [
+        "Ligera y con mucha salida de bola, pensada para jugadores que empiezan o vuelven al tenis.",
+        "Viene encordada de fábrica, lista para jugar."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Encordada",
+          "valor": "Sí"
+        },
+        {
+          "nombre": "Nivel",
+          "valor": "Iniciación e intermedio"
+        }
+      ],
+      "etiquetas": [
+        "Iniciación"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-evo-aero-a.webp",
+          "miniatura": "/tienda/img/babolat-evo-aero-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Babolat Evo Aero, negra con detalles rosas",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-evo-aero-b.webp",
+          "miniatura": "/tienda/img/babolat-evo-aero-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Babolat Evo Aero, negra con detalles rosas, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-padel-pro",
+      "marca": "Head",
+      "nombre": "Head Padel Pro (bote de 3)",
+      "categoria": "pelotas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 695,
+      "precioTexto": "6,95 €",
+      "resumen": "La pelota oficial de muchos torneos profesionales de pádel.",
+      "descripcion": [
+        "Pelota rápida y de bote regular, de las más usadas en partidos y torneos.",
+        "Bote presurizado de 3 pelotas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "3 pelotas"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-padel-pro-a.webp",
+          "miniatura": "/tienda/img/head-padel-pro-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Padel Pro (bote de 3), bote plateado con detalles rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-padel-pro-b.webp",
+          "miniatura": "/tienda/img/head-padel-pro-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Padel Pro (bote de 3), bote plateado con detalles rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-padel-pro-s",
+      "marca": "Head",
+      "nombre": "Head Padel Pro S (bote de 3)",
+      "categoria": "pelotas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 695,
+      "precioTexto": "6,95 €",
+      "resumen": "Versión de la Padel Pro algo más lenta, pensada para jugar con más control.",
+      "descripcion": [
+        "Misma calidad que la Padel Pro con un poco menos de velocidad, para quien prefiere puntos más largos.",
+        "Bote presurizado de 3 pelotas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "3 pelotas"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-padel-pro-s-a.webp",
+          "miniatura": "/tienda/img/head-padel-pro-s-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Padel Pro S (bote de 3), bote plateado con detalles azules",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-padel-pro-s-b.webp",
+          "miniatura": "/tienda/img/head-padel-pro-s-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Padel Pro S (bote de 3), bote plateado con detalles azules, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "bullpadel-premium-pro",
+      "marca": "Bullpadel",
+      "nombre": "Bullpadel Premium Pro (bote de 3)",
+      "categoria": "pelotas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 695,
+      "precioTexto": "6,95 €",
+      "resumen": "Pelota de competición de Bullpadel, rápida y duradera.",
+      "descripcion": [
+        "Una de las pelotas favoritas de los jugadores de nivel por su velocidad y durabilidad.",
+        "Bote presurizado de 3 pelotas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "3 pelotas"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": true,
+      "fotos": [
+        {
+          "src": "/tienda/img/bullpadel-premium-pro-a.webp",
+          "miniatura": "/tienda/img/bullpadel-premium-pro-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Premium Pro (bote de 3), bote negro con detalles rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/bullpadel-premium-pro-b.webp",
+          "miniatura": "/tienda/img/bullpadel-premium-pro-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Bullpadel Premium Pro (bote de 3), bote negro con detalles rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-padel-pro-caja-24",
+      "marca": "Head",
+      "nombre": "Head Padel Pro (caja de 24 botes)",
+      "categoria": "pelotas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 13995,
+      "precioTexto": "139,95 €",
+      "resumen": "Caja de 24 botes de Head Padel Pro: 72 pelotas para clubes y jugadores habituales.",
+      "descripcion": [
+        "La opción más económica si juegas varias veces por semana o gestionas un club.",
+        "Sale a 5,83 € el bote."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "24 botes de 3 pelotas (72 pelotas)"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        },
+        {
+          "nombre": "Precio por bote",
+          "valor": "5,83 €"
+        }
+      ],
+      "etiquetas": [
+        "Clubes"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-padel-pro-caja-24-a.webp",
+          "miniatura": "/tienda/img/head-padel-pro-caja-24-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Padel Pro (caja de 24 botes), caja blanca con un bote al lado",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-padel-pro-caja-24-b.webp",
+          "miniatura": "/tienda/img/head-padel-pro-caja-24-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Padel Pro (caja de 24 botes), caja blanca con un bote al lado, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "wilson-us-open-4",
+      "marca": "Wilson",
+      "nombre": "Wilson US Open (bote de 4)",
+      "categoria": "pelotas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 795,
+      "precioTexto": "7,95 €",
+      "resumen": "La pelota oficial del US Open, pensada para pista dura.",
+      "descripcion": [
+        "Fieltro Extra Duty para aguantar más horas en pista dura sin perder rendimiento.",
+        "Bote presurizado de 4 pelotas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "4 pelotas"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        },
+        {
+          "nombre": "Superficie",
+          "valor": "Pista dura"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/wilson-us-open-4-a.webp",
+          "miniatura": "/tienda/img/wilson-us-open-4-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Wilson US Open (bote de 4), bote azul marino con detalles rojos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/wilson-us-open-4-b.webp",
+          "miniatura": "/tienda/img/wilson-us-open-4-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Wilson US Open (bote de 4), bote azul marino con detalles rojos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-tour-4",
+      "marca": "Head",
+      "nombre": "Head Tour (bote de 4)",
+      "categoria": "pelotas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 795,
+      "precioTexto": "7,95 €",
+      "resumen": "Pelota de tenis de alta calidad para todas las superficies.",
+      "descripcion": [
+        "Bote constante y buena durabilidad tanto en tierra batida como en pista dura.",
+        "Bote presurizado de 4 pelotas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "4 pelotas"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        },
+        {
+          "nombre": "Superficie",
+          "valor": "Todas"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-tour-4-a.webp",
+          "miniatura": "/tienda/img/head-tour-4-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Tour (bote de 4), bote negro con detalles amarillos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-tour-4-b.webp",
+          "miniatura": "/tienda/img/head-tour-4-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Head Tour (bote de 4), bote negro con detalles amarillos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "dunlop-fort-all-court-4",
+      "marca": "Dunlop",
+      "nombre": "Dunlop Fort All Court (bote de 4)",
+      "categoria": "pelotas",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 750,
+      "precioTexto": "7,50 €",
+      "resumen": "Pelota polivalente para jugar en cualquier superficie.",
+      "descripcion": [
+        "Una de las pelotas de club más conocidas, con buena relación calidad-precio.",
+        "Bote presurizado de 4 pelotas."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "4 pelotas"
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Presurizadas"
+        },
+        {
+          "nombre": "Superficie",
+          "valor": "Todas"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/dunlop-fort-all-court-4-a.webp",
+          "miniatura": "/tienda/img/dunlop-fort-all-court-4-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Dunlop Fort All Court (bote de 4), bote blanco con detalles azules",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/dunlop-fort-all-court-4-b.webp",
+          "miniatura": "/tienda/img/dunlop-fort-all-court-4-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Dunlop Fort All Court (bote de 4), bote blanco con detalles azules, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nox-at10-team-paletero",
+      "marca": "Nox",
+      "nombre": "Paletero Nox AT10 Team 2024",
+      "categoria": "bolsas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 5595,
+      "precioTexto": "55,95 €",
+      "resumen": "Paletero de la línea de Agustín Tapia con compartimento térmico.",
+      "descripcion": [
+        "Compartimentos para palas, ropa y zapatillas, con asas y correa de hombro.",
+        "Un paletero práctico para el día a día."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Línea",
+          "valor": "AT10 Agustín Tapia"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Gris y negro"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nox-at10-team-paletero-a.webp",
+          "miniatura": "/tienda/img/nox-at10-team-paletero-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Paletero Nox AT10 Team 2024, gris y negro",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nox-at10-team-paletero-b.webp",
+          "miniatura": "/tienda/img/nox-at10-team-paletero-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Paletero Nox AT10 Team 2024, gris y negro, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nox-at10-competition-trolley",
+      "marca": "Nox",
+      "nombre": "Paletero Nox AT10 Competition Trolley 2024",
+      "categoria": "bolsas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 9995,
+      "precioTexto": "99,95 €",
+      "resumen": "Paletero grande con ruedas y asa extensible para torneos y viajes.",
+      "descripcion": [
+        "Pensado para quien viaja a torneos: ruedas y asa extensible para no cargar con el peso.",
+        "Gran capacidad para palas, ropa y calzado."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Línea",
+          "valor": "AT10 Agustín Tapia"
+        },
+        {
+          "nombre": "Ruedas",
+          "valor": "Sí, con asa extensible"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nox-at10-competition-trolley-a.webp",
+          "miniatura": "/tienda/img/nox-at10-competition-trolley-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Paletero Nox AT10 Competition Trolley 2024, negro con detalles dorados",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nox-at10-competition-trolley-b.webp",
+          "miniatura": "/tienda/img/nox-at10-competition-trolley-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Paletero Nox AT10 Competition Trolley 2024, negro con detalles dorados, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nox-luxury-master-series",
+      "marca": "Nox",
+      "nombre": "Paletero Nox Luxury Master Series 2024",
+      "categoria": "bolsas",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 8995,
+      "precioTexto": "89,95 €",
+      "resumen": "Paletero de acabado premium en blanco y negro.",
+      "descripcion": [
+        "Diseño elegante y materiales de calidad para quien también cuida la estética fuera de la pista.",
+        "Varios compartimentos para palas, ropa y accesorios."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Línea",
+          "valor": "Luxury Master Series"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Blanco y negro"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nox-luxury-master-series-a.webp",
+          "miniatura": "/tienda/img/nox-luxury-master-series-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Paletero Nox Luxury Master Series 2024, blanco con detalles negros",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nox-luxury-master-series-b.webp",
+          "miniatura": "/tienda/img/nox-luxury-master-series-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Paletero Nox Luxury Master Series 2024, blanco con detalles negros, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nox-pro-series-mochila",
+      "marca": "Nox",
+      "nombre": "Mochila Nox Pro Series",
+      "categoria": "bolsas",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 4995,
+      "precioTexto": "49,95 €",
+      "resumen": "Mochila con funda para la pala, ideal para ir a la pista desde el trabajo.",
+      "descripcion": [
+        "Compartimento principal amplio y funda para llevar la pala o la raqueta.",
+        "Diseño sobrio que sirve también para el día a día."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Línea",
+          "valor": "Pro Series"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Negro"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nox-pro-series-mochila-a.webp",
+          "miniatura": "/tienda/img/nox-pro-series-mochila-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Mochila Nox Pro Series, negra",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nox-pro-series-mochila-b.webp",
+          "miniatura": "/tienda/img/nox-pro-series-mochila-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Mochila Nox Pro Series, negra, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "wilson-pro-overgrip-3",
+      "marca": "Wilson",
+      "nombre": "Overgrip Wilson Pro (pack de 3)",
+      "categoria": "accesorios",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 695,
+      "precioTexto": "6,95 €",
+      "resumen": "El overgrip clásico: fino, suave y con buen agarre.",
+      "descripcion": [
+        "Uno de los overgrips más usados en tenis y pádel por su tacto y su comodidad.",
+        "Pack de 3 unidades."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "3"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Blanco"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/wilson-pro-overgrip-3-a.webp",
+          "miniatura": "/tienda/img/wilson-pro-overgrip-3-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Overgrip Wilson Pro (pack de 3), tres rollos blancos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/wilson-pro-overgrip-3-b.webp",
+          "miniatura": "/tienda/img/wilson-pro-overgrip-3-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Overgrip Wilson Pro (pack de 3), tres rollos blancos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "tourna-grip-original-xl-30",
+      "marca": "Tourna",
+      "nombre": "Tourna Grip Original XL (30 unidades)",
+      "categoria": "accesorios",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 4495,
+      "precioTexto": "44,95 €",
+      "resumen": "El overgrip seco más conocido, en caja de 30 para clubes.",
+      "descripcion": [
+        "Tourna Grip tiene un tacto seco que funciona especialmente bien cuando sudas mucho o hace calor.",
+        "Caja de 30 unidades en tamaño XL."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "30"
+        },
+        {
+          "nombre": "Tacto",
+          "valor": "Seco"
+        },
+        {
+          "nombre": "Tamaño",
+          "valor": "XL"
+        }
+      ],
+      "etiquetas": [
+        "Clubes"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/tourna-grip-original-xl-30-a.webp",
+          "miniatura": "/tienda/img/tourna-grip-original-xl-30-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Tourna Grip Original XL (30 unidades), caja azul con rollos azules",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/tourna-grip-original-xl-30-b.webp",
+          "miniatura": "/tienda/img/tourna-grip-original-xl-30-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Tourna Grip Original XL (30 unidades), caja azul con rollos azules, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "bullpadel-gb1200-overgrip-3",
+      "marca": "Bullpadel",
+      "nombre": "Overgrip Bullpadel GB-1200 (pack de 3)",
+      "categoria": "accesorios",
+      "deportes": [
+        "padel"
+      ],
+      "precioCentimos": 695,
+      "precioTexto": "6,95 €",
+      "resumen": "Overgrip de Bullpadel con buena absorción y agarre.",
+      "descripcion": [
+        "Overgrip pensado para pádel, cómodo y absorbente.",
+        "Pack de 3 unidades en colores surtidos."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "3"
+        },
+        {
+          "nombre": "Colores",
+          "valor": "Surtidos"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/bullpadel-gb1200-overgrip-3-a.webp",
+          "miniatura": "/tienda/img/bullpadel-gb1200-overgrip-3-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Overgrip Bullpadel GB-1200 (pack de 3), tres rollos blanco, negro y amarillo",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/bullpadel-gb1200-overgrip-3-b.webp",
+          "miniatura": "/tienda/img/bullpadel-gb1200-overgrip-3-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Overgrip Bullpadel GB-1200 (pack de 3), tres rollos blanco, negro y amarillo, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-vs-original-3",
+      "marca": "Babolat",
+      "nombre": "Overgrip Babolat VS Original (pack de 3)",
+      "categoria": "accesorios",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 995,
+      "precioTexto": "9,95 €",
+      "resumen": "Overgrip muy fino y adherente, de los preferidos por los profesionales.",
+      "descripcion": [
+        "Tacto fino que deja sentir la forma del mango y agarre adherente.",
+        "Pack de 3 unidades."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "3"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Blanco"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-vs-original-3-a.webp",
+          "miniatura": "/tienda/img/babolat-vs-original-3-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Overgrip Babolat VS Original (pack de 3), tres rollos blancos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-vs-original-3-b.webp",
+          "miniatura": "/tienda/img/babolat-vs-original-3-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Overgrip Babolat VS Original (pack de 3), tres rollos blancos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-syntec-pro",
+      "marca": "Babolat",
+      "nombre": "Grip Babolat Syntec Pro",
+      "categoria": "accesorios",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 1095,
+      "precioTexto": "10,95 €",
+      "resumen": "Grip de recambio con buena amortiguación y agarre.",
+      "descripcion": [
+        "Para renovar el grip base cuando se ha gastado o ha perdido amortiguación.",
+        "Una unidad."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "1"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Negro"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-syntec-pro-a.webp",
+          "miniatura": "/tienda/img/babolat-syntec-pro-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Grip Babolat Syntec Pro, rollo negro junto a un mango",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-syntec-pro-b.webp",
+          "miniatura": "/tienda/img/babolat-syntec-pro-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Grip Babolat Syntec Pro, rollo negro junto a un mango, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-rpm-blast-12m",
+      "marca": "Babolat",
+      "nombre": "Cuerda Babolat RPM Blast (set 12 m)",
+      "categoria": "accesorios",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 1895,
+      "precioTexto": "18,95 €",
+      "resumen": "Cuerda de poliéster para efecto y control, de las más usadas en el circuito.",
+      "descripcion": [
+        "Monofilamento de poliéster de sección octogonal pensado para generar efecto.",
+        "Set de 12 metros, suficiente para una raqueta."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Material",
+          "valor": "Poliéster monofilamento"
+        },
+        {
+          "nombre": "Longitud",
+          "valor": "12 m"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Negro"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-rpm-blast-12m-a.webp",
+          "miniatura": "/tienda/img/babolat-rpm-blast-12m-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Cuerda Babolat RPM Blast (set 12 m), rollo de cuerda negra",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-rpm-blast-12m-b.webp",
+          "miniatura": "/tienda/img/babolat-rpm-blast-12m-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Cuerda Babolat RPM Blast (set 12 m), rollo de cuerda negra, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "luxilon-alu-power-12m",
+      "marca": "Luxilon",
+      "nombre": "Cuerda Luxilon ALU Power 125 (set 12 m)",
+      "categoria": "accesorios",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 2195,
+      "precioTexto": "21,95 €",
+      "resumen": "Cuerda de poliéster de referencia para control y potencia.",
+      "descripcion": [
+        "Una de las cuerdas más populares entre jugadores de nivel por su combinación de control y potencia.",
+        "Calibre 1,25 mm. Set de 12 metros."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Material",
+          "valor": "Poliéster"
+        },
+        {
+          "nombre": "Calibre",
+          "valor": "1,25 mm"
+        },
+        {
+          "nombre": "Longitud",
+          "valor": "12 m"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Plateado"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/luxilon-alu-power-12m-a.webp",
+          "miniatura": "/tienda/img/luxilon-alu-power-12m-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Cuerda Luxilon ALU Power 125 (set 12 m), rollo de cuerda plateada",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/luxilon-alu-power-12m-b.webp",
+          "miniatura": "/tienda/img/luxilon-alu-power-12m-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Cuerda Luxilon ALU Power 125 (set 12 m), rollo de cuerda plateada, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-custom-damp-2",
+      "marca": "Babolat",
+      "nombre": "Antivibrador Babolat Custom Damp (pack de 2)",
+      "categoria": "accesorios",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 595,
+      "precioTexto": "5,95 €",
+      "resumen": "Antivibradores que reducen la vibración y el sonido de las cuerdas.",
+      "descripcion": [
+        "Se colocan entre las cuerdas verticales, cerca del marco.",
+        "Pack de 2 unidades."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "2"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-custom-damp-2-a.webp",
+          "miniatura": "/tienda/img/babolat-custom-damp-2-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Antivibrador Babolat Custom Damp (pack de 2), uno amarillo y otro negro",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-custom-damp-2-b.webp",
+          "miniatura": "/tienda/img/babolat-custom-damp-2-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Antivibrador Babolat Custom Damp (pack de 2), uno amarillo y otro negro, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-djokovic-dampener",
+      "marca": "Head",
+      "nombre": "Antivibrador Head Djokovic (pack de 2)",
+      "categoria": "accesorios",
+      "deportes": [
+        "tenis"
+      ],
+      "precioCentimos": 595,
+      "precioTexto": "5,95 €",
+      "resumen": "Antivibradores de la línea de Novak Djokovic.",
+      "descripcion": [
+        "Reducen la vibración de las cuerdas en el impacto.",
+        "Pack de 2 unidades."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "2"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-djokovic-dampener-a.webp",
+          "miniatura": "/tienda/img/head-djokovic-dampener-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Antivibrador Head Djokovic (pack de 2), uno azul y otro blanco",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-djokovic-dampener-b.webp",
+          "miniatura": "/tienda/img/head-djokovic-dampener-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Antivibrador Head Djokovic (pack de 2), uno azul y otro blanco, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nike-swoosh-munequeras",
+      "marca": "Nike",
+      "nombre": "Muñequeras Nike Swoosh (pack de 2)",
+      "categoria": "textil",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 995,
+      "precioTexto": "9,95 €",
+      "resumen": "Las muñequeras de rizo de siempre para que el sudor no llegue a la mano.",
+      "descripcion": [
+        "Rizo absorbente y elástico.",
+        "Pack de 2 unidades."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Unidades",
+          "valor": "2"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Blanco"
+        }
+      ],
+      "etiquetas": [
+        "Talla única"
+      ],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nike-swoosh-munequeras-a.webp",
+          "miniatura": "/tienda/img/nike-swoosh-munequeras-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Muñequeras Nike Swoosh (pack de 2), blancas",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nike-swoosh-munequeras-b.webp",
+          "miniatura": "/tienda/img/nike-swoosh-munequeras-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Muñequeras Nike Swoosh (pack de 2), blancas, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nike-swoosh-cinta",
+      "marca": "Nike",
+      "nombre": "Cinta de pelo Nike Swoosh",
+      "categoria": "textil",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 895,
+      "precioTexto": "8,95 €",
+      "resumen": "Cinta de rizo absorbente para la frente.",
+      "descripcion": [
+        "Sujeta el pelo y absorbe el sudor durante todo el partido.",
+        "Talla única."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Color",
+          "valor": "Negro"
+        },
+        {
+          "nombre": "Talla",
+          "valor": "Única"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nike-swoosh-cinta-a.webp",
+          "miniatura": "/tienda/img/nike-swoosh-cinta-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Cinta de pelo Nike Swoosh, negra",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nike-swoosh-cinta-b.webp",
+          "miniatura": "/tienda/img/nike-swoosh-cinta-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Cinta de pelo Nike Swoosh, negra, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "head-pro-player-gorra",
+      "marca": "Head",
+      "nombre": "Gorra Head Pro Player",
+      "categoria": "textil",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 2495,
+      "precioTexto": "24,95 €",
+      "resumen": "Gorra técnica ligera y transpirable.",
+      "descripcion": [
+        "Tejido técnico de secado rápido y cierre ajustable.",
+        "Talla única."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Color",
+          "valor": "Negro"
+        },
+        {
+          "nombre": "Talla",
+          "valor": "Única ajustable"
+        }
+      ],
+      "tallas": [
+        "Única"
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/head-pro-player-gorra-a.webp",
+          "miniatura": "/tienda/img/head-pro-player-gorra-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Gorra Head Pro Player, negra",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/head-pro-player-gorra-b.webp",
+          "miniatura": "/tienda/img/head-pro-player-gorra-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Gorra Head Pro Player, negra, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "nike-everyday-cushioned-3",
+      "marca": "Nike",
+      "nombre": "Calcetines Nike Everyday Cushioned (3 pares)",
+      "categoria": "textil",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 1695,
+      "precioTexto": "16,95 €",
+      "resumen": "Calcetines acolchados de uso diario y deportivo.",
+      "descripcion": [
+        "Acolchado en la planta para más comodidad y tejido que ayuda a mantener el pie seco.",
+        "Pack de 3 pares."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Pares",
+          "valor": "3"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Blanco"
+        }
+      ],
+      "tallas": [
+        "34-38",
+        "38-42",
+        "42-46",
+        "46-50"
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/nike-everyday-cushioned-3-a.webp",
+          "miniatura": "/tienda/img/nike-everyday-cushioned-3-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Calcetines Nike Everyday Cushioned (3 pares), blancos",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/nike-everyday-cushioned-3-b.webp",
+          "miniatura": "/tienda/img/nike-everyday-cushioned-3-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Calcetines Nike Everyday Cushioned (3 pares), blancos, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    },
+    {
+      "id": "babolat-toalla-medium",
+      "marca": "Babolat",
+      "nombre": "Toalla Babolat Medium",
+      "categoria": "textil",
+      "deportes": [
+        "padel",
+        "tenis"
+      ],
+      "precioCentimos": 1995,
+      "precioTexto": "19,95 €",
+      "resumen": "Toalla de algodón de tamaño mediano para el banco de la pista.",
+      "descripcion": [
+        "Suave y absorbente, del tamaño justo para llevar en el paletero.",
+        "100 % algodón."
+      ],
+      "caracteristicas": [
+        {
+          "nombre": "Composición",
+          "valor": "Algodón"
+        },
+        {
+          "nombre": "Color",
+          "valor": "Blanco"
+        }
+      ],
+      "etiquetas": [],
+      "destacado": false,
+      "fotos": [
+        {
+          "src": "/tienda/img/babolat-toalla-medium-a.webp",
+          "miniatura": "/tienda/img/babolat-toalla-medium-a-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Toalla Babolat Medium, blanca",
+          "orientativa": true
+        },
+        {
+          "src": "/tienda/img/babolat-toalla-medium-b.webp",
+          "miniatura": "/tienda/img/babolat-toalla-medium-b-600.webp",
+          "ancho": 1000,
+          "alto": 1000,
+          "alt": "Imagen orientativa de Toalla Babolat Medium, blanca, vista desde otro ángulo",
+          "orientativa": true
+        }
+      ]
+    }
+  ]
+}
