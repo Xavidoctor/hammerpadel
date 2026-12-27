@@ -96,6 +96,7 @@ export const navegacion = [
   { href: "/alquiler", texto: "Alquiler" },
   { href: "/comprar", texto: "Comprar máquina" },
   { href: "/recogebolas", texto: "Recogebolas" },
+  { href: "/tienda", texto: "Tienda" },
   { href: "/como-funciona", texto: "Cómo funciona" },
   { href: "/entrenamientos", texto: "Entrenamientos" },
   { href: "/clubes", texto: "Clubes" },
