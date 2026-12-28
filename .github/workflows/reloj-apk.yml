@@ -56,7 +56,7 @@ jobs:
         run: |
           TAG=reloj-prototipo
           cp app/build/outputs/apk/debug/app-debug.apk 2train-reloj-prototipo.apk
-          (cd capturas 2>/dev/null && zip -q ../capturas-reloj.zip *.png) || true
+          (cd capturas 2>/dev/null && zip -q ../capturas-reloj.zip *) || true
           gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" \
             --title "2train Reloj (prototipo)" --notes "APK de prueba para Galaxy Watch (Wear OS). Ver README de la rama claude/project-thread-t7kv9z."
           gh release upload $TAG 2train-reloj-prototipo.apk --clobber

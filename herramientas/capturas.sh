@@ -25,15 +25,33 @@ tocar() {
     sleep 0.8
   done
   echo "No encuentro: $1"
+  cp /tmp/u.xml "$SALIDA/error-$(echo "$1" | tr ' /' '__').xml" 2>/dev/null
   adb exec-out screencap -p > "$SALIDA/error-$(echo "$1" | tr ' /' '__').png"
   return 1
 }
 
 atras() { adb shell input keyevent KEYCODE_BACK; sleep 1; }
 
+# Espera a que el reloj termine de arrancar y se salta el asistente inicial.
+adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+adb shell settings put global device_provisioned 1
+adb shell settings put secure user_setup_complete 1
+adb shell am broadcast -a com.google.android.clockwork.action.TEST_MODE >/dev/null 2>&1
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
+sleep 40
+adb shell input keyevent KEYCODE_WAKEUP
+
 adb install -r "$APK"
-adb shell am start -n com.hammertechsports.reloj/.MainActivity
-sleep 6
+for intento in 1 2 3 4 5 6; do
+  adb shell am start -W -n com.hammertechsports.reloj/.MainActivity
+  sleep 6
+  if adb shell dumpsys activity activities | grep -q "topResumedActivity.*hammertechsports"; then break; fi
+  echo "La app aún no está delante (intento $intento)"
+  adb shell input keyevent KEYCODE_BACK
+  sleep 10
+done
 foto inicio
 tocar "Entrenar"; foto entrenar
 tocar "Entrenos preparados"; foto deporte
