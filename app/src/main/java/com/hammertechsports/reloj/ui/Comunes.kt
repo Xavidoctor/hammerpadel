@@ -127,7 +127,10 @@ fun Opcion(
     )
 }
 
-enum class Icono { PAUSA, PLAY, STOP, SIGUIENTE, MAS, MENOS, AJUSTES, CHECK, CERRAR }
+enum class Icono(val descripcion: String) {
+    PAUSA("Pausar"), PLAY("Seguir"), STOP("Parar"), SIGUIENTE("Siguiente serie"),
+    MAS("Subir"), MENOS("Bajar"), AJUSTES("Ajustar"), CHECK("Aceptar"), CERRAR("Cancelar"),
+}
 
 /** Iconos dibujados a mano para no cargar librerías. */
 @Composable

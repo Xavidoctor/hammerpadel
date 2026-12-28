@@ -21,6 +21,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -253,7 +255,7 @@ private fun EnCurso(control: ControlEntreno) {
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Redondo(Icono.STOP, 38.dp, borde = true) { control.ir(Pantalla.ConfirmarParar) }
-                Redondo(if (enPausa) Icono.PLAY else Icono.PAUSA, 60.dp, principal = true) { control.pausarOSeguir() }
+                Redondo(if (enPausa) Icono.PLAY else Icono.PAUSA, 60.dp, descripcion = if (enPausa) "Seguir" else "Pausar", principal = true) { control.pausarOSeguir() }
                 Redondo(Icono.SIGUIENTE, 38.dp, borde = true) { control.ordenar(Orden.Siguiente) }
             }
             Spacer(Modifier.height(4.dp))
@@ -293,9 +295,9 @@ private fun Regulador(nombre: String, valor: String, menos: () -> Unit, mas: () 
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Text(nombre, color = TintaSuave, fontSize = 11.sp)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Redondo(Icono.MENOS, 36.dp, borde = true, onClick = menos)
+            Redondo(Icono.MENOS, 36.dp, descripcion = "Bajar $nombre", borde = true, onClick = menos)
             Text(valor, color = Tinta, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(64.dp), textAlign = TextAlign.Center)
-            Redondo(Icono.MAS, 36.dp, borde = true, onClick = mas)
+            Redondo(Icono.MAS, 36.dp, descripcion = "Subir $nombre", borde = true, onClick = mas)
         }
     }
 }
@@ -307,8 +309,8 @@ private fun ConfirmarParar(control: ControlEntreno) {
             Text("¿Parar el entreno?", color = Tinta, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Redondo(Icono.CERRAR, 52.dp, borde = true) { control.volver() }
-                Redondo(Icono.CHECK, 52.dp, fondo = Rojo) { control.parar() }
+                Redondo(Icono.CERRAR, 52.dp, descripcion = "No, seguir", borde = true) { control.volver() }
+                Redondo(Icono.CHECK, 52.dp, descripcion = "Sí, parar", fondo = Rojo) { control.parar() }
             }
         }
     }
@@ -340,7 +342,7 @@ private fun DisparoUnico(control: ControlEntreno) {
     Lista("Disparo único") {
         item {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                Redondo(Icono.PLAY, 64.dp, principal = true) { control.disparoUnico(efectos[efecto], velocidad) }
+                Redondo(Icono.PLAY, 64.dp, descripcion = "Lanzar una bola", principal = true) { control.disparoUnico(efectos[efecto], velocidad) }
                 Text("Lanzadas: $disparos", color = TintaSuave, fontSize = 11.sp)
             }
         }
@@ -380,7 +382,7 @@ private fun AveriaEnviada(control: ControlEntreno, alMovil: Boolean) {
                 color = Tinta, fontSize = 13.sp, textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(8.dp))
-            Redondo(Icono.CHECK, 44.dp, principal = true) { control.volver() }
+            Redondo(Icono.CHECK, 44.dp, descripcion = "Vale", principal = true) { control.volver() }
         }
     }
 }
@@ -391,6 +393,7 @@ private fun AveriaEnviada(control: ControlEntreno, alMovil: Boolean) {
 private fun Redondo(
     icono: Icono,
     tamano: Dp,
+    descripcion: String = icono.descripcion,
     principal: Boolean = false,
     borde: Boolean = false,
     fondo: Color? = null,
@@ -400,7 +403,7 @@ private fun Redondo(
     val colorIcono = if (principal || fondo != null) Fondo else Tinta
     Button(
         onClick = onClick,
-        modifier = Modifier.size(tamano),
+        modifier = Modifier.size(tamano).semantics { contentDescription = descripcion },
         colors = ButtonDefaults.buttonColors(backgroundColor = colorFondo, contentColor = colorIcono),
         border = ButtonDefaults.buttonBorder(
             borderStroke = if (borde) BorderStroke(1.5.dp, TintaSuave) else null,

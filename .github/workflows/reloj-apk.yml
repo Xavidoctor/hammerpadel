@@ -5,6 +5,9 @@ on:
     branches: [claude/project-thread-t7kv9z]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -22,3 +25,39 @@ jobs:
           name: 2train-reloj-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      # Capturas en un emulador de reloj Wear OS redondo, en modo demo.
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capturas en emulador Wear OS
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: android-wear
+          arch: x86_64
+          profile: wearos_large_round
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash herramientas/capturas.sh app/build/outputs/apk/debug/app-debug.apk capturas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-reloj
+          path: capturas/
+
+      # Versión de prueba descargable desde la pestaña Releases.
+      - name: Publicar en Releases (prototipo)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=reloj-prototipo
+          cp app/build/outputs/apk/debug/app-debug.apk 2train-reloj-prototipo.apk
+          (cd capturas 2>/dev/null && zip -q ../capturas-reloj.zip *.png) || true
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" \
+            --title "2train Reloj (prototipo)" --notes "APK de prueba para Galaxy Watch (Wear OS). Ver README de la rama claude/project-thread-t7kv9z."
+          gh release upload $TAG 2train-reloj-prototipo.apk --clobber
+          [ -f capturas-reloj.zip ] && gh release upload $TAG capturas-reloj.zip --clobber || true
