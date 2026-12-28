@@ -14,8 +14,9 @@ En el reloj está todo salvo crear series:
 - Disparo único, estado de la máquina (batería, bloqueada sin reserva) y avisar de una avería.
 - Vibra al pausar, al cambiar de repetición o de serie y al terminar. Pantalla siempre encendida durante
   el entreno.
-- **Botón de abajo del reloj (atrás): pausa y sigue** durante el entreno. Deslizar para salir
-  está desactivado para que un roce no cierre la app.
+- **Deslizar a la derecha: volver** a la pantalla anterior (en el entreno vuelve al inicio sin
+  parar la máquina; en el inicio cierra la app).
+- **Botón de abajo del reloj (atrás): pausa y sigue** durante el entreno.
 
 Sin la app 2train conectada funciona en **modo demo**: entrenos de ejemplo y máquina simulada,
 sin mover nada real. Los mensajes con 2train están en [docs/PROTOCOLO-RELOJ.md](docs/PROTOCOLO-RELOJ.md).

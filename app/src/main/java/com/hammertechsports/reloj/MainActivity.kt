@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             TemaReloj {
-                if (BuildConfig.VISTA_MOVIL) VistaEnMovil { Reloj(control) } else Reloj(control)
+                if (BuildConfig.VISTA_MOVIL) VistaEnMovil { Reloj(control, ::finish) } else Reloj(control, ::finish)
             }
         }
     }

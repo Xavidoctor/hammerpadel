@@ -111,6 +111,17 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
         return true
     }
 
+    /** Gesto de deslizar a la derecha. Devuelve false si hay que cerrar la app. */
+    fun volverConGesto(): Boolean {
+        when (_pila.value.last()) {
+            Pantalla.Inicio -> return false
+            Pantalla.Fin -> cerrarEntreno()
+            Pantalla.ConfirmarParar -> seguirTrasParar()
+            else -> volver() // en el entreno vuelve al inicio sin parar la máquina
+        }
+        return true
+    }
+
     fun buscar(id: String): Entreno? =
         catalogo.value.let { c -> (c.rutinas + c.preparados).firstOrNull { it.id == id } }
 

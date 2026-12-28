@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,9 +85,10 @@ fun Lista(titulo: String?, contenido: ScalingLazyListScope.() -> Unit) {
 
 @Composable
 fun Titulo(texto: String, subtitulo: String? = null) {
+    // Con margen a los lados: arriba la pantalla redonda es más estrecha.
     androidx.compose.foundation.layout.Column(
         horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp),
     ) {
         Text(
             texto.uppercase(),
@@ -93,9 +96,11 @@ fun Titulo(texto: String, subtitulo: String? = null) {
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
         if (subtitulo != null) {
-            Text(subtitulo, color = TintaSuave, fontSize = 11.sp, textAlign = TextAlign.Center)
+            Text(subtitulo, color = TintaSuave, fontSize = 11.sp, textAlign = TextAlign.Center, maxLines = 1)
         }
     }
 }
@@ -110,9 +115,19 @@ fun Opcion(
     onClick: () -> Unit,
 ) {
     Chip(
-        label = { Text(texto, maxLines = 2, fontWeight = FontWeight.SemiBold) },
+        label = {
+            Text(
+                texto, maxLines = 2, fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+            )
+        },
         secondaryLabel = if (detalle != null) {
-            { Text(detalle, maxLines = 2, fontSize = 11.sp) }
+            {
+                Text(
+                    detalle, maxLines = 2, fontSize = 11.sp,
+                    textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+                )
+            }
         } else {
             null
         },

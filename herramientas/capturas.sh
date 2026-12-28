@@ -41,6 +41,8 @@ rafaga() {
   done
 }
 
+deslizar() { adb shell input swipe 60 227 400 227 250; sleep 1.2; }
+
 atras() { adb shell input keyevent KEYCODE_BACK; sleep 1; }
 
 # Espera a que el reloj termine de arrancar y se salta el asistente inicial.
@@ -73,7 +75,8 @@ rafaga padel
 tocar "Añadir a mi entreno"; foto detalle-anadida
 atras
 tocar "Volea de derecha y revés"; tocar "Añadir a mi entreno"
-atras; atras; atras; atras
+deslizar; foto tras-deslizar
+atras; atras; atras
 tocar "Mi entreno"; foto mi-entreno
 tocar "Lanzar entreno"; sleep 6; foto en-curso
 atras; foto en-pausa

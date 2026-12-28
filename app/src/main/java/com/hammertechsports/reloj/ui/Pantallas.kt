@@ -49,9 +49,20 @@ import java.util.Locale
 private val ES = Locale.forLanguageTag("es-ES")
 
 @Composable
-fun Reloj(control: ControlEntreno) {
+fun Reloj(control: ControlEntreno, salir: () -> Unit) {
     val pila by control.pila.collectAsState()
-    when (val p = pila.last()) {
+    // Deslizar a la derecha = volver, como en los relojes Wear OS.
+    DeslizarParaVolver(
+        clave = pila,
+        alVolver = { if (!control.volverConGesto()) salir() },
+    ) {
+        PantallaActual(control, pila.last())
+    }
+}
+
+@Composable
+private fun PantallaActual(control: ControlEntreno, pantalla: Pantalla) {
+    when (val p = pantalla) {
         Pantalla.Inicio -> Inicio(control)
         Pantalla.Entrenar -> Entrenar(control)
         Pantalla.Rutinas -> Rutinas(control)
@@ -281,8 +292,9 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
         }
         items(entreno.golpes.withIndex().toList()) { (i, g) ->
             Text(
-                "${i + 1}. ${g.zona}\n   ${g.efecto} · vel. ${g.velocidad} · ${segundos(g.segundos)}",
-                color = TintaSuave, fontSize = 11.sp, modifier = Modifier.fillMaxWidth(),
+                "${i + 1}. ${g.zona}\n${g.efecto} · vel. ${g.velocidad} · ${segundos(g.segundos)}",
+                color = TintaSuave, fontSize = 11.sp, textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             )
         }
     }
@@ -337,7 +349,7 @@ private fun EnCurso(control: ControlEntreno) {
             }
             Text(
                 e.nombre.uppercase(), color = Acento, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp), textAlign = TextAlign.Center,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(118.dp), textAlign = TextAlign.Center,
             )
             Row(verticalAlignment = Alignment.Bottom) {
                 Text("${e.bolaEnSerie}", color = Tinta, fontSize = 40.sp, fontWeight = FontWeight.Black)
