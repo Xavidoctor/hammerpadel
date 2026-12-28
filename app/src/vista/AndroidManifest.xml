@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Vista previa en el móvil: se quita la exigencia de que sea un reloj. -->
+    <uses-feature
+        android:name="android.hardware.type.watch"
+        tools:node="remove" />
+</manifest>

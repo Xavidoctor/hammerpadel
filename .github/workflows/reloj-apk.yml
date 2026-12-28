@@ -19,7 +19,7 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar APK de prueba
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleDebug assembleVista
       - uses: actions/upload-artifact@v4
         with:
           name: 2train-reloj-debug
@@ -60,4 +60,6 @@ jobs:
           gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" \
             --title "2train Reloj (prototipo)" --notes "APK de prueba para Galaxy Watch (Wear OS). Ver README de la rama claude/project-thread-t7kv9z."
           gh release upload $TAG 2train-reloj-prototipo.apk --clobber
+          cp app/build/outputs/apk/vista/app-vista.apk 2train-reloj-vista-movil.apk
+          gh release upload $TAG 2train-reloj-vista-movil.apk --clobber
           [ -f capturas-reloj.zip ] && gh release upload $TAG capturas-reloj.zip --clobber || true

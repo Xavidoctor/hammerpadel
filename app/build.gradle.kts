@@ -17,8 +17,20 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("boolean", "VISTA_MOVIL", "false")
+        }
         release {
             isMinifyEnabled = false
+            buildConfigField("boolean", "VISTA_MOVIL", "false")
+        }
+        // Para ver la app del reloj en un móvil, dentro de un círculo del tamaño del reloj.
+        create("vista") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".vista"
+            versionNameSuffix = "-vista-movil"
+            buildConfigField("boolean", "VISTA_MOVIL", "true")
+            matchingFallbacks += listOf("debug")
         }
     }
     compileOptions {
@@ -30,6 +42,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

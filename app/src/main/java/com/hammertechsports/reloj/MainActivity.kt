@@ -48,7 +48,9 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            TemaReloj { Reloj(control) }
+            TemaReloj {
+                if (BuildConfig.VISTA_MOVIL) VistaEnMovil { Reloj(control) } else Reloj(control)
+            }
         }
     }
 }
