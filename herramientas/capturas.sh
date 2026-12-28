@@ -24,7 +24,7 @@ tocar() {
     if [ $intento -le 3 ]; then
       adb shell input swipe 227 330 227 130 300   # baja la lista y vuelve a buscar
     else
-      adb shell input swipe 227 130 227 380 300   # sube la lista
+      adb shell input swipe 227 200 227 400 300   # sube la lista
     fi
     sleep 0.8
   done
@@ -75,7 +75,7 @@ tocar "Entrenar"
 tocar "Entreno rápido"
 tocar "Tenis"; foto rapido-modalidad
 tocar "Dobles"; tocar "Avanzado"; foto rapido-objetivo
-atras; atras; atras; atras; atras
+atras; atras; atras; atras
 tocar "Mis rutinas"; foto mis-rutinas
 atras; atras
 tocar "Disparo único"; tocar "Lanzar una bola"; foto disparo-unico
