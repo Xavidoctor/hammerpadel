@@ -46,7 +46,10 @@ enum class Nivel(val texto: String) {
 
 enum class TipoEntreno { RUTINA, PREPARADO, RAPIDO }
 
-/** Un entreno ya creado en el móvil (rutina propia o preparado). El reloj no los crea. */
+/**
+ * Una SERIE: secuencia de bolas que se repite (preparada o de las mías). El reloj no las crea.
+ * Nombres: bola = un lanzamiento; serie = secuencia que se repite; entreno = la cola de series del día.
+ */
 data class Entreno(
     val id: String,
     val tipo: TipoEntreno,
@@ -55,14 +58,18 @@ data class Entreno(
     val nivel: Nivel? = null,
     val categoria: String? = null,
     val golpes: List<Golpe>,
-    val series: Int = 1,
+    val series: Int = 1, // repeticiones
     val duraciones: List<Int> = emptyList(), // minutos posibles; vacío = sin elegir
 )
 
 data class Catalogo(
-    val rutinas: List<Entreno> = emptyList(),
-    val preparados: List<Entreno> = emptyList(),
+    val rutinas: List<Entreno> = emptyList(), // «Mis series»
+    val preparados: List<Entreno> = emptyList(), // «Series preparadas»
+    val entreno: List<EnCola> = emptyList(), // «Mi entreno» guardado en el móvil
 )
+
+/** Una serie puesta en la cola de «Mi entreno». */
+data class EnCola(val serieId: String, val minutos: Int? = null)
 
 data class Maquina(
     val nombre: String = "",
@@ -91,8 +98,10 @@ data class EstadoSesion(
     val deporte: Deporte = Deporte.PADEL,
     val bolaEnSerie: Int = 0, // empieza en 1
     val bolasPorSerie: Int = 0,
-    val serie: Int = 0, // empieza en 1
-    val series: Int = 0,
+    val repeticion: Int = 0, // empieza en 1
+    val repeticiones: Int = 0,
+    val serieEnCola: Int = 0, // posición en «Mi entreno», empieza en 1
+    val seriesEnCola: Int = 0,
     val bolasLanzadas: Int = 0, // en todo el entreno
     val golpe: Golpe? = null, // bola actual
     val siguiente: Golpe? = null,
@@ -104,10 +113,11 @@ data class EstadoSesion(
 /** Órdenes que el reloj manda al móvil (o al demo). */
 sealed class Orden(val clave: String) {
     data class Lanzar(val entrenoId: String, val minutos: Int?) : Orden("lanzar")
+    data class LanzarEntreno(val cola: List<EnCola>) : Orden("lanzar_entreno")
     data object Pausar : Orden("pausar")
     data object Seguir : Orden("seguir")
     data object Parar : Orden("parar")
-    data object Siguiente : Orden("siguiente") // salta a la siguiente serie
+    data object Siguiente : Orden("siguiente") // salta a la siguiente repetición
     data class AjustarVelocidad(val cambio: Int) : Orden("ajustar_velocidad")
     data class AjustarRitmo(val cambioSegundos: Double) : Orden("ajustar_ritmo")
     data class DisparoUnico(val efecto: String, val velocidad: Int) : Orden("disparo_unico")

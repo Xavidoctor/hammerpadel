@@ -17,6 +17,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -54,6 +55,7 @@ fun Reloj(control: ControlEntreno) {
         Pantalla.Inicio -> Inicio(control)
         Pantalla.Entrenar -> Entrenar(control)
         Pantalla.Rutinas -> Rutinas(control)
+        Pantalla.MiEntreno -> MiEntreno(control)
         is Pantalla.Preparados -> Preparados(control, p)
         is Pantalla.Rapido -> Rapido(control, p)
         is Pantalla.Detalle -> Detalle(control, p)
@@ -96,7 +98,7 @@ private fun Inicio(control: ControlEntreno) {
         if (activo) {
             item { Opcion("Volver al entreno", estado.nombre, principal = true) { control.ir(Pantalla.EnCurso) } }
         } else {
-            item { Opcion("Entrenar", "Rápido, preparados o tus rutinas", principal = true) { control.ir(Pantalla.Entrenar) } }
+            item { Opcion("Entrenar", "Rápido, series o mi entreno", principal = true) { control.ir(Pantalla.Entrenar) } }
         }
         item { Opcion("Disparo único", "Lanza bolas una a una") { control.ir(Pantalla.DisparoUnico) } }
         item { Opcion("Avisar de una avería") { control.ir(Pantalla.Averia) } }
@@ -105,10 +107,17 @@ private fun Inicio(control: ControlEntreno) {
 
 @Composable
 private fun Entrenar(control: ControlEntreno) {
+    val cola by control.cola.collectAsState()
     Lista("Entrenar") {
         item { Opcion("Entreno rápido", "Elige nivel y objetivo") { control.ir(Pantalla.Rapido()) } }
-        item { Opcion("Entrenos preparados", "Por nivel y tipo de golpe") { control.ir(Pantalla.Preparados()) } }
-        item { Opcion("Mis rutinas", "Las que creaste en el móvil") { control.ir(Pantalla.Rutinas) } }
+        item {
+            val n = cola.size
+            Opcion("Mi entreno", if (n == 0) "Tu cola de series está vacía" else "$n ${if (n == 1) "serie" else "series"} en cola") {
+                control.ir(Pantalla.MiEntreno)
+            }
+        }
+        item { Opcion("Series preparadas", "Por nivel y tipo de golpe") { control.ir(Pantalla.Preparados()) } }
+        item { Opcion("Mis series", "Las que creaste en el móvil") { control.ir(Pantalla.Rutinas) } }
     }
 }
 
@@ -117,14 +126,49 @@ private fun Entrenar(control: ControlEntreno) {
 @Composable
 private fun Rutinas(control: ControlEntreno) {
     val catalogo by control.catalogo.collectAsState()
-    Lista("Mis rutinas") {
+    Lista("Mis series") {
         if (catalogo.rutinas.isEmpty()) {
-            item { Text("Crea tus rutinas en la app 2train y aparecerán aquí.", color = TintaSuave, textAlign = TextAlign.Center, fontSize = 12.sp) }
+            item { Text("Crea tus series en la app 2train y aparecerán aquí.", color = TintaSuave, textAlign = TextAlign.Center, fontSize = 12.sp) }
         }
         items(catalogo.rutinas) { r ->
-            Opcion(r.nombre, "${r.deporte.texto} · ${r.golpes.size} bolas · ${r.series} series") {
+            Opcion(r.nombre, "${r.deporte.texto} · ${r.golpes.size} bolas × ${r.series}") {
                 control.ir(Pantalla.Detalle(r.id))
             }
+        }
+    }
+}
+
+@Composable
+private fun MiEntreno(control: ControlEntreno) {
+    val cola by control.cola.collectAsState()
+    val maquina by control.maquina.collectAsState()
+    Lista("Mi entreno") {
+        if (cola.isEmpty()) {
+            item {
+                Text(
+                    "Abre una serie y toca «Añadir a mi entreno». Se lanzarán una detrás de otra.",
+                    color = TintaSuave, textAlign = TextAlign.Center, fontSize = 12.sp,
+                )
+            }
+        } else {
+            item {
+                Opcion(
+                    texto = if (maquina.bloqueada) "Máquina bloqueada" else "Lanzar entreno",
+                    detalle = if (maquina.bloqueada) "Hace falta una reserva activa" else "${cola.size} series seguidas",
+                    principal = !maquina.bloqueada,
+                    activa = !maquina.bloqueada,
+                ) { control.lanzarEntreno() }
+            }
+            items(cola.withIndex().toList()) { (i, c) ->
+                val serie = control.buscar(c.serieId)
+                val detalle = buildString {
+                    append(c.minutos?.let { "$it min" } ?: serie?.let { "${it.golpes.size} bolas × ${it.series}" } ?: "")
+                    append(if (i > 0) " · toca para subir" else "")
+                }
+                Opcion("${i + 1}. ${serie?.nombre ?: "Serie no disponible"}", detalle) { control.subirEnCola(i) }
+            }
+            item { Opcion("Quitar la última") { control.quitarDeCola(cola.lastIndex) } }
+            item { Opcion("Vaciar") { control.vaciarCola() } }
         }
     }
 }
@@ -133,8 +177,8 @@ private fun Rutinas(control: ControlEntreno) {
 private fun Preparados(control: ControlEntreno, p: Pantalla.Preparados) {
     val catalogo by control.catalogo.collectAsState()
     when {
-        p.deporte == null -> ElegirDeporte("Preparados") { control.ir(p.copy(deporte = it)) }
-        p.nivel == null -> ElegirNivel("Preparados") { control.ir(p.copy(nivel = it)) }
+        p.deporte == null -> ElegirDeporte("Series preparadas") { control.ir(p.copy(deporte = it)) }
+        p.nivel == null -> ElegirNivel("Series preparadas") { control.ir(p.copy(nivel = it)) }
         else -> {
             val lista = catalogo.preparados.filter { it.deporte == p.deporte && it.nivel == p.nivel }
             ListaEntrenos("${p.deporte.texto} · ${p.nivel.texto}", lista) { control.ir(Pantalla.Detalle(it.id)) }
@@ -189,7 +233,7 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
     val entreno = control.buscar(p.entrenoId)
     val maquina by control.maquina.collectAsState()
     if (entreno == null) {
-        Lista("Entreno") { item { Text("Este entreno ya no está en el móvil.", color = TintaSuave, textAlign = TextAlign.Center) } }
+        Lista("Serie") { item { Text("Esta serie ya no está en el móvil.", color = TintaSuave, textAlign = TextAlign.Center) } }
         return
     }
     var indiceDuracion by remember(entreno.id) {
@@ -204,8 +248,8 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
         item {
             val primero = entreno.golpes.firstOrNull()
             val resumen = buildString {
-                append("${entreno.golpes.size} bolas por serie")
-                if (minutosElegidos == null) append(" · ${entreno.series} series")
+                append("${entreno.golpes.size} bolas")
+                if (minutosElegidos == null) append(" × ${entreno.series} repeticiones")
                 if (primero != null) append("\nvel. ${primero.velocidad} · ${primero.efecto}")
             }
             Text(resumen, color = TintaSuave, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -224,6 +268,16 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
                 principal = !maquina.bloqueada,
                 activa = !maquina.bloqueada,
             ) { control.lanzar(entreno, minutosElegidos) }
+        }
+        item {
+            var anadida by remember(entreno.id) { mutableStateOf(false) }
+            Opcion(
+                if (anadida) "Añadida a mi entreno" else "Añadir a mi entreno",
+                if (anadida) "Toca para añadirla otra vez" else "Se lanza en cola con otras series",
+            ) {
+                control.anadirACola(entreno, minutosElegidos)
+                anadida = true
+            }
         }
         items(entreno.golpes.withIndex().toList()) { (i, g) ->
             Text(
@@ -278,6 +332,9 @@ private fun EnCurso(control: ControlEntreno) {
     val enPausa = e.estado == Estado.EN_PAUSA
     Box(Modifier.fillMaxSize().padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (e.seriesEnCola > 1) {
+                Text("SERIE ${e.serieEnCola}/${e.seriesEnCola}", color = TintaSuave, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+            }
             Text(
                 e.nombre.uppercase(), color = Acento, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp), textAlign = TextAlign.Center,
@@ -287,7 +344,7 @@ private fun EnCurso(control: ControlEntreno) {
                 Text(" /${e.bolasPorSerie}", color = TintaSuave, fontSize = 16.sp, modifier = Modifier.padding(bottom = 6.dp))
             }
             Text(
-                if (enPausa) "EN PAUSA" else e.golpe?.let { "${it.efecto} · vel. ${it.velocidad} · serie ${e.serie}/${e.series}" } ?: "",
+                if (enPausa) "EN PAUSA" else e.golpe?.let { "${it.efecto} · vel. ${it.velocidad} · rep. ${e.repeticion}/${e.repeticiones}" } ?: "",
                 color = if (enPausa) Acento else TintaSuave, fontSize = 11.sp, maxLines = 1,
             )
             Text(e.golpe?.zona ?: "", color = TintaSuave, fontSize = 10.sp, maxLines = 1)
@@ -324,7 +381,7 @@ private fun Ajustes(control: ControlEntreno) {
                 mas = { control.ordenar(Orden.AjustarRitmo(+0.5)) },
             )
         }
-        item { Opcion("Saltar a la siguiente serie") { control.ordenar(Orden.Siguiente) } }
+        item { Opcion("Saltar a la siguiente repetición") { control.ordenar(Orden.Siguiente) } }
         item { Opcion("Volver", principal = true) { control.volver() } }
     }
 }

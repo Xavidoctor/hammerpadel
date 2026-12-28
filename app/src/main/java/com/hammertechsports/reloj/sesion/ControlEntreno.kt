@@ -19,7 +19,8 @@ import kotlinx.coroutines.launch
 sealed interface Pantalla {
     data object Inicio : Pantalla
     data object Entrenar : Pantalla
-    data object Rutinas : Pantalla
+    data object Rutinas : Pantalla // «Mis series»
+    data object MiEntreno : Pantalla // la cola de series
     data class Preparados(val deporte: Deporte? = null, val nivel: Nivel? = null) : Pantalla
     data class Rapido(
         val deporte: Deporte? = null,
@@ -64,6 +65,10 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
     private val _pila = MutableStateFlow<List<Pantalla>>(listOf(Pantalla.Inicio))
     val pila: StateFlow<List<Pantalla>> = _pila
 
+    /** «Mi entreno»: cola de series que se lanzan seguidas. */
+    private val _cola = MutableStateFlow<List<EnCola>>(emptyList())
+    val cola: StateFlow<List<EnCola>> = _cola
+
     private val _disparos = MutableStateFlow(0)
     val disparos: StateFlow<Int> = _disparos
 
@@ -72,6 +77,10 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
     init {
         movil.escuchar()
         viewModelScope.launch { movil.saludar() }
+        viewModelScope.launch {
+            // Si el móvil manda su «Mi entreno», se usa como cola de partida.
+            movil.catalogo.collect { c -> if (c != null && _cola.value.isEmpty()) _cola.value = c.entreno }
+        }
         viewModelScope.launch {
             estado.collect { nuevo ->
                 avisarCambio(anterior, nuevo)
@@ -112,6 +121,35 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
             enviar(Orden.Lanzar(entreno.id, minutos))
         } else {
             demo.lanzar(entreno, minutos)
+        }
+    }
+
+    fun anadirACola(serie: Entreno, minutos: Int?) {
+        _cola.value = _cola.value + EnCola(serie.id, minutos)
+    }
+
+    fun quitarDeCola(indice: Int) {
+        _cola.value = _cola.value.filterIndexed { i, _ -> i != indice }
+    }
+
+    fun subirEnCola(indice: Int) {
+        if (indice <= 0) return
+        val l = _cola.value.toMutableList()
+        l.add(indice - 1, l.removeAt(indice))
+        _cola.value = l
+    }
+
+    fun vaciarCola() {
+        _cola.value = emptyList()
+    }
+
+    fun lanzarEntreno() {
+        val cola = _cola.value
+        if (cola.isEmpty()) return
+        if (conMovil.value) {
+            enviar(Orden.LanzarEntreno(cola))
+        } else {
+            demo.lanzarEntreno(cola.mapNotNull { c -> buscar(c.serieId)?.let { it to c.minutos } })
         }
     }
 
@@ -171,7 +209,7 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    // Vibraciones: corta al pausar o seguir, doble al cambiar de serie, larga al terminar.
+    // Vibraciones: corta al pausar o seguir, doble al cambiar de repetición, larga al terminar.
     private fun avisarCambio(antes: EstadoSesion, ahora: EstadoSesion) {
         val efecto = when {
             ahora.estado == Estado.TERMINADO && antes.estado != Estado.TERMINADO ->
@@ -180,8 +218,10 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
                 VibrationEffect.createOneShot(80, VibrationEffect.DEFAULT_AMPLITUDE)
             ahora.estado == Estado.EN_MARCHA && antes.estado == Estado.EN_PAUSA ->
                 VibrationEffect.createOneShot(80, VibrationEffect.DEFAULT_AMPLITUDE)
-            ahora.estado == Estado.EN_MARCHA && antes.estado == Estado.EN_MARCHA && ahora.serie != antes.serie ->
-                VibrationEffect.createWaveform(longArrayOf(0, 120, 120, 120), -1)
+            ahora.estado == Estado.EN_MARCHA && antes.estado == Estado.EN_MARCHA && ahora.serieEnCola != antes.serieEnCola ->
+                VibrationEffect.createWaveform(longArrayOf(0, 300, 150, 300), -1) // empieza otra serie
+            ahora.estado == Estado.EN_MARCHA && antes.estado == Estado.EN_MARCHA && ahora.repeticion != antes.repeticion ->
+                VibrationEffect.createWaveform(longArrayOf(0, 120, 120, 120), -1) // otra repetición
             else -> null
         }
         efecto?.let(::vibrar)

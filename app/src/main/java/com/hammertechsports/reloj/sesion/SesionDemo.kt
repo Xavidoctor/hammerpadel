@@ -19,6 +19,8 @@ class SesionDemo(private val ambito: CoroutineScope) {
     private val _estado = MutableStateFlow(EstadoSesion())
     val estado: StateFlow<EstadoSesion> = _estado
 
+    private var cola: List<Pair<Entreno, Int?>> = emptyList() // «Mi entreno»
+    private var posicion = 0 // serie de la cola que está sonando
     private var entreno: Entreno? = null
     private var golpes: List<Golpe> = emptyList()
     private var series = 1
@@ -29,7 +31,22 @@ class SesionDemo(private val ambito: CoroutineScope) {
     private var transcurridoMs = 0L
     private var reloj: Job? = null
 
-    fun lanzar(e: Entreno, minutos: Int?) {
+    /** Lanza una sola serie. */
+    fun lanzar(e: Entreno, minutos: Int?) = lanzarEntreno(listOf(e to minutos))
+
+    /** Lanza la cola de series de «Mi entreno», una detrás de otra. */
+    fun lanzarEntreno(series: List<Pair<Entreno, Int?>>) {
+        if (series.isEmpty()) return
+        cola = series
+        posicion = 0
+        transcurridoMs = 0
+        empezarSerie()
+        publicar(Estado.EN_MARCHA)
+        arrancarReloj()
+    }
+
+    private fun empezarSerie() {
+        val (e, minutos) = cola[posicion]
         entreno = e
         golpes = e.golpes.ifEmpty { listOf(Golpe("Fondo · derecha", "Plano", 4, 3.0)) }
         series = if (minutos != null) {
@@ -40,11 +57,17 @@ class SesionDemo(private val ambito: CoroutineScope) {
         }
         serie = 0
         bola = 0
-        lanzadas = 1 // la primera bola sale al lanzar
+        lanzadas += 1 // la primera bola sale al empezar
         desdeBolaMs = 0
-        transcurridoMs = 0
-        publicar(Estado.EN_MARCHA)
-        arrancarReloj()
+        if (posicion == 0) lanzadas = 1
+    }
+
+    /** Pasa a la siguiente serie de la cola. Devuelve false si no quedan. */
+    private fun siguienteDeLaCola(): Boolean {
+        if (posicion + 1 >= cola.size) return false
+        posicion++
+        empezarSerie()
+        return true
     }
 
     fun ejecutar(orden: Orden) {
@@ -61,7 +84,7 @@ class SesionDemo(private val ambito: CoroutineScope) {
             }
             Orden.Siguiente -> if (activo) {
                 if (serie + 1 >= series) {
-                    terminar()
+                    if (siguienteDeLaCola()) publicar(actual) else terminar()
                 } else {
                     serie++
                     bola = 0
@@ -89,6 +112,7 @@ class SesionDemo(private val ambito: CoroutineScope) {
     fun cerrar() {
         reloj?.cancel()
         entreno = null
+        cola = emptyList()
         _estado.value = EstadoSesion()
     }
 
@@ -106,6 +130,10 @@ class SesionDemo(private val ambito: CoroutineScope) {
                         bola = 0
                         serie++
                         if (serie >= series) {
+                            if (siguienteDeLaCola()) {
+                                publicar(Estado.EN_MARCHA)
+                                continue
+                            }
                             serie = series - 1
                             bola = golpes.size - 1
                             terminar()
@@ -128,18 +156,24 @@ class SesionDemo(private val ambito: CoroutineScope) {
         val e = entreno ?: return
         val quedanEnSerie = golpes.drop(bola + 1).sumOf { it.segundos }
         val quedanSeries = (series - serie - 1) * golpes.sumOf { it.segundos }
-        val restante = (quedanEnSerie + quedanSeries + golpes[bola].segundos - desdeBolaMs / 1000.0)
+        val quedanEnCola = cola.drop(posicion + 1).sumOf { (s, min) ->
+            min?.times(60.0) ?: (s.golpes.sumOf { it.segundos } * s.series)
+        }
+        val restante = (quedanEnSerie + quedanSeries + quedanEnCola + golpes[bola].segundos - desdeBolaMs / 1000.0)
         _estado.value = EstadoSesion(
             estado = estado,
             nombre = e.nombre,
             deporte = e.deporte,
             bolaEnSerie = bola + 1,
             bolasPorSerie = golpes.size,
-            serie = serie + 1,
-            series = series,
+            repeticion = serie + 1,
+            repeticiones = series,
+            serieEnCola = posicion + 1,
+            seriesEnCola = cola.size,
             bolasLanzadas = lanzadas,
             golpe = golpes[bola],
-            siguiente = golpes.getOrNull(bola + 1) ?: if (serie + 1 < series) golpes.first() else null,
+            siguiente = golpes.getOrNull(bola + 1)
+                ?: if (serie + 1 < series) golpes.first() else cola.getOrNull(posicion + 1)?.first?.golpes?.firstOrNull(),
             segundosTranscurridos = (transcurridoMs / 1000).toInt(),
             segundosRestantes = if (estado == Estado.TERMINADO) 0 else restante.roundToInt().coerceAtLeast(0),
             origen = Origen.DEMO,

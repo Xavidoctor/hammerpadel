@@ -3,14 +3,16 @@
 App de reloj para controlar la máquina Hammer X MAX desde la muñeca mientras el móvil
 graba con Hammer Vision. Prototipo para Galaxy Watch 5 (Wear OS 3 o superior).
 
-En el reloj está todo salvo crear entrenos:
+En el reloj está todo salvo crear series:
 
 - Elegir y lanzar: entreno rápido (deporte, individuales o dobles en tenis, nivel y objetivo),
-  entrenos preparados (deporte, nivel, duración) y mis rutinas.
-- Durante el entreno: bola y serie, efecto y velocidad, pausar y seguir, parar (con
-  confirmación), siguiente serie, ajustar velocidad y tiempo entre bolas, tiempo restante.
+  series preparadas (deporte, nivel, duración) y mis series. Cada serie muestra una pista pequeña
+  con la animación de a dónde irá cada bola.
+- «Mi entreno»: cola de series que se lanzan una detrás de otra.
+- Durante el entreno: bola, repetición y serie, efecto y velocidad, pausar y seguir, parar (con
+  confirmación), siguiente repetición, ajustar velocidad y tiempo entre bolas, tiempo restante.
 - Disparo único, estado de la máquina (batería, bloqueada sin reserva) y avisar de una avería.
-- Vibra al pausar, al cambiar de serie y al terminar. Pantalla siempre encendida durante
+- Vibra al pausar, al cambiar de repetición o de serie y al terminar. Pantalla siempre encendida durante
   el entreno.
 - **Botón de abajo del reloj (atrás): pausa y sigue** durante el entreno. Deslizar para salir
   está desactivado para que un roce no cierre la app.

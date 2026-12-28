@@ -14,7 +14,7 @@ object CatalogoDemo {
     val catalogo = Catalogo(
         rutinas = listOf(
             Entreno(
-                id = "demo-rutina-1", tipo = TipoEntreno.RUTINA, nombre = "Mi rutina de fondo",
+                id = "demo-rutina-1", tipo = TipoEntreno.RUTINA, nombre = "Mi serie de fondo",
                 deporte = Deporte.PADEL, series = 2,
                 golpes = listOf(
                     g("Fondo · revés"), g("Fondo · derecha", s = 2.5),

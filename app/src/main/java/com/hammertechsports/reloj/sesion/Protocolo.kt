@@ -28,6 +28,11 @@ object Protocolo {
             .put("orden", orden.clave)
             .put("seq", secuencia)
         when (orden) {
+            is Orden.LanzarEntreno -> j.put("series", JSONArray().apply {
+                orden.cola.forEach { c ->
+                    put(JSONObject().put("id", c.serieId).apply { c.minutos?.let { put("minutos", it) } })
+                }
+            })
             is Orden.Lanzar -> {
                 j.put("entrenoId", orden.entrenoId)
                 orden.minutos?.let { j.put("minutos", it) }
@@ -50,8 +55,10 @@ object Protocolo {
             deporte = deporte(j.optString("deporte")),
             bolaEnSerie = j.optInt("bolaEnSerie"),
             bolasPorSerie = j.optInt("bolasPorSerie"),
-            serie = j.optInt("serie"),
-            series = j.optInt("series"),
+            repeticion = j.optInt("repeticion"),
+            repeticiones = j.optInt("repeticiones"),
+            serieEnCola = j.optJSONObject("cola")?.optInt("posicion") ?: 0,
+            seriesEnCola = j.optJSONObject("cola")?.optInt("total") ?: 0,
             bolasLanzadas = j.optInt("bolasLanzadas"),
             golpe = j.optJSONObject("golpe")?.let(::golpe),
             siguiente = j.optJSONObject("siguiente")?.let(::golpe),
@@ -63,8 +70,15 @@ object Protocolo {
 
     fun leerCatalogo(bytes: ByteArray): Catalogo? = leer(bytes, "catalogo") { j ->
         Catalogo(
-            rutinas = entrenos(j.optJSONArray("rutinas"), TipoEntreno.RUTINA),
-            preparados = entrenos(j.optJSONArray("preparados"), TipoEntreno.PREPARADO),
+            rutinas = entrenos(j.optJSONArray("mias"), TipoEntreno.RUTINA),
+            preparados = entrenos(j.optJSONArray("preparadas"), TipoEntreno.PREPARADO),
+            entreno = j.optJSONArray("entreno")?.let { a ->
+                (0 until a.length()).mapNotNull { i ->
+                    a.optJSONObject(i)?.let { c ->
+                        EnCola(c.optString("id"), if (c.has("minutos")) c.optInt("minutos") else null)
+                    }
+                }
+            } ?: emptyList(),
         )
     }
 
@@ -97,7 +111,7 @@ object Protocolo {
                 categoria = e.optString("categoria").ifBlank { null },
                 golpes = if (golpes == null) emptyList() else
                     (0 until golpes.length()).mapNotNull { k -> golpes.optJSONObject(k)?.let(::golpe) },
-                series = e.optInt("series", 1),
+                series = e.optInt("repeticiones", 1),
                 duraciones = e.optJSONArray("duraciones")?.let { d ->
                     (0 until d.length()).map { d.optInt(it) }
                 } ?: emptyList(),

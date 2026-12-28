@@ -128,7 +128,7 @@ fun Opcion(
 }
 
 enum class Icono(val descripcion: String) {
-    PAUSA("Pausar"), PLAY("Seguir"), STOP("Parar"), SIGUIENTE("Siguiente serie"),
+    PAUSA("Pausar"), PLAY("Seguir"), STOP("Parar"), SIGUIENTE("Siguiente repetición"),
     MAS("Subir"), MENOS("Bajar"), AJUSTES("Ajustar"), CHECK("Aceptar"), CERRAR("Cancelar"),
 }
 

@@ -9,6 +9,14 @@ Reloj  ──órdenes──▶  App 2train (móvil)  ──Bluetooth──▶  H
        ◀─estado────                      ◀────────────
 ```
 
+## Nombres (iguales en móvil, reloj, panel y web)
+
+- **Bola**: un lanzamiento.
+- **Serie**: secuencia de bolas que se repite (p. ej. «Derecha y revés de fondo», 4 bolas × 10).
+  «Series preparadas» son las nuestras; «Mis series», las que crea el jugador.
+- **Repetición**: cada vuelta de una serie.
+- **Entreno** («Mi entreno»): la cola de series que se hacen ese día, una detrás de otra.
+
 Los mensajes son JSON en UTF-8 y son **iguales para todos los relojes**. Solo cambia el
 transporte:
 
@@ -24,7 +32,7 @@ transporte:
 |---|---|---|
 | `/2train/reloj/hola` | reloj → móvil | El reloj se ha abierto: el móvil responde con catálogo, máquina y estado |
 | `/2train/reloj/orden` | reloj → móvil | Una orden (ver abajo) |
-| `/2train/reloj/catalogo` | móvil → reloj | Rutinas y entrenos preparados disponibles |
+| `/2train/reloj/catalogo` | móvil → reloj | Mis series, series preparadas y «Mi entreno» guardado |
 | `/2train/reloj/maquina` | móvil → reloj | Máquina conectada, batería y si está bloqueada |
 | `/2train/reloj/estado` | móvil → reloj | Estado del entreno. Enviar al cambiar algo y una vez por segundo mientras dure |
 
@@ -40,36 +48,39 @@ Todos llevan `"v": 1` (versión) y `"tipo"`.
 
 | `orden` | Campos extra | Qué hace el móvil |
 |---|---|---|
-| `lanzar` | `entrenoId`, `minutos` (opcional, en preparados) | Empieza ese entreno, si hay reserva |
+| `lanzar` | `entrenoId` (id de la serie), `minutos` (opcional, en preparadas) | Lanza esa serie sola, si hay reserva |
+| `lanzar_entreno` | `series`: `[{ "id": "p-fondo-dr", "minutos": 20 }, { "id": "r-41" }]` | Lanza la cola entera, una serie detrás de otra, si hay reserva |
 | `pausar` / `seguir` | | Pausa o reanuda |
 | `parar` | | Termina el entreno |
-| `siguiente` | | Salta a la siguiente serie |
+| `siguiente` | | Salta a la siguiente repetición (en la última, pasa a la siguiente serie de la cola) |
 | `ajustar_velocidad` | `cambio` (+1 / -1) | Sube o baja la velocidad de todas las bolas, de 1 a 10 |
 | `ajustar_ritmo` | `cambioS` (+0.5 / -0.5) | Cambia el tiempo entre bolas, de 1,5 a 8 s |
 | `disparo_unico` | `efecto`, `velocidad` | Lanza una sola bola |
 | `averia` | `mensaje`, `gravedad` (`baja`, `media`, `alta`) | Crea el evento `averia` del panel (ver EVENTOS-APP.md) |
 
-Crear o editar entrenos **no** está en el reloj: se hace en el móvil.
+Crear o editar series **no** está en el reloj: se hace en el móvil. En el reloj sí se puede
+montar la cola de «Mi entreno» con series ya creadas.
 
 ## Catálogo (móvil → reloj)
 
 ```json
 {
   "v": 1, "tipo": "catalogo",
-  "rutinas": [
-    { "id": "r-41", "nombre": "Mi rutina de fondo", "deporte": "padel", "series": 2,
+  "mias": [
+    { "id": "r-41", "nombre": "Mi serie de fondo", "deporte": "padel", "repeticiones": 2,
       "golpes": [ { "zona": "Fondo · revés", "efecto": "Liftado", "velocidad": 4, "segundos": 3 } ] }
   ],
-  "preparados": [
+  "preparadas": [
     { "id": "p-fondo-dr", "nombre": "Derecha y revés de fondo", "deporte": "padel",
       "nivel": "intermedio", "categoria": "Fondo de pista", "duraciones": [10, 20, 30, 45],
       "golpes": [ ... ] }
-  ]
+  ],
+  "entreno": [ { "id": "p-fondo-dr", "minutos": 20 }, { "id": "r-41" } ]
 }
 ```
 
 `deporte`: `padel` o `tenis`. `nivel`: `iniciacion`, `intermedio` o `avanzado`.
-En tenis, el reloj pregunta individuales o dobles en el entreno rápido; de momento solo filtra
+En las preparadas, `minutos` decide cuántas repeticiones caben. En tenis, el reloj pregunta individuales o dobles en el entreno rápido; de momento solo filtra
 por deporte y nivel.
 
 ## Máquina (móvil → reloj)
@@ -87,7 +98,8 @@ por deporte y nivel.
   "v": 1, "tipo": "estado",
   "estado": "en_marcha",
   "nombre": "Derecha y revés de fondo", "deporte": "padel",
-  "bolaEnSerie": 4, "bolasPorSerie": 10, "serie": 2, "series": 25,
+  "bolaEnSerie": 4, "bolasPorSerie": 10, "repeticion": 2, "repeticiones": 25,
+  "cola": { "posicion": 1, "total": 3 },
   "bolasLanzadas": 14,
   "golpe": { "zona": "Fondo · derecha", "efecto": "Cortado", "velocidad": 6, "segundos": 2.5 },
   "siguiente": { "zona": "Fondo · revés", "efecto": "Cortado", "velocidad": 6, "segundos": 2.5 },

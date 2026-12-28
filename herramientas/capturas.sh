@@ -65,17 +65,23 @@ for intento in 1 2 3 4 5 6; do
 done
 foto inicio
 tocar "Entrenar"; foto entrenar
-tocar "Entrenos preparados"; foto deporte
+tocar "Series preparadas"; foto deporte
 tocar "Pádel"; foto nivel
 tocar "Intermedio"; foto lista-preparados
 tocar "Derecha y revés de fondo"; foto detalle
 rafaga padel
-tocar "Lanzar ahora"; sleep 6; foto en-curso
+tocar "Añadir a mi entreno"; foto detalle-anadida
+atras
+tocar "Volea de derecha y revés"; tocar "Añadir a mi entreno"
+atras; atras; atras; atras
+tocar "Mi entreno"; foto mi-entreno
+tocar "Lanzar entreno"; sleep 6; foto en-curso
 atras; foto en-pausa
 atras; sleep 3
 tocar "Ajustar"; foto ajustes
 tocar "Subir Velocidad"; foto ajustes-velocidad
 tocar "Volver"
+tocar "Siguiente repetición"
 tocar "Parar"; foto confirmar-parar
 tocar "Sí, parar"; sleep 2; foto fin
 tocar "Hecho"
@@ -84,10 +90,10 @@ tocar "Entreno rápido"
 tocar "Tenis"; foto rapido-modalidad
 tocar "Dobles"; tocar "Avanzado"; foto rapido-objetivo
 atras; atras; atras; atras
-tocar "Mis rutinas"; foto mis-rutinas
+tocar "Mis series"; foto mis-series
 tocar "Tenis: cruzados"; sleep 1; foto detalle-tenis
 rafaga tenis
-atras
+atras; atras; atras
 tocar "Disparo único"; tocar "Lanzar una bola"; foto disparo-unico
 atras
 tocar "Avisar de una avería"; foto averia
