@@ -13,6 +13,7 @@ import com.hammertechsports.reloj.sesion.ControlEntreno
 import com.hammertechsports.reloj.sesion.Estado
 import com.hammertechsports.reloj.ui.Reloj
 import com.hammertechsports.reloj.ui.TemaReloj
+import com.hammertechsports.reloj.ui.VistaEnMovil
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
