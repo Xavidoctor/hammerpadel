@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,6 +42,7 @@ import com.hammertechsports.reloj.sesion.Modalidad
 import com.hammertechsports.reloj.sesion.Nivel
 import com.hammertechsports.reloj.sesion.Orden
 import com.hammertechsports.reloj.sesion.Pantalla
+import kotlinx.coroutines.delay
 import java.util.Locale
 
 private val ES = Locale.forLanguageTag("es-ES")
@@ -198,6 +200,7 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
         item {
             Titulo(entreno.nombre, listOfNotNull(entreno.deporte.texto, entreno.nivel?.texto).joinToString(" · "))
         }
+        item { VistaPrevia(entreno) }
         item {
             val primero = entreno.golpes.firstOrNull()
             val resumen = buildString {
@@ -231,51 +234,73 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
     }
 }
 
+/** Pista con la secuencia del entreno en bucle, para ver a dónde irá cada bola antes de lanzarlo. */
+@Composable
+private fun VistaPrevia(entreno: Entreno) {
+    if (entreno.golpes.isEmpty()) return
+    var bola by remember(entreno.id) { mutableIntStateOf(0) }
+    LaunchedEffect(entreno.id) {
+        while (true) {
+            val g = entreno.golpes[bola % entreno.golpes.size]
+            delay((g.segundos * 1000).toLong().coerceIn(1200, 2500))
+            bola++
+        }
+    }
+    val i = bola % entreno.golpes.size
+    val g = entreno.golpes[i]
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        MiniPista(
+            deporte = entreno.deporte,
+            golpe = g,
+            siguiente = entreno.golpes.getOrNull(i + 1) ?: entreno.golpes.first().takeIf { entreno.golpes.size > 1 },
+            numeroBola = bola,
+            enMarcha = true,
+            modifier = Modifier.size(width = 60.dp, height = 116.dp),
+        )
+        Column(modifier = Modifier.width(92.dp)) {
+            Text("BOLA ${i + 1}/${entreno.golpes.size}", color = Acento, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(g.zona, color = Tinta, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 2)
+            Text("${g.efecto} · vel. ${g.velocidad}", color = TintaSuave, fontSize = 11.sp, maxLines = 1)
+            Text(segundos(g.segundos), color = TintaSuave, fontSize = 11.sp)
+        }
+    }
+}
+
 // ---------------------------------------------------------------- Entreno en curso
 
 @Composable
 private fun EnCurso(control: ControlEntreno) {
     val e by control.estado.collectAsState()
     val enPausa = e.estado == Estado.EN_PAUSA
-    Box(Modifier.fillMaxSize().padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 e.nombre.uppercase(), color = Acento, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(140.dp), textAlign = TextAlign.Center,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp), textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(3.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MiniPista(
-                    deporte = e.deporte,
-                    golpe = e.golpe,
-                    siguiente = e.siguiente,
-                    numeroBola = e.bolasLanzadas,
-                    enMarcha = e.estado == Estado.EN_MARCHA,
-                    modifier = Modifier.size(width = 54.dp, height = 104.dp),
-                )
-                Column(horizontalAlignment = Alignment.Start, modifier = Modifier.width(96.dp)) {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text("${e.bolaEnSerie}", color = Tinta, fontSize = 38.sp, fontWeight = FontWeight.Black)
-                        Text(" /${e.bolasPorSerie}", color = TintaSuave, fontSize = 15.sp, modifier = Modifier.padding(bottom = 6.dp))
-                    }
-                    if (enPausa) {
-                        Text("EN PAUSA", color = Acento, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    } else {
-                        Text(e.golpe?.let { "${it.efecto} · vel. ${it.velocidad}" } ?: "", color = Tinta, fontSize = 11.sp, maxLines = 1)
-                    }
-                    Text(e.golpe?.zona ?: "", color = TintaSuave, fontSize = 10.sp, maxLines = 1)
-                    Text("serie ${e.serie}/${e.series}", color = TintaSuave, fontSize = 10.sp, maxLines = 1)
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Redondo(Icono.AJUSTES, 26.dp) { control.ir(Pantalla.Ajustes) }
-                        Text(minutos(e.segundosRestantes), color = TintaSuave, fontSize = 11.sp)
-                    }
-                }
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text("${e.bolaEnSerie}", color = Tinta, fontSize = 40.sp, fontWeight = FontWeight.Black)
+                Text(" /${e.bolasPorSerie}", color = TintaSuave, fontSize = 16.sp, modifier = Modifier.padding(bottom = 6.dp))
             }
+            Text(
+                if (enPausa) "EN PAUSA" else e.golpe?.let { "${it.efecto} · vel. ${it.velocidad} · serie ${e.serie}/${e.series}" } ?: "",
+                color = if (enPausa) Acento else TintaSuave, fontSize = 11.sp, maxLines = 1,
+            )
+            Text(e.golpe?.zona ?: "", color = TintaSuave, fontSize = 10.sp, maxLines = 1)
             Spacer(Modifier.height(6.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Redondo(Icono.STOP, 38.dp, borde = true) { control.ir(Pantalla.ConfirmarParar) }
-                Redondo(if (enPausa) Icono.PLAY else Icono.PAUSA, 56.dp, descripcion = if (enPausa) "Seguir" else "Pausar", principal = true) { control.pausarOSeguir() }
+                Redondo(if (enPausa) Icono.PLAY else Icono.PAUSA, 60.dp, descripcion = if (enPausa) "Seguir" else "Pausar", principal = true) { control.pausarOSeguir() }
                 Redondo(Icono.SIGUIENTE, 38.dp, borde = true) { control.ordenar(Orden.Siguiente) }
+            }
+            Spacer(Modifier.height(4.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Redondo(Icono.AJUSTES, 30.dp) { control.ir(Pantalla.Ajustes) }
+                Text("quedan ${minutos(e.segundosRestantes)}", color = TintaSuave, fontSize = 11.sp)
             }
         }
     }

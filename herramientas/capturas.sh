@@ -69,8 +69,8 @@ tocar "Entrenos preparados"; foto deporte
 tocar "Pádel"; foto nivel
 tocar "Intermedio"; foto lista-preparados
 tocar "Derecha y revés de fondo"; foto detalle
-tocar "Lanzar ahora"; sleep 6; foto en-curso
 rafaga padel
+tocar "Lanzar ahora"; sleep 6; foto en-curso
 atras; foto en-pausa
 atras; sleep 3
 tocar "Ajustar"; foto ajustes
@@ -85,9 +85,9 @@ tocar "Tenis"; foto rapido-modalidad
 tocar "Dobles"; tocar "Avanzado"; foto rapido-objetivo
 atras; atras; atras; atras
 tocar "Mis rutinas"; foto mis-rutinas
-tocar "Tenis: cruzados"; tocar "Lanzar ahora"; sleep 5; foto en-curso-tenis
+tocar "Tenis: cruzados"; sleep 1; foto detalle-tenis
 rafaga tenis
-tocar "Parar"; tocar "Sí, parar"; tocar "Hecho"
+atras
 tocar "Disparo único"; tocar "Lanzar una bola"; foto disparo-unico
 atras
 tocar "Avisar de una avería"; foto averia
