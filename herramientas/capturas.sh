@@ -72,6 +72,8 @@ tocar "Pádel"; foto nivel
 tocar "Intermedio"; foto lista-preparados
 tocar "Derecha y revés de fondo"; foto detalle
 rafaga padel
+tocar "Duración: 15 min"; foto duraciones
+tocar "30 min"; foto detalle-30
 tocar "Añadir a mi entreno"; foto detalle-anadida
 atras
 tocar "Volea de derecha y revés"; tocar "Añadir a mi entreno"

@@ -28,6 +28,7 @@ sealed interface Pantalla {
         val nivel: Nivel? = null,
     ) : Pantalla
     data class Detalle(val entrenoId: String, val rapido: Boolean = false) : Pantalla
+    data class ElegirDuracion(val entrenoId: String) : Pantalla
     data object EnCurso : Pantalla
     data object Ajustes : Pantalla
     data object ConfirmarParar : Pantalla
@@ -68,6 +69,21 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
     /** «Mi entreno»: cola de series que se lanzan seguidas. */
     private val _cola = MutableStateFlow<List<EnCola>>(emptyList())
     val cola: StateFlow<List<EnCola>> = _cola
+
+    /** Minutos elegidos para cada serie preparada (si no, 15 como en 2train). */
+    private val _minutos = MutableStateFlow<Map<String, Int>>(emptyMap())
+    val minutos: StateFlow<Map<String, Int>> = _minutos
+
+    fun minutosDe(serie: Entreno, elegidos: Map<String, Int> = _minutos.value): Int? {
+        if (serie.duraciones.isEmpty()) return null
+        return elegidos[serie.id]?.takeIf { it in serie.duraciones }
+            ?: serie.duraciones.firstOrNull { it == MINUTOS_POR_DEFECTO }
+            ?: serie.duraciones.first()
+    }
+
+    fun elegirMinutos(serie: Entreno, minutos: Int) {
+        _minutos.value = _minutos.value + (serie.id to minutos)
+    }
 
     private val _disparos = MutableStateFlow(0)
     val disparos: StateFlow<Int> = _disparos
@@ -260,4 +276,8 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
         } else {
             app.getSystemService(Vibrator::class.java)
         }
+
+    private companion object {
+        const val MINUTOS_POR_DEFECTO = 15
+    }
 }

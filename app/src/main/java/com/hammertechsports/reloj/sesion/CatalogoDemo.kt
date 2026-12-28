@@ -9,7 +9,8 @@ object CatalogoDemo {
     private fun g(zona: String, efecto: String = "Liftado", vel: Int = 4, s: Double = 3.0) =
         Golpe(zona, efecto, vel, s)
 
-    private val duraciones = listOf(10, 20, 30, 45)
+    // Las mismas que en 2train («¿Cuánto tiempo tienes?»).
+    private val duraciones = listOf(5, 10, 15, 20, 30, 45, 60)
 
     val catalogo = Catalogo(
         rutinas = listOf(

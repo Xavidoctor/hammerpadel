@@ -70,6 +70,7 @@ private fun PantallaActual(control: ControlEntreno, pantalla: Pantalla) {
         is Pantalla.Preparados -> Preparados(control, p)
         is Pantalla.Rapido -> Rapido(control, p)
         is Pantalla.Detalle -> Detalle(control, p)
+        is Pantalla.ElegirDuracion -> ElegirDuracion(control, p.entrenoId)
         Pantalla.EnCurso -> EnCurso(control)
         Pantalla.Ajustes -> Ajustes(control)
         Pantalla.ConfirmarParar -> ConfirmarParar(control)
@@ -247,10 +248,8 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
         Lista("Serie") { item { Text("Esta serie ya no está en el móvil.", color = TintaSuave, textAlign = TextAlign.Center) } }
         return
     }
-    var indiceDuracion by remember(entreno.id) {
-        mutableIntStateOf(entreno.duraciones.indexOf(20).coerceAtLeast(0))
-    }
-    val minutosElegidos = entreno.duraciones.getOrNull(indiceDuracion)
+    val elegidos by control.minutos.collectAsState()
+    val minutosElegidos = control.minutosDe(entreno, elegidos)
     Lista(titulo = null) {
         // Título y pista juntos, centrados en la pantalla, para que el título no choque con la hora.
         item { Spacer(Modifier.height(1.dp)) }
@@ -273,7 +272,7 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
         if (minutosElegidos != null) {
             item {
                 Opcion("Duración: $minutosElegidos min", "Toca para cambiar") {
-                    indiceDuracion = (indiceDuracion + 1) % entreno.duraciones.size
+                    control.ir(Pantalla.ElegirDuracion(entreno.id))
                 }
             }
         }
@@ -298,6 +297,29 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
         items(entreno.golpes.withIndex().toList()) { (i, g) ->
             Text(
                 "${i + 1}. ${g.zona}\n${g.efecto} · vel. ${g.velocidad} · ${segundos(g.segundos)}",
+                color = TintaSuave, fontSize = 11.sp, textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            )
+        }
+    }
+}
+
+/** Como en 2train: «¿Cuánto tiempo tienes?». La serie se repite hasta llenar ese tiempo. */
+@Composable
+private fun ElegirDuracion(control: ControlEntreno, entrenoId: String) {
+    val entreno = control.buscar(entrenoId) ?: return
+    val elegidos by control.minutos.collectAsState()
+    val actual = control.minutosDe(entreno, elegidos)
+    Lista("¿Cuánto tiempo tienes?") {
+        items(entreno.duraciones) { m ->
+            Opcion("$m min", if (m == actual) "Elegido" else null, principal = m == actual) {
+                control.elegirMinutos(entreno, m)
+                control.volver()
+            }
+        }
+        item {
+            Text(
+                "La serie se repite hasta llenar ese tiempo. Puedes pararla cuando quieras.",
                 color = TintaSuave, fontSize = 11.sp, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             )

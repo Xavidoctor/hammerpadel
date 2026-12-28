@@ -76,7 +76,7 @@ montar la cola de «Mi entreno» con series ya creadas.
   ],
   "preparadas": [
     { "id": "p-fondo-dr", "nombre": "Derecha y revés de fondo", "deporte": "padel",
-      "nivel": "intermedio", "categoria": "Fondo de pista", "duraciones": [10, 20, 30, 45],
+      "nivel": "intermedio", "categoria": "Fondo de pista", "duraciones": [5, 10, 15, 20, 30, 45, 60],
       "golpes": [ ... ] }
   ],
   "entreno": [ { "id": "p-fondo-dr", "minutos": 20 }, { "id": "r-41" } ]
@@ -84,7 +84,8 @@ montar la cola de «Mi entreno» con series ya creadas.
 ```
 
 `deporte`: `padel` o `tenis`. `nivel`: `iniciacion`, `intermedio` o `avanzado`.
-En las preparadas, `minutos` decide cuántas repeticiones caben. En tenis, el reloj pregunta individuales o dobles en el entreno rápido; de momento solo filtra
+`duraciones` son los minutos que se pueden elegir (en 2train: 5, 10, 15, 20, 30, 45 y 60; el
+reloj marca 15 por defecto). En las preparadas, `minutos` decide cuántas repeticiones caben. En tenis, el reloj pregunta individuales o dobles en el entreno rápido; de momento solo filtra
 por deporte y nivel.
 
 ## Máquina (móvil → reloj)

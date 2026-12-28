@@ -27,6 +27,9 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 private val PistaOscura = Color(0xFF0F2A66)
+// En 2train la pista de tenis es verde.
+private val TenisVerde = Color(0xFF2E6B47)
+private val TenisOscuro = Color(0xFF1A3F2A)
 private val Linea = Color(0xFFE9EEFC)
 
 /**
@@ -65,8 +68,9 @@ fun MiniPista(
         val origen = Offset(margen, margen)
 
         // Fondo y pista
-        drawRoundRect(PistaOscura, cornerRadius = CornerRadius(size.width * 0.1f))
-        drawRect(Pista, origen, campo)
+        val tenis = deporte == Deporte.TENIS
+        drawRoundRect(if (tenis) TenisOscuro else PistaOscura, cornerRadius = CornerRadius(size.width * 0.1f))
+        drawRect(if (tenis) TenisVerde else Pista, origen, campo)
         dibujarLineas(deporte, origen, campo)
 
         // Máquina, en el centro del fondo de arriba
