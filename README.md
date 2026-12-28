@@ -9,8 +9,8 @@ En el reloj está todo salvo crear series:
   series preparadas (deporte, nivel, duración) y mis series. Cada serie muestra una pista pequeña
   con la animación de a dónde irá cada bola.
 - «Mi entreno»: cola de series que se lanzan una detrás de otra.
-- Durante el entreno: bola, repetición y serie, efecto y velocidad, pausar y seguir, parar (con
-  confirmación), siguiente repetición, ajustar velocidad y tiempo entre bolas, tiempo restante.
+- Durante el entreno: bola, repetición y serie, efecto y velocidad, pausar y seguir, parar (para al
+  primer toque y luego pregunta seguir o terminar), siguiente repetición, ajustar velocidad y tiempo entre bolas, tiempo restante.
 - Disparo único, estado de la máquina (batería, bloqueada sin reserva) y avisar de una avería.
 - Vibra al pausar, al cambiar de repetición o de serie y al terminar. Pantalla siempre encendida durante
   el entreno.

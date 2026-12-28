@@ -44,6 +44,10 @@ Todos llevan `"v": 1` (versión) y `"tipo"`.
 { "v": 1, "tipo": "orden", "orden": "pausar", "seq": 12 }
 ```
 
+**Botón Parar** (igual en el móvil): al primer toque el reloj manda `pausar` y la máquina para
+en el acto; después pregunta «Entreno parado. ¿Seguir o terminar?». «Seguir» manda `seguir`;
+«Terminar» manda `parar`.
+
 `seq` sube en cada orden; el móvil puede ignorar una repetida.
 
 | `orden` | Campos extra | Qué hace el móvil |
@@ -51,7 +55,7 @@ Todos llevan `"v": 1` (versión) y `"tipo"`.
 | `lanzar` | `entrenoId` (id de la serie), `minutos` (opcional, en preparadas) | Lanza esa serie sola, si hay reserva |
 | `lanzar_entreno` | `series`: `[{ "id": "p-fondo-dr", "minutos": 20 }, { "id": "r-41" }]` | Lanza la cola entera, una serie detrás de otra, si hay reserva |
 | `pausar` / `seguir` | | Pausa o reanuda |
-| `parar` | | Termina el entreno |
+| `parar` | | Termina el entreno (después de «Terminar») |
 | `siguiente` | | Salta a la siguiente repetición (en la última, pasa a la siguiente serie de la cola) |
 | `ajustar_velocidad` | `cambio` (+1 / -1) | Sube o baja la velocidad de todas las bolas, de 1 a 10 |
 | `ajustar_ritmo` | `cambioS` (+0.5 / -0.5) | Cambia el tiempo entre bolas, de 1,5 a 8 s |

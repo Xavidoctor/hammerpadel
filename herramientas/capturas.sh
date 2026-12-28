@@ -82,8 +82,10 @@ tocar "Ajustar"; foto ajustes
 tocar "Subir Velocidad"; foto ajustes-velocidad
 tocar "Volver"
 tocar "Siguiente repetición"
-tocar "Parar"; foto confirmar-parar
-tocar "Sí, parar"; sleep 2; foto fin
+tocar "Parar"; foto parado
+tocar "Seguir"; sleep 2; foto seguir-tras-parar
+tocar "Parar"
+tocar "Terminar"; sleep 2; foto fin
 tocar "Hecho"
 tocar "Entrenar"
 tocar "Entreno rápido"

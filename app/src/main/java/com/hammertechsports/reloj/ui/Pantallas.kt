@@ -350,7 +350,7 @@ private fun EnCurso(control: ControlEntreno) {
             Text(e.golpe?.zona ?: "", color = TintaSuave, fontSize = 10.sp, maxLines = 1)
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Redondo(Icono.STOP, 38.dp, borde = true) { control.ir(Pantalla.ConfirmarParar) }
+                Redondo(Icono.STOP, 38.dp, borde = true) { control.parar() }
                 Redondo(if (enPausa) Icono.PLAY else Icono.PAUSA, 60.dp, descripcion = if (enPausa) "Seguir" else "Pausar", principal = true) { control.pausarOSeguir() }
                 Redondo(Icono.SIGUIENTE, 38.dp, borde = true) { control.ordenar(Orden.Siguiente) }
             }
@@ -402,11 +402,18 @@ private fun Regulador(nombre: String, valor: String, menos: () -> Unit, mas: () 
 private fun ConfirmarParar(control: ControlEntreno) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("¿Parar el entreno?", color = Tinta, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text("Entreno parado", color = Acento, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text("¿Seguir o terminar?", color = Tinta, fontSize = 14.sp)
             Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Redondo(Icono.CERRAR, 52.dp, descripcion = "No, seguir", borde = true) { control.volver() }
-                Redondo(Icono.CHECK, 52.dp, descripcion = "Sí, parar", fondo = Rojo) { control.parar() }
+            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Redondo(Icono.PLAY, 52.dp, descripcion = "Seguir", principal = true) { control.seguirTrasParar() }
+                    Text("Seguir", color = TintaSuave, fontSize = 11.sp)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Redondo(Icono.STOP, 52.dp, descripcion = "Terminar", fondo = Rojo) { control.terminar() }
+                    Text("Terminar", color = TintaSuave, fontSize = 11.sp)
+                }
             }
         }
     }

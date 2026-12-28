@@ -163,8 +163,19 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
         else -> Unit
     }
 
+    /** Botón Parar: la máquina para al primer toque y luego se pregunta seguir o terminar. */
     fun parar() {
-        volver() // primero cerrar la confirmación: al parar se abre el resumen al instante
+        if (estado.value.estado == Estado.EN_MARCHA) ordenar(Orden.Pausar)
+        ir(Pantalla.ConfirmarParar)
+    }
+
+    fun seguirTrasParar() {
+        volver()
+        if (estado.value.estado == Estado.EN_PAUSA) ordenar(Orden.Seguir)
+    }
+
+    fun terminar() {
+        volver() // primero cerrar la pregunta: al terminar se abre el resumen al instante
         ordenar(Orden.Parar)
     }
 
