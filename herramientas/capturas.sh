@@ -34,6 +34,13 @@ tocar() {
   return 1
 }
 
+rafaga() {
+  for k in 1 2 3 4 5 6; do
+    adb exec-out screencap -p > "$SALIDA/vuelo-$1-$k.png"
+    sleep 0.15
+  done
+}
+
 atras() { adb shell input keyevent KEYCODE_BACK; sleep 1; }
 
 # Espera a que el reloj termine de arrancar y se salta el asistente inicial.
@@ -63,6 +70,7 @@ tocar "Pádel"; foto nivel
 tocar "Intermedio"; foto lista-preparados
 tocar "Derecha y revés de fondo"; foto detalle
 tocar "Lanzar ahora"; sleep 6; foto en-curso
+rafaga padel
 atras; foto en-pausa
 atras; sleep 3
 tocar "Ajustar"; foto ajustes
@@ -77,7 +85,9 @@ tocar "Tenis"; foto rapido-modalidad
 tocar "Dobles"; tocar "Avanzado"; foto rapido-objetivo
 atras; atras; atras; atras
 tocar "Mis rutinas"; foto mis-rutinas
-atras; atras
+tocar "Tenis: cruzados"; tocar "Lanzar ahora"; sleep 5; foto en-curso-tenis
+rafaga tenis
+tocar "Parar"; tocar "Sí, parar"; tocar "Hecho"
 tocar "Disparo único"; tocar "Lanzar una bola"; foto disparo-unico
 atras
 tocar "Avisar de una avería"; foto averia

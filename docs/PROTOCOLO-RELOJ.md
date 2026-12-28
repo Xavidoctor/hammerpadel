@@ -97,6 +97,18 @@ por deporte y nivel.
 
 `estado`: `sin_entreno`, `en_marcha`, `en_pausa` o `terminado`.
 
+### Dónde bota cada bola (mapa de la pista)
+
+Cada `golpe` (en catálogo y estado) puede llevar `x` e `y`, de 0 a 1, en el lado del jugador:
+`x` de 0 (revés, izquierda) a 1 (derecha) e `y` de 0 (red) a 1 (fondo). Son los mismos puntos
+de la pista de «Crear sesión» de 2train, pasados a 0-1. Si no vienen, el reloj los calcula por el
+nombre de la zona (Red, Media pista, Fondo, Esquina + revés, centro o derecha). El bote es
+aproximado hasta calibrar la máquina. `deporte` decide si se dibuja pista de pádel o de tenis.
+
+```json
+"golpe": { "zona": "Fondo · derecha", "efecto": "Cortado", "velocidad": 6, "segundos": 2.5, "x": 0.74, "y": 0.86 }
+```
+
 ## Seguridad
 
 - La parada del reloj es una ayuda, **no un paro de emergencia**.

@@ -110,6 +110,8 @@ object Protocolo {
         efecto = j.optString("efecto"),
         velocidad = j.optInt("velocidad"),
         segundos = j.optDouble("segundos", 3.0),
+        x = if (j.has("x")) j.optDouble("x").toFloat() else null,
+        y = if (j.has("y")) j.optDouble("y").toFloat() else null,
     )
 
     private fun deporte(clave: String) =

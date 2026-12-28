@@ -6,7 +6,30 @@ data class Golpe(
     val efecto: String, // Plano, Topspin, Cortado, Liftado
     val velocidad: Int, // 1 a 10
     val segundos: Double, // tiempo hasta la siguiente bola
-)
+    // Dónde bota, en el lado del jugador: x de 0 (revés) a 1 (derecha), y de 0 (red) a 1 (fondo).
+    // Si el móvil no lo manda, se calcula a partir del nombre de la zona.
+    val x: Float? = null,
+    val y: Float? = null,
+) {
+    fun bote(): Pair<Float, Float> {
+        if (x != null && y != null) return x.coerceIn(0f, 1f) to y.coerceIn(0f, 1f)
+        val z = zona.lowercase()
+        val esquina = "esquina" in z
+        val px = when {
+            "revés" in z || "reves" in z -> if (esquina) 0.1f else 0.27f
+            "derecha" in z -> if (esquina) 0.9f else 0.73f
+            else -> 0.5f
+        }
+        val py = when {
+            "red" in z -> 0.2f
+            "media" in z -> 0.5f
+            esquina -> 0.92f
+            "fondo" in z -> 0.82f
+            else -> 0.6f
+        }
+        return px to py
+    }
+}
 
 enum class Deporte(val texto: String) { PADEL("Pádel"), TENIS("Tenis") }
 
