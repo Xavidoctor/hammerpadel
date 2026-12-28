@@ -49,7 +49,7 @@ export default function Comprar() {
             <p>
               Entrenar con una máquina lanzapelotas permite repetir el mismo golpe muchas veces seguidas,
               sin depender de un compañero y aprovechando mejor el tiempo de pista. Con su app eliges
-              entrenamientos preparados, para ti solo o para grupos de hasta 4 personas, o los personalizas.
+              series preparadas, para ti solo o para grupos de hasta 4 personas, o creas las tuyas.
             </p>
             <h2>Especificaciones técnicas</h2>
             <dl className="spec">

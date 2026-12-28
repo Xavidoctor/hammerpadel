@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const pasos = [
   {
     t: "Reserva tu sesión",
-    d: `Elige localidad, día y hora, con al menos 6 horas de antelación. ${servicio.confirmacionTexto}. Descarga la app gratis y prepara tu entrenamiento.`,
+    d: `Elige localidad, día y hora, con al menos 6 horas de antelación. ${servicio.confirmacionTexto}. Descarga la app gratis y prepara tu entreno.`,
   },
   { t: "Te la llevamos", d: `${servicio.entregaTexto}: de club, de urbanización o privada, en ${localidades.map((l) => l.nombre).join(", ")}.` },
   { t: "Entrena a tu ritmo", d: "Con 60 pelotas y un recogebolas incluidos. Tú golpeas, la máquina repite, sin esperar a un compañero." },
@@ -100,7 +100,7 @@ export default function ComoFunciona() {
           </div>
         </section>
 
-        <AppBloque intro="Con la app eliges un entrenamiento preparado, para ti solo o para un grupo de hasta 4 personas, o creas el tuyo. Lo dejas listo antes de llegar y en la pista solo entrenas." />
+        <AppBloque intro="Con la app eliges series preparadas, para ti solo o para un grupo de hasta 4 personas, o creas las tuyas. Las pones en cola en «Mi entreno» antes de llegar y en la pista solo entrenas." />
 
         <section aria-labelledby="t-recoger" className="uso uso--flush">
           <h2 id="t-recoger" className="section-title">Y al acabar la serie, recoge en segundos</h2>
