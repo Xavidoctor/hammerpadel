@@ -252,10 +252,15 @@ private fun Detalle(control: ControlEntreno, p: Pantalla.Detalle) {
     }
     val minutosElegidos = entreno.duraciones.getOrNull(indiceDuracion)
     Lista(titulo = null) {
+        // Título y pista juntos, centrados en la pantalla, para que el título no choque con la hora.
+        item { Spacer(Modifier.height(1.dp)) }
         item {
-            Titulo(entreno.nombre, listOfNotNull(entreno.deporte.texto, entreno.nivel?.texto).joinToString(" · "))
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Titulo(entreno.nombre, listOfNotNull(entreno.deporte.texto, entreno.nivel?.texto).joinToString(" · "))
+                Spacer(Modifier.height(4.dp))
+                VistaPrevia(entreno)
+            }
         }
-        item { VistaPrevia(entreno) }
         item {
             val primero = entreno.golpes.firstOrNull()
             val resumen = buildString {
