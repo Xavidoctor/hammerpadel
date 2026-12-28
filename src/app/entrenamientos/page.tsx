@@ -75,6 +75,15 @@ const golpes: { t: string; nivel: Nivel; foco: string; d: string; claves: string
   },
 ];
 
+/** Nombres de la app, iguales en el móvil, el reloj, el panel y la web (Xavi, 28/12/2026). */
+const nombresApp = [
+  { t: "Bola", d: "Un lanzamiento de la máquina." },
+  { t: "Serie", d: "Una secuencia de bolas que se repite. Puedes usar las «Series preparadas» o hacer las tuyas con «Crear serie»; se guardan en «Mis series»." },
+  { t: "Repetición", d: "Cada vuelta completa de una serie." },
+  { t: "Entreno", d: "Las series que pones en cola para el día, en «Mi entreno»." },
+  { t: "Sesión", d: `La reserva de alquiler: ${alquiler.duracionTexto} con la máquina en tu pista.` },
+];
+
 const sesion = [
   { min: "10 min", t: "Calentamiento", d: "Movilidad articular, desplazamientos suaves y golpes sin fuerza." },
   { min: "25 min", t: "Golpe principal", d: "Un solo golpe, en series cortas con pausas. Calidad antes que cantidad." },
@@ -115,9 +124,18 @@ export default function Entrenamientos() {
         </section>
 
         <AppBloque
-          titulo="Entrenamientos listos en la app"
-          intro="La app de la máquina trae entrenamientos preparados para jugar solo o en grupos de hasta 4 personas, y te deja personalizarlos. Prepáralos antes de ir a la pista."
+          titulo="Series listas en la app"
+          intro="La app de la máquina trae series preparadas para jugar solo o en grupos de hasta 4 personas, y te deja crear las tuyas. Ponlas en cola en «Mi entreno» antes de ir a la pista."
         />
+
+        <section aria-labelledby="t-nombres" className="prose">
+          <h2 id="t-nombres">Cómo se llama cada cosa en la app</h2>
+          <dl className="spec">
+            {nombresApp.map((n) => (
+              <div key={n.t}><dt>{n.t}</dt><dd>{n.d}</dd></div>
+            ))}
+          </dl>
+        </section>
 
         <section aria-labelledby="t-sesion" className="prose-wide">
           <h2 id="t-sesion" className="section-title">Una sesión de {alquiler.duracionTexto}, organizada</h2>
@@ -145,8 +163,8 @@ export default function Entrenamientos() {
             <li>Ante dolor o molestias, para. Si tienes una lesión, consulta antes con un profesional.</li>
           </ul>
           <p className="notice">
-            <strong>Contenido orientativo.</strong> Estos ejercicios son generales de pádel. Los
-            entrenamientos de la máquina están en su app; aquí publicaremos ejemplos cuando estén
+            <strong>Contenido orientativo.</strong> Estos ejercicios son generales de pádel. Las
+            series de la máquina están en su app; aquí publicaremos ejemplos cuando estén
             documentados. ¿Eres entrenador y quieres colaborar? <Link href="/clubes">Escríbenos</Link>.
           </p>
         </section>

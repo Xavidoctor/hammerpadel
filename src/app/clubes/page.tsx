@@ -23,7 +23,7 @@ const perfiles = [
   {
     t: "Academias",
     d: "Un recurso para que los alumnos practiquen lo trabajado en clase, también entre sesiones con el entrenador.",
-    usos: ["Grupos de hasta 4 con entrenamientos preparados", "Práctica autónoma entre clases", "Campus y clínics"],
+    usos: ["Grupos de hasta 4 con series preparadas", "Práctica autónoma entre clases", "Campus y clínics"],
   },
   {
     t: "Clubes",
@@ -98,7 +98,7 @@ export default function Clubes() {
 
         <AppBloque
           titulo="Clases de grupo, ya preparadas"
-          intro="La app trae entrenamientos para grupos de hasta 4 personas. Prepara la clase antes de llegar y dedica la hora de pista a corregir."
+          intro="La app trae series preparadas para grupos de hasta 4 personas. Prepara la clase antes de llegar y dedica la hora de pista a corregir."
         />
 
         <section aria-labelledby="t-form-clubes" className="sections__form">

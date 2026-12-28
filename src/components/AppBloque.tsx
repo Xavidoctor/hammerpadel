@@ -7,7 +7,7 @@ export function AppBloque({ titulo, intro, id = "t-app" }: { titulo?: string; in
     <section className="app-block" aria-labelledby={id}>
       <div className="stack">
         <p className="kicker">App · {app.nombre}</p>
-        <h2 id={id} className="section-title">{titulo ?? "Tu entrenamiento, preparado en el móvil"}</h2>
+        <h2 id={id} className="section-title">{titulo ?? "Tu entreno, preparado en el móvil"}</h2>
         <p className="lede">{intro ?? app.lema}</p>
         <AppMockup className="app-block__mock" />
       </div>

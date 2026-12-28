@@ -206,7 +206,7 @@ export default function Inicio() {
         <div className="wrap split split--app">
           <div className="stack" data-sc-in>
             <p className="kicker">La app {app.nombre}</p>
-            <h2 id="t-app" className="display display--md">Prepara el entrenamiento antes de llegar a la pista</h2>
+            <h2 id="t-app" className="display display--md">Prepara tu entreno antes de llegar a la pista</h2>
             <ul className="app__datos">{app.datos.map((d) => <li key={d}>{d}</li>)}</ul>
             <ul className="app__puntos">
               {app.puntos.map((pt) => (
