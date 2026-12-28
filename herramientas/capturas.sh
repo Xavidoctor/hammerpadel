@@ -13,7 +13,7 @@ foto() {
 }
 
 tocar() {
-  for intento in 1 2 3 4; do
+  for intento in 1 2 3 4 5 6 7; do
     adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
     adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
     if pos=$(python3 herramientas/tocar.py /tmp/u.xml "$1"); then
@@ -21,7 +21,11 @@ tocar() {
       sleep 1.2
       return 0
     fi
-    adb shell input swipe 200 330 200 130 300   # baja la lista y vuelve a buscar
+    if [ $intento -le 3 ]; then
+      adb shell input swipe 227 330 227 130 300   # baja la lista y vuelve a buscar
+    else
+      adb shell input swipe 227 130 227 380 300   # sube la lista
+    fi
     sleep 0.8
   done
   echo "No encuentro: $1"

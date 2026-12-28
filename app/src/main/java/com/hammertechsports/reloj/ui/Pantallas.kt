@@ -241,7 +241,7 @@ private fun EnCurso(control: ControlEntreno) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 e.nombre.uppercase(), color = Acento, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(130.dp), textAlign = TextAlign.Center,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(150.dp), textAlign = TextAlign.Center,
             )
             Row(verticalAlignment = Alignment.Bottom) {
                 Text("${e.bolaEnSerie}", color = Tinta, fontSize = 40.sp, fontWeight = FontWeight.Black)

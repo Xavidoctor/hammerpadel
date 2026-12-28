@@ -126,8 +126,8 @@ class ControlEntreno(app: Application) : AndroidViewModel(app) {
     }
 
     fun parar() {
+        volver() // primero cerrar la confirmación: al parar se abre el resumen al instante
         ordenar(Orden.Parar)
-        volver()
     }
 
     fun disparoUnico(efecto: String, velocidad: Int) {
