@@ -294,6 +294,20 @@ public struct Confirmacion: Equatable {
     public var ok: Bool
     public var motivo: String?
     public var mensaje: String
+    /// Respuesta a «guardar_jugada»: cuánto se guardó de verdad.
+    public var jugada: JugadaGuardada?
+    public init(seq: Int, orden: String, ok: Bool, motivo: String? = nil, mensaje: String = "", jugada: JugadaGuardada? = nil) {
+        self.seq = seq; self.orden = orden; self.ok = ok; self.motivo = motivo; self.mensaje = mensaje; self.jugada = jugada
+    }
+}
+
+public struct JugadaGuardada: Equatable {
+    public var segundos: Double
+    public var pedidos: Int
+    public var completo: Bool
+    public init(segundos: Double, pedidos: Int = 15, completo: Bool = false) {
+        self.segundos = segundos; self.pedidos = pedidos; self.completo = completo
+    }
 }
 
 /// Frase del entrenador de voz para el reloj.
@@ -302,6 +316,12 @@ public struct FraseVoz: Equatable {
     public var texto: String
     public var vibra: String        // corta, doble, larga
     public var hablar: Bool
+    /// Idioma del entrenador (por ejemplo "es-ES", "en-GB"), que puede ser otro que el de la app.
+    /// nil = español, como hasta ahora.
+    public var idioma: String?
+    public init(n: Int, texto: String, vibra: String = "corta", hablar: Bool = true, idioma: String? = nil) {
+        self.n = n; self.texto = texto; self.vibra = vibra; self.hablar = hablar; self.idioma = idioma
+    }
 }
 
 /// Datos del reloj que 2train usa para decidir dónde suena el entrenador.
@@ -310,8 +330,11 @@ public struct InfoReloj: Equatable {
     public var motor: String?
     public var volumen: Double?     // 0 a 1
     public var bateria: Int?
-    public init(vozDisponible: Bool, motor: String? = nil, volumen: Double? = nil, bateria: Int? = nil) {
+    /// Idiomas con voz instalada en el reloj (propuesta: 2train puede usarlo para elegir dónde suena).
+    public var idiomas: [String]?
+    public init(vozDisponible: Bool, motor: String? = nil, volumen: Double? = nil, bateria: Int? = nil, idiomas: [String]? = nil) {
         self.vozDisponible = vozDisponible; self.motor = motor; self.volumen = volumen; self.bateria = bateria
+        self.idiomas = idiomas
     }
 }
 
@@ -355,6 +378,8 @@ public enum Orden: Equatable {
     case realPropuesta(accion: String)          // aceptar, corregir, descartar
     case visionEmpezar, visionParar, visionSeguimiento
     case visionJugada(id: String, t: Int64, segundos: Int)
+    /// Vision dentro de 2train (rama de unión): guarda los últimos 15 o 30 s.
+    case guardarJugada(segundos: Int)
     case resumenGuardar(id: String, modo: String)   // sustituir, juntar
     case resumenCerrar(id: String)
     case actividad(Actividad)
@@ -383,6 +408,7 @@ public enum Orden: Equatable {
         case .visionParar: return "vision_parar"
         case .visionSeguimiento: return "vision_seguimiento"
         case .visionJugada: return "vision_jugada"
+        case .guardarJugada: return "guardar_jugada"
         case .resumenGuardar: return "resumen_guardar"
         case .resumenCerrar: return "resumen_cerrar"
         case .actividad: return "actividad"

@@ -46,6 +46,7 @@ final class ProtocoloTests: XCTestCase {
         ("actividad", .actividad(Actividad(id: "a-5d1e", inicio: 1767021600000, fin: 1767024000000, deporte: .padel,
                                            minutos: 40, pasos: 3820, distanciaM: 2634, kcal: 412, pulsoMedio: 124,
                                            pulsoMax: 168, sesionId: "ses-1767020000000")), 25),
+        ("guardar_jugada", .guardarJugada(segundos: 30), 26),
     ]
 
     // Cada orden que manda el reloj es exactamente la del contrato.
@@ -141,6 +142,19 @@ final class ProtocoloTests: XCTestCase {
         XCTAssertEqual(no.seq, 21)
         XCTAssertEqual(no.motivo, "sin_grabar")
         XCTAssertTrue(no.mensaje.hasPrefix("Vision solo sigue la pelota"))
+    }
+
+    func testLeeConfirmacionDeJugada() throws {
+        guard case let .confirmacion(c)? = Protocolo.leer(try ejemplo("confirmacion-jugada.json")) else { return XCTFail() }
+        XCTAssertEqual(c.jugada, JugadaGuardada(segundos: 8.4, pedidos: 30, completo: false))
+        XCTAssertEqual(c.orden, "guardar_jugada")
+    }
+
+    func testVozConIdiomaDelEntrenador() throws {
+        let j = #"{"v":1,"tipo":"voz","n":3,"texto":"Go to the net","idioma":"en-GB"}"#
+        guard case let .voz(v)? = Protocolo.leer(Data(j.utf8)) else { return XCTFail() }
+        XCTAssertEqual(v.idioma, "en-GB")
+        XCTAssertTrue(v.hablar)
     }
 
     func testLeeEnlaceYVoz() throws {

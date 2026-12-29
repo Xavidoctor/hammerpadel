@@ -50,6 +50,7 @@ public enum Protocolo {
         j["voz"] = voz
         if let v = i.volumen { j["volumen"] = (v * 100).rounded() / 100 }
         if let b = i.bateria { j["bateria"] = b }
+        if let l = i.idiomas { voz["idiomas"] = l; j["voz"] = voz }
         return datos(j)
     }
 
@@ -82,18 +83,10 @@ public enum Protocolo {
         case let .realDeshacer(n): j["n"] = n
         case let .realPropuesta(accion): j["accion"] = accion
         case let .visionJugada(id, t, segundos): j["id"] = id; j["t"] = t; j["segundos"] = segundos
+        case let .guardarJugada(segundos): j["segundos"] = segundos == 30 ? 30 : 15
         case let .resumenGuardar(id, modo): j["id"] = id; j["modo"] = modo
         case let .resumenCerrar(id): j["id"] = id
-        case let .actividad(a):
-            var x: [String: Any] = ["id": a.id, "inicio": a.inicio, "fin": a.fin, "deporte": a.deporte.rawValue,
-                                    "minutos": a.minutos]
-            if let v = a.pasos { x["pasos"] = v }
-            if let v = a.distanciaM { x["distanciaM"] = v }
-            if let v = a.kcal { x["kcal"] = v }
-            if let v = a.pulsoMedio { x["pulsoMedio"] = v }
-            if let v = a.pulsoMax { x["pulsoMax"] = v }
-            if let v = a.sesionId { x["sesionId"] = v }
-            j["actividad"] = x
+        case let .actividad(a): j["actividad"] = JsonActividad.aDic(a)
         case .pausar, .seguir, .parar, .siguiente, .realTerminar, .visionEmpezar, .visionParar, .visionSeguimiento:
             break
         }
@@ -112,11 +105,17 @@ public enum Protocolo {
         case "confirmacion":
             return .confirmacion(Confirmacion(seq: entero(j["seq"]) ?? -1, orden: texto(j["orden"]) ?? "",
                                               ok: logico(j["ok"]), motivo: texto(j["motivo"]),
-                                              mensaje: texto(j["mensaje"]) ?? ""))
+                                              mensaje: texto(j["mensaje"]) ?? "",
+                                              jugada: (j["jugada"] as? [String: Any]).map { g in
+                                                  JugadaGuardada(segundos: decimal(g["segundos"]) ?? 0,
+                                                                 pedidos: entero(g["pedidos"]) ?? 15,
+                                                                 completo: logico(g["completo"]))
+                                              }))
         case "enlace": return .enlace(appCerrada: texto(j["app"]) == "cerrada")
         case "voz":
             return .voz(FraseVoz(n: entero(j["n"]) ?? 0, texto: texto(j["texto"]) ?? "",
-                                 vibra: texto(j["vibra"]) ?? "corta", hablar: (j["hablar"] as? Bool) ?? true))
+                                 vibra: texto(j["vibra"]) ?? "corta", hablar: (j["hablar"] as? Bool) ?? true,
+                                 idioma: texto(j["idioma"]).flatMap { $0.isEmpty ? nil : $0 }))
         case "voz_parar": return .vozParar
         case let otro: return .desconocido(tipo: otro, json: j)
         }

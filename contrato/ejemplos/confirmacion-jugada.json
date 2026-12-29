@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "tipo": "confirmacion",
+  "seq": 26,
+  "orden": "guardar_jugada",
+  "ok": true,
+  "mensaje": "Solo había 8 s grabados: guardados",
+  "jugada": {
+    "segundos": 8.4,
+    "pedidos": 30,
+    "completo": false
+  }
+}

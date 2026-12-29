@@ -25,6 +25,10 @@ public enum Pantalla: Hashable {
     case pararVision
     case resumen
     case resumenGuardado(juntado: Bool)
+    case historial
+    case detalleHistorial(id: String)
+    case permisoActividad
+    case ajustesReloj
 }
 
 /// Cómo está el enlace con 2train (la línea de estado del inicio).
@@ -74,8 +78,10 @@ public final class ControlReloj {
     public private(set) var alcanzable = false
     /// Última frase del entrenador, para mostrarla un momento encima.
     public private(set) var frase: FraseVoz?
-    /// Texto corto de lo último que dijo el móvil sobre una orden («Enviando…», o por qué no pudo).
+    /// Texto corto de lo último que dijo el móvil sobre una orden (por qué no pudo, o «Jugada guardada»).
     public private(set) var nota: String?
+    /// La nota es un error (rojo) o una buena noticia.
+    public private(set) var notaEsError = true
     /// Órdenes enviadas que esperan confirmación, por número de envío.
     public private(set) var pendientes: [Int: String] = [:]
     /// Puntos del partido real marcados sin conexión: se reenvían al volver (llevan id, no se duplican).
@@ -85,6 +91,26 @@ public final class ControlReloj {
     /// Segundos de la jugada que guarda Vision.
     public private(set) var segundosJugada = 30
     private var resumenVisto = ""
+
+    // Actividad (pulso, pasos, calorías) e historial, como el reloj Wear OS 0.7.1.
+    private let almacen: Almacen?
+    /// El jugador permitió medir con el reloj. Apagado por defecto.
+    public private(set) var medirActividad = false
+    /// Mostrar el recuadro de pulso y calorías durante el entreno.
+    public private(set) var recuadroActividad = true
+    public private(set) var midiendo = false
+    public private(set) var medida: MedidaEnVivo?
+    public private(set) var historial: [EntradaHistorial] = []
+    public private(set) var actividadPorEnviar: [Actividad] = []
+    /// La app empieza a medir (deporte) y deja de medir (id de la sesión de 2train si la hay).
+    public var alEmpezarMedicion: ((Deporte) -> Void)?
+    public var alTerminarMedicion: ((String?) -> Void)?
+    private var sinEntrenoDesde: Int64?
+    private var sesionDeLaMedicion: String?
+    // «Guardar jugada» con Vision dentro de 2train: se repite con el mismo número hasta 24 s.
+    private var jugadaEnCurso: (seq: Int, datos: Data, desde: Int64, ultimo: Int64, segundos: Int)?
+    public static let esperaJugadaMs: Int64 = 24_000
+    public static let repetirJugadaMs: Int64 = 3_000
     private var habiaReal = false
     private var reloj: () -> Int64 = { Int64(Date().timeIntervalSince1970 * 1000) }
 
@@ -93,8 +119,13 @@ public final class ControlReloj {
     private var seq = 0
     private var anterior = EstadoSesion()
 
-    public init(transporte: Transporte?) {
+    public init(transporte: Transporte?, almacen: Almacen? = nil) {
         self.transporte = transporte
+        self.almacen = almacen
+        medirActividad = almacen?.texto("medir") == "si"
+        recuadroActividad = almacen?.texto("recuadro") != "no"
+        historial = JsonActividad.leerHistorial(almacen?.texto("historial"))
+        actividadPorEnviar = JsonActividad.leerCola(almacen?.texto("pendientes"))
         demo.alCambiar = { [weak self] _ in self?.alCambiarEstado() }
         transporte?.alRecibir = { [weak self] datos in self?.recibir(datos) }
         transporte?.alCambiarAlcance = { [weak self] si in self?.cambioDeAlcance(si) }
@@ -127,7 +158,7 @@ public final class ControlReloj {
     /// El transporte avisa de que el móvil aparece o desaparece.
     public func cambioDeAlcance(_ si: Bool) {
         alcanzable = si
-        if si { saludar(); reenviarReal() }
+        if si { saludar(); reenviarReal(); enviarActividad() }
         avisar()
     }
 
@@ -323,14 +354,29 @@ public final class ControlReloj {
         if pantalla == .pararVision { volver() }
     }
 
+    /// Con Vision dentro de 2train usa «guardar_jugada» (15 o 30 s, se repite hasta 24 s con el mismo
+    /// número para que no se guarde dos veces); con Vision como app aparte, «vision_jugada».
     public func guardarJugada() {
         let t = reloj()
-        enviar(.visionJugada(id: "j-" + String(t, radix: 16), t: t, segundos: segundosJugada))
+        if conMovil && catalogo.admite("guardar_jugada") {
+            let s = segundosJugada == 30 ? 30 : 15
+            seq += 1
+            let datos = Protocolo.orden(.guardarJugada(segundos: s), seq: seq)
+            pendientes[seq] = "guardar_jugada"
+            jugadaEnCurso = (seq, datos, t, t, s)
+            transporte?.enviar(ruta: Protocolo.rutaOrden, datos: datos) { _ in }
+        } else {
+            enviar(.visionJugada(id: "j-" + String(t, radix: 16), t: t, segundos: segundosJugada))
+        }
     }
 
-    /// Cambia los segundos de la jugada entre los que ofrece Vision (por ejemplo 15, 30, 60).
+    /// true mientras se espera la respuesta a «Guardar jugada».
+    public var guardandoJugada: Bool { jugadaEnCurso != nil }
+
+    /// Cambia los segundos de la jugada entre los que ofrece Vision (15 o 30 con Vision en 2train).
     public func otrosSegundos() {
-        let opciones = vision?.jugadaS.isEmpty == false ? vision!.jugadaS : [15, 30, 60]
+        let enUnion = conMovil && catalogo.admite("guardar_jugada")
+        let opciones = enUnion ? [15, 30] : (vision?.jugadaS.isEmpty == false ? vision!.jugadaS : [15, 30, 60])
         let i = opciones.firstIndex(of: segundosJugada).map { ($0 + 1) % opciones.count } ?? 0
         segundosJugada = opciones[i]
         avisar()
@@ -367,6 +413,7 @@ public final class ControlReloj {
         case let .catalogo(c):
             catalogoMovil = c
             appCerrada = false
+            enviarActividad()
             if cola.isEmpty { cola = c.entreno } // su «Mi entreno» como cola de partida
             avisar()
         case let .maquina(mq):
@@ -378,9 +425,22 @@ public final class ControlReloj {
             alCambiarEstado()
         case let .confirmacion(c):
             let orden = pendientes.removeValue(forKey: c.seq) ?? c.orden
-            if c.ok { nota = nil }
+            if let j = jugadaEnCurso, j.seq == c.seq {
+                jugadaEnCurso = nil
+                if c.ok {
+                    let s = c.jugada.map { max(Int($0.segundos.rounded()), 1) } ?? j.segundos
+                    nota = c.jugada?.completo == false && !c.mensaje.isEmpty ? c.mensaje : "Jugada guardada · \(s) s"
+                    notaEsError = false
+                    alAvisar?(.disparo)
+                } else {
+                    nota = c.mensaje.isEmpty ? "No se pudo guardar la jugada" : c.mensaje
+                    notaEsError = true
+                    alAvisar?(.error)
+                }
+            } else if c.ok { if notaEsError { nota = nil } }
             else {
                 nota = c.mensaje.isEmpty ? "2train no pudo hacer «\(orden)»" : c.mensaje
+                notaEsError = true
                 alAvisar?(.error)
             }
             avisar()
@@ -401,6 +461,102 @@ public final class ControlReloj {
         }
     }
 
+    // MARK: Latido (cada 250 ms desde la app)
+
+    /// Repite «guardar_jugada» si no hay respuesta y cierra la actividad tras 20 min sin entreno.
+    public func latido() {
+        let ahora = reloj()
+        if let j = jugadaEnCurso {
+            if ahora - j.desde >= Self.esperaJugadaMs {
+                jugadaEnCurso = nil
+                pendientes.removeValue(forKey: j.seq)
+                nota = "Sin respuesta de 2train: la jugada puede no haberse guardado"
+                notaEsError = true
+                alAvisar?(.error)
+                avisar()
+            } else if ahora - j.ultimo >= Self.repetirJugadaMs {
+                jugadaEnCurso?.ultimo = ahora
+                transporte?.enviar(ruta: Protocolo.rutaOrden, datos: j.datos) { _ in }
+            }
+        }
+        if midiendo {
+            let hay = hayEntreno
+            if hay { sinEntrenoDesde = nil } else if sinEntrenoDesde == nil { sinEntrenoDesde = ahora }
+            if ReglasActividad.debeCerrar(midiendo: true, hayEntreno: hay,
+                                          sinEntrenoDesdeMs: sinEntrenoDesde.map { ahora - $0 }) {
+                terminarMedicion()
+            }
+        }
+    }
+
+    // MARK: Actividad
+
+    private var hayEntreno: Bool {
+        estado.estado.activo || (conMovil && real.map { !$0.terminado } == true)
+    }
+
+    /// El jugador permite (o deja de permitir) medir pulso y pasos con el reloj.
+    public func permitirActividad(_ si: Bool) {
+        medirActividad = si
+        almacen?.guardar(si ? "si" : "no", "medir")
+        if !si && midiendo { terminarMedicion() }
+        if pantalla == .permisoActividad { volver() } else { avisar() }
+    }
+
+    public func cambiarRecuadro() {
+        recuadroActividad.toggle()
+        almacen?.guardar(recuadroActividad ? "si" : "no", "recuadro")
+        avisar()
+    }
+
+    /// La app manda lo que va midiendo (para el recuadro).
+    public func actualizarMedida(_ m: MedidaEnVivo) { medida = m; avisar() }
+
+    private func empezarMedicion() {
+        guard medirActividad, !midiendo else { return }
+        midiendo = true
+        sinEntrenoDesde = nil
+        sesionDeLaMedicion = nil
+        medida = nil
+        alEmpezarMedicion?(estado.origen == .movil ? estado.deporte : (real?.deporte ?? estado.deporte))
+    }
+
+    private func terminarMedicion() {
+        guard midiendo else { return }
+        midiendo = false
+        medida = nil
+        alTerminarMedicion?(sesionDeLaMedicion)
+        avisar()
+    }
+
+    /// La app terminó de medir: se guarda en «Últimos entrenos» y se manda a 2train (o espera al móvil).
+    public func registrarActividad(_ a: Actividad) {
+        historial = ReglasActividad.apuntar(historial, EntradaHistorial(id: a.sesionId ?? a.id, fecha: a.fin, actividad: a))
+        actividadPorEnviar = ReglasActividad.encolar(actividadPorEnviar, a)
+        guardarActividad()
+        enviarActividad()
+        avisar()
+    }
+
+    private func enviarActividad() {
+        guard conMovil, alcanzable, catalogo.admite("actividad") else { return }
+        for a in actividadPorEnviar {
+            enviar(.actividad(a)) { [weak self] llego in
+                guard let self, llego else { return }
+                self.actividadPorEnviar.removeAll { $0.id == a.id }
+                self.guardarActividad()
+                self.avisar()
+            }
+        }
+    }
+
+    private func guardarActividad() {
+        almacen?.guardar(JsonActividad.historial(historial), "historial")
+        almacen?.guardar(JsonActividad.cola(actividadPorEnviar), "pendientes")
+    }
+
+    public func entradaHistorial(_ id: String) -> EntradaHistorial? { historial.first { $0.id == id } }
+
     /// Quita la frase del entrenador o la nota (la interfaz lo llama pasado un rato).
     public func olvidarFrase() { frase = nil; avisar() }
     public func olvidarNota() { nota = nil; avisar() }
@@ -417,6 +573,17 @@ public final class ControlReloj {
     }
 
     private func alCambiarEstado() {
+        if let r = estadoMovil?.resumen, conMovil, r.id != resumenVisto {
+            var copia = r
+            copia.guardable = false
+            historial = ReglasActividad.apuntar(historial, EntradaHistorial(id: r.id, fecha: reloj(), resumen: copia))
+            guardarActividad()
+            if midiendo { sesionDeLaMedicion = r.id; terminarMedicion() }
+        }
+        if hayEntreno { empezarMedicion() }
+        else if midiendo && demo.estado.estado == .terminado && estadoMovil?.estado != .enMarcha && !conMovil {
+            terminarMedicion()
+        }
         let nuevo = estado
         avisarCambio(anterior, nuevo)
         seguirEntreno(anterior, nuevo)

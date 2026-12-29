@@ -202,6 +202,113 @@ final class ControlTests: XCTestCase {
         XCTAssertEqual(t.enviados.last?.json["segundos"] as? Int, 60)
     }
 
+    // Vision dentro de 2train: «guardar_jugada» se repite con el mismo número hasta la respuesta.
+    func testGuardarJugadaSeRepiteConElMismoNumero() throws {
+        let t = TransporteDePrueba()
+        var ahora: Int64 = 1_000_000
+        let c = ControlReloj(transporte: t)
+        c.usarReloj { ahora }
+        try movil(t, "catalogo.json")
+        t.recibir(["v": 1, "tipo": "catalogo", "ordenes": ["guardar_jugada", "vision_empezar"]])
+        c.guardarJugada()
+        XCTAssertTrue(c.guardandoJugada)
+        ahora += 3_000; c.latido()
+        let jugadas = t.enviados.filter { $0.json["orden"] as? String == "guardar_jugada" }
+        XCTAssertEqual(jugadas.count, 2)
+        XCTAssertEqual(Set(jugadas.map { $0.json["seq"] as? Int }).count, 1, "Mismo número: el móvil la guarda una vez")
+        XCTAssertEqual(jugadas.last?.json["segundos"] as? Int, 30)
+        let seq = try XCTUnwrap(jugadas.last?.json["seq"] as? Int)
+        t.recibir(["v": 1, "tipo": "confirmacion", "seq": seq, "orden": "guardar_jugada", "ok": true,
+                   "jugada": ["segundos": 30, "pedidos": 30, "completo": true]])
+        XCTAssertFalse(c.guardandoJugada)
+        XCTAssertEqual(c.nota, "Jugada guardada · 30 s")
+        XCTAssertFalse(c.notaEsError)
+    }
+
+    func testGuardarJugadaSinRespuestaSeRindeA24s() throws {
+        let t = TransporteDePrueba()
+        var ahora: Int64 = 0
+        let c = ControlReloj(transporte: t)
+        c.usarReloj { ahora }
+        t.recibir(["v": 1, "tipo": "catalogo", "ordenes": ["guardar_jugada"]])
+        c.guardarJugada()
+        for _ in 0..<100 { ahora += 250; c.latido() }
+        XCTAssertFalse(c.guardandoJugada)
+        XCTAssertTrue(c.notaEsError)
+        XCTAssertLessThanOrEqual(t.enviados.filter { $0.json["orden"] as? String == "guardar_jugada" }.count, 9)
+    }
+
+    // Sin permiso no se mide nada; con permiso se mide el entreno y la actividad va a 2train con la sesión.
+    func testActividadDelEntreno() throws {
+        let t = TransporteDePrueba()
+        let almacen = AlmacenEnMemoria()
+        var empezadas: [Deporte] = []
+        var sesiones: [String?] = []
+        let c = ControlReloj(transporte: t, almacen: almacen)
+        c.alEmpezarMedicion = { empezadas.append($0) }
+        c.alTerminarMedicion = { sesiones.append($0) }
+        try movil(t, "catalogo.json")
+        t.recibir(Self.enMarcha)
+        XCTAssertEqual(empezadas, [], "Apagado por defecto")
+        t.recibir(["v": 1, "tipo": "estado", "estado": "sin_entreno"])
+        c.permitirActividad(true)
+        t.recibir(Self.enMarcha)
+        XCTAssertEqual(empezadas, [.padel])
+        XCTAssertTrue(c.midiendo)
+        try movil(t, "estado-con-resumen.json")
+        XCTAssertEqual(sesiones, ["ses-1767020000000"])
+        XCTAssertFalse(c.midiendo)
+        let a = Actividad(id: "a-1", inicio: 1, fin: 2, deporte: .padel, minutos: 40, pasos: 3820, pulsoMedio: 124,
+                          sesionId: "ses-1767020000000")
+        c.registrarActividad(a)
+        XCTAssertEqual(t.enviados.last?.json["orden"] as? String, "actividad")
+        XCTAssertEqual(c.actividadPorEnviar, [])
+        XCTAssertEqual(c.historial.count, 1, "Resumen y actividad en la misma línea")
+        XCTAssertEqual(c.historial[0].resumen?.hechas, 2)
+        XCTAssertEqual(c.historial[0].actividad?.pasos, 3820)
+        // Se conserva al reabrir la app.
+        let otra = ControlReloj(transporte: nil, almacen: almacen)
+        XCTAssertTrue(otra.medirActividad)
+        XCTAssertEqual(otra.historial, c.historial)
+    }
+
+    func testActividadSinMovilEsperaYSeMandaAlVolver() throws {
+        let t = TransporteDePrueba()
+        let c = ControlReloj(transporte: t, almacen: AlmacenEnMemoria())
+        try movil(t, "catalogo.json")
+        t.hayMovil = false
+        c.registrarActividad(Actividad(id: "a-2", inicio: 1, fin: 2, deporte: .tenis, minutos: 10))
+        XCTAssertEqual(c.actividadPorEnviar.count, 1)
+        t.hayMovil = true
+        XCTAssertEqual(c.actividadPorEnviar.count, 0)
+        XCTAssertEqual(t.enviados.filter { $0.json["orden"] as? String == "actividad" }.count, 1)
+    }
+
+    func testActividadSeCierraTras20MinutosSinEntreno() throws {
+        let t = TransporteDePrueba()
+        var ahora: Int64 = 0
+        var cerradas = 0
+        let c = ControlReloj(transporte: t)
+        c.usarReloj { ahora }
+        c.alTerminarMedicion = { _ in cerradas += 1 }
+        try movil(t, "catalogo.json")
+        c.permitirActividad(true)
+        t.recibir(Self.enMarcha)
+        t.recibir(["v": 1, "tipo": "estado", "estado": "sin_entreno"])
+        c.latido()
+        ahora += 19 * 60_000; c.latido()
+        XCTAssertEqual(cerradas, 0)
+        ahora += 60_000; c.latido()
+        XCTAssertEqual(cerradas, 1)
+    }
+
+    func testHistorialGuardaDiezComoMucho() {
+        var h: [EntradaHistorial] = []
+        for i in 0..<15 { h = ReglasActividad.apuntar(h, EntradaHistorial(id: "s\(i)", fecha: Int64(i))) }
+        XCTAssertEqual(h.count, 10)
+        XCTAssertEqual(h.first?.id, "s14")
+    }
+
     func testPararEnDemo() {
         var avisos: [Aviso] = []
         let c = ControlReloj(transporte: nil)
