@@ -7,9 +7,9 @@ const publico = (ruta: string) => join(process.cwd(), "public", ruta);
 
 describe("modelos 3D de la tienda", () => {
   const con3d = articulos.filter((a) => a.modelo3d);
-  it("hay al menos una pala y una raqueta con modelo 3D", () => {
+  it("hay modelo 3D en palas, raquetas, pelotas, bolsas y accesorios", () => {
     expect(con3d.some((a) => a.categoria === "palas")).toBe(true);
-    expect(con3d.some((a) => a.categoria === "raquetas")).toBe(true);
+    for (const c of ["raquetas", "pelotas", "bolsas", "accesorios"]) expect(con3d.some((a) => a.categoria === c)).toBe(true);
   });
   it.each(con3d.map((a) => [a.id, a.modelo3d!] as const))("%s: GLB válido, ligero y con texto alternativo", (_id, m) => {
     expect(m.src).toMatch(/^\/tienda\/3d\/[a-z0-9-]+\.glb$/);

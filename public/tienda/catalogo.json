@@ -1094,7 +1094,12 @@
           "alt": "Imagen orientativa de Head Padel Pro (bote de 3), bote plateado con detalles rojos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/head-padel-pro.glb",
+        "alt": "Modelo 3D orientativo de Head Padel Pro (bote de 3), bote plateado con detalles rojos",
+        "orientativo": true
+      }
     },
     {
       "id": "head-padel-pro-s",
@@ -1140,7 +1145,12 @@
           "alt": "Imagen orientativa de Head Padel Pro S (bote de 3), bote plateado con detalles azules, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/head-padel-pro-s.glb",
+        "alt": "Modelo 3D orientativo de Head Padel Pro S (bote de 3), bote plateado con detalles azules",
+        "orientativo": true
+      }
     },
     {
       "id": "bullpadel-premium-pro",
@@ -1186,7 +1196,12 @@
           "alt": "Imagen orientativa de Bullpadel Premium Pro (bote de 3), bote negro con detalles rojos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/bullpadel-premium-pro.glb",
+        "alt": "Modelo 3D orientativo de Bullpadel Premium Pro (bote de 3), bote negro con detalles rojos",
+        "orientativo": true
+      }
     },
     {
       "id": "head-padel-pro-caja-24",
@@ -1238,7 +1253,12 @@
           "alt": "Imagen orientativa de Head Padel Pro (caja de 24 botes), caja blanca con un bote al lado, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/head-padel-pro-caja-24.glb",
+        "alt": "Modelo 3D orientativo de Head Padel Pro (caja de 24 botes), caja blanca con un bote al lado",
+        "orientativo": true
+      }
     },
     {
       "id": "wilson-us-open-4",
@@ -1288,7 +1308,12 @@
           "alt": "Imagen orientativa de Wilson US Open (bote de 4), bote azul marino con detalles rojos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/wilson-us-open-4.glb",
+        "alt": "Modelo 3D orientativo de Wilson US Open (bote de 4), bote azul marino con detalles rojos",
+        "orientativo": true
+      }
     },
     {
       "id": "head-tour-4",
@@ -1338,7 +1363,12 @@
           "alt": "Imagen orientativa de Head Tour (bote de 4), bote negro con detalles amarillos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/head-tour-4.glb",
+        "alt": "Modelo 3D orientativo de Head Tour (bote de 4), bote negro con detalles amarillos",
+        "orientativo": true
+      }
     },
     {
       "id": "dunlop-fort-all-court-4",
@@ -1388,7 +1418,12 @@
           "alt": "Imagen orientativa de Dunlop Fort All Court (bote de 4), bote blanco con detalles azules, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/dunlop-fort-all-court-4.glb",
+        "alt": "Modelo 3D orientativo de Dunlop Fort All Court (bote de 4), bote blanco con detalles azules",
+        "orientativo": true
+      }
     },
     {
       "id": "nox-at10-team-paletero",
@@ -1434,7 +1469,12 @@
           "alt": "Imagen orientativa de Paletero Nox AT10 Team 2024, gris y negro, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/nox-at10-team-paletero.glb",
+        "alt": "Modelo 3D orientativo de Paletero Nox AT10 Team 2024, gris y negro",
+        "orientativo": true
+      }
     },
     {
       "id": "nox-at10-competition-trolley",
@@ -1480,7 +1520,12 @@
           "alt": "Imagen orientativa de Paletero Nox AT10 Competition Trolley 2024, negro con detalles dorados, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/nox-at10-competition-trolley.glb",
+        "alt": "Modelo 3D orientativo de Paletero Nox AT10 Competition Trolley 2024, negro con detalles dorados",
+        "orientativo": true
+      }
     },
     {
       "id": "nox-luxury-master-series",
@@ -1526,7 +1571,12 @@
           "alt": "Imagen orientativa de Paletero Nox Luxury Master Series 2024, blanco con detalles negros, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/nox-luxury-master-series.glb",
+        "alt": "Modelo 3D orientativo de Paletero Nox Luxury Master Series 2024, blanco con detalles negros",
+        "orientativo": true
+      }
     },
     {
       "id": "nox-pro-series-mochila",
@@ -1573,7 +1623,12 @@
           "alt": "Imagen orientativa de Mochila Nox Pro Series, negra, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/nox-pro-series-mochila.glb",
+        "alt": "Modelo 3D orientativo de Mochila Nox Pro Series, negra",
+        "orientativo": true
+      }
     },
     {
       "id": "wilson-pro-overgrip-3",
@@ -1620,7 +1675,12 @@
           "alt": "Imagen orientativa de Overgrip Wilson Pro (pack de 3), tres rollos blancos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/wilson-pro-overgrip-3.glb",
+        "alt": "Modelo 3D orientativo de Overgrip Wilson Pro (pack de 3), tres rollos blancos",
+        "orientativo": true
+      }
     },
     {
       "id": "tourna-grip-original-xl-30",
@@ -1673,7 +1733,12 @@
           "alt": "Imagen orientativa de Tourna Grip Original XL (30 unidades), caja azul con rollos azules, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/tourna-grip-original-xl-30.glb",
+        "alt": "Modelo 3D orientativo de Tourna Grip Original XL (30 unidades), caja azul con rollos azules",
+        "orientativo": true
+      }
     },
     {
       "id": "bullpadel-gb1200-overgrip-3",
@@ -1719,7 +1784,12 @@
           "alt": "Imagen orientativa de Overgrip Bullpadel GB-1200 (pack de 3), tres rollos blanco, negro y amarillo, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/bullpadel-gb1200-overgrip-3.glb",
+        "alt": "Modelo 3D orientativo de Overgrip Bullpadel GB-1200 (pack de 3), tres rollos blanco, negro y amarillo",
+        "orientativo": true
+      }
     },
     {
       "id": "babolat-vs-original-3",
@@ -1766,7 +1836,12 @@
           "alt": "Imagen orientativa de Overgrip Babolat VS Original (pack de 3), tres rollos blancos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/babolat-vs-original-3.glb",
+        "alt": "Modelo 3D orientativo de Overgrip Babolat VS Original (pack de 3), tres rollos blancos",
+        "orientativo": true
+      }
     },
     {
       "id": "babolat-syntec-pro",
@@ -1813,7 +1888,12 @@
           "alt": "Imagen orientativa de Grip Babolat Syntec Pro, rollo negro junto a un mango, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/babolat-syntec-pro.glb",
+        "alt": "Modelo 3D orientativo de Grip Babolat Syntec Pro, rollo negro junto a un mango",
+        "orientativo": true
+      }
     },
     {
       "id": "babolat-rpm-blast-12m",
@@ -1863,7 +1943,12 @@
           "alt": "Imagen orientativa de Cuerda Babolat RPM Blast (set 12 m), rollo de cuerda negra, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/babolat-rpm-blast-12m.glb",
+        "alt": "Modelo 3D orientativo de Cuerda Babolat RPM Blast (set 12 m), rollo de cuerda negra",
+        "orientativo": true
+      }
     },
     {
       "id": "luxilon-alu-power-12m",
@@ -1917,7 +2002,12 @@
           "alt": "Imagen orientativa de Cuerda Luxilon ALU Power 125 (set 12 m), rollo de cuerda plateada, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/luxilon-alu-power-12m.glb",
+        "alt": "Modelo 3D orientativo de Cuerda Luxilon ALU Power 125 (set 12 m), rollo de cuerda plateada",
+        "orientativo": true
+      }
     },
     {
       "id": "babolat-custom-damp-2",
@@ -1959,7 +2049,12 @@
           "alt": "Imagen orientativa de Antivibrador Babolat Custom Damp (pack de 2), uno amarillo y otro negro, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/babolat-custom-damp-2.glb",
+        "alt": "Modelo 3D orientativo de Antivibrador Babolat Custom Damp (pack de 2), uno amarillo y otro negro",
+        "orientativo": true
+      }
     },
     {
       "id": "head-djokovic-dampener",
@@ -2001,7 +2096,12 @@
           "alt": "Imagen orientativa de Antivibrador Head Djokovic (pack de 2), uno azul y otro blanco, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/head-djokovic-dampener.glb",
+        "alt": "Modelo 3D orientativo de Antivibrador Head Djokovic (pack de 2), uno azul y otro blanco",
+        "orientativo": true
+      }
     },
     {
       "id": "nike-swoosh-munequeras",

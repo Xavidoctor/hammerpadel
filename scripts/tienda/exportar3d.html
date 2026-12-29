@@ -18,7 +18,9 @@ import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { MODELOS_3D } from "./modelos3d.js";
+import { MODELOS_3D as PALAS } from "./modelos3d.js";
+import { MODELOS_3D_ACCESORIOS } from "./modelos3d-accesorios.js";
+const MODELOS_3D = { ...PALAS, ...MODELOS_3D_ACCESORIOS };
 
 window.ids = Object.keys(MODELOS_3D);
 window.exportar = async (id) => {

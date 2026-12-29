@@ -13,10 +13,10 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 // ----------------------------------------------------------------- utilidades
 const rnd = (() => { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
-const lerp = (a, b, t) => a + (b - a) * t;
-const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-function lienzo(w, h, pintar, { jpeg = false, srgb = true } = {}) {
+export function lienzo(w, h, pintar, { jpeg = false, srgb = true } = {}) {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   pintar(c.getContext("2d"), w, h);
@@ -28,7 +28,7 @@ function lienzo(w, h, pintar, { jpeg = false, srgb = true } = {}) {
 }
 
 /** Mapa de normales a partir de una función de altura (0..1) que se repite en mosaico. */
-function mapaNormales(tam, altura, fuerza = 2) {
+export function mapaNormales(tam, altura, fuerza = 2) {
   const h = new Float32Array(tam * tam);
   for (let y = 0; y < tam; y++) for (let x = 0; x < tam; x++) h[y * tam + x] = altura(x / tam, y / tam);
   const t = lienzo(tam, tam, (g) => {
@@ -50,7 +50,7 @@ function mapaNormales(tam, altura, fuerza = 2) {
 }
 
 /** Ruido de valor periódico (para arena, granulado, tela). */
-function ruidoPeriodico(celdas, semilla = 1) {
+export function ruidoPeriodico(celdas, semilla = 1) {
   const r = (() => { let s = semilla * 9973 + 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
   const v = Array.from({ length: celdas * celdas }, () => r());
   const V = (x, y) => v[((y % celdas) + celdas) % celdas * celdas + (((x % celdas) + celdas) % celdas)];
@@ -78,7 +78,7 @@ function alturaCarbono(granulado = 0.35) {
 }
 
 /** Rectángulo redondeado (perfil de barrido) en sentido antihorario, empezando en el lado exterior. */
-function perfilRedondeado(ancho, alto, r, seg = 4) {
+export function perfilRedondeado(ancho, alto, r, seg = 4) {
   const pts = [];
   const a = ancho / 2 - r, b = alto / 2 - r;
   const esquinas = [[a, b, 0], [-a, b, Math.PI / 2], [-a, -b, Math.PI], [a, -b, 1.5 * Math.PI]];
@@ -95,7 +95,7 @@ function perfilRedondeado(ancho, alto, r, seg = 4) {
  * b = profundidad en Z) a lo largo de un camino en el plano XY.
  * perfil(s) recibe la posición relativa 0..1 a lo largo del camino. UV: u = s, v = vuelta del perfil.
  */
-function barrido(camino, cerrado, perfil, { tapas = true } = {}) {
+export function barrido(camino, cerrado, perfil, { tapas = true } = {}) {
   const n = camino.length;
   const largo = [0];
   for (let i = 1; i < n; i++) largo.push(largo[i - 1] + Math.hypot(camino[i][0] - camino[i - 1][0], camino[i][1] - camino[i - 1][1]));
@@ -152,7 +152,7 @@ function barrido(camino, cerrado, perfil, { tapas = true } = {}) {
  * Empuñadura con cinta enrollada en espiral (overgrip o grip de raqueta).
  * seccion(θ) devuelve [x, z] del contorno del mango; la cinta añade un relieve en espiral.
  */
-function empunadura(seccion, yArriba, yAbajo, { paso = 0.019, grosor = 0.0011, nTheta = 72, nY = 260 } = {}) {
+export function empunadura(seccion, yArriba, yAbajo, { paso = 0.019, grosor = 0.0011, nTheta = 72, nY = 260 } = {}) {
   const pos = [], uv = [], idx = [];
   for (let i = 0; i <= nY; i++) {
     const y = lerp(yArriba, yAbajo, i / nY);
@@ -182,7 +182,7 @@ function empunadura(seccion, yArriba, yAbajo, { paso = 0.019, grosor = 0.0011, n
 }
 
 /** Sólido de revolución/extrusión a lo largo de Y con sección variable (tapones, collares). */
-function loft(seccion, ys, escala, nTheta = 72) {
+export function loft(seccion, ys, escala, nTheta = 72) {
   const pos = [], idx = [];
   for (let i = 0; i < ys.length; i++) for (let j = 0; j <= nTheta; j++) {
     const [x, z] = seccion((j / nTheta) * Math.PI * 2);
@@ -206,11 +206,11 @@ function loft(seccion, ys, escala, nTheta = 72) {
   return geo;
 }
 
-const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.5, ...o });
-const malla = (geo, m, nombre) => { const x = new THREE.Mesh(geo, m); x.name = nombre; return x; };
+export const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.5, ...o });
+export const malla = (geo, m, nombre) => { const x = new THREE.Mesh(geo, m); x.name = nombre; return x; };
 
 /** Textura del grip/overgrip: perforado fino y tacto de tela. */
-function texturaCinta(color, perforado = true) {
+export function texturaCinta(color, perforado = true) {
   const n = ruidoPeriodico(32, 9);
   const t = lienzo(256, 256, (g, w, h) => {
     g.fillStyle = color; g.fillRect(0, 0, w, h);
