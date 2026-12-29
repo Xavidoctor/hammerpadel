@@ -1,0 +1,49 @@
+name: Reloj Apple Watch
+
+on:
+  push:
+    branches: [claude/project-thread-oaq9ne]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  nucleo-linux:
+    # Las pruebas del núcleo corren también en Linux: cualquiera puede comprobar el contrato sin un Mac.
+    runs-on: ubuntu-latest
+    container: swift:6.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas del núcleo (contrato con 2TRAIN)
+        working-directory: RelojCore
+        run: swift test
+
+  reloj:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versión de Xcode
+        run: xcodebuild -version
+      - name: Pruebas del núcleo en macOS
+        working-directory: RelojCore
+        run: swift test
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Compilar para el simulador y hacer capturas
+        run: bash herramientas/capturas.sh capturas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-apple-watch
+          path: capturas/
+      - name: Publicar capturas en Releases (prototipo)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=apple-watch-prototipo
+          (cd capturas 2>/dev/null && zip -q ../capturas-apple-watch.zip *.png) || exit 0
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --prerelease --target "$GITHUB_SHA" \
+            --title "2TRAIN Apple Watch (prototipo)" --notes "Capturas del simulador de watchOS en modo demo. Ver README de la rama claude/project-thread-oaq9ne."
+          gh release upload $TAG capturas-apple-watch.zip --clobber

@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "orden": "lanzar_entreno",
+  "seq": 2,
+  "series": [
+    {
+      "id": "p-fondo-dr",
+      "minutos": 20
+    },
+    {
+      "id": "r-41"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.build/
+build/
+App/Reloj2Train.xcodeproj/
+capturas/
+*.xcuserstate
+.DS_Store

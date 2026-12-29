@@ -1,0 +1,33 @@
+# Proyecto de Xcode generado con XcodeGen (`xcodegen generate` dentro de App/).
+# Prototipo: app de reloj independiente (WKWatchOnly) para probar en el simulador sin el iPhone.
+# Al unirla a 2TRAIN para iPhone pasará a ser la app del reloj de 2TRAIN (ver docs/ARQUITECTURA.md).
+name: Reloj2Train
+options:
+  bundleIdPrefix: com.hammertechsports
+  deploymentTarget:
+    watchOS: "10.0"
+packages:
+  RelojCore:
+    path: ../RelojCore
+targets:
+  Reloj2Train:
+    type: application
+    platform: watchOS
+    sources:
+      - Sources
+      - Recursos
+    dependencies:
+      - package: RelojCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hammertechsports.reloj.watch
+        PRODUCT_NAME: Reloj2Train
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 2TRAIN
+        INFOPLIST_KEY_WKWatchOnly: YES
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic

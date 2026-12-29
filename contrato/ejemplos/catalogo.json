@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "tipo": "catalogo",
+  "mias": [
+    {
+      "id": "r-41",
+      "nombre": "Mi serie de fondo",
+      "deporte": "padel",
+      "repeticiones": 2,
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3
+        }
+      ]
+    }
+  ],
+  "preparadas": [
+    {
+      "id": "p-fondo-dr",
+      "nombre": "Derecha y revés de fondo",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3
+        }
+      ]
+    }
+  ],
+  "entreno": [
+    {
+      "id": "p-fondo-dr",
+      "minutos": 20
+    },
+    {
+      "id": "r-41"
+    }
+  ]
+}

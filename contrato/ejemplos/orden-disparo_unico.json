@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "orden": "disparo_unico",
+  "seq": 9,
+  "efecto": "Cortado",
+  "velocidad": 6
+}

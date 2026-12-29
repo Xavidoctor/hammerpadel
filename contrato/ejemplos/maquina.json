@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "tipo": "maquina",
+  "nombre": "Hammer 3",
+  "conectada": true,
+  "bateria": 80,
+  "bloqueada": false
+}

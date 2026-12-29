@@ -1,0 +1,27 @@
+{
+  "v": 2,
+  "tipo": "estado",
+  "estado": "en_marcha",
+  "nombre": "Partido",
+  "deporte": "tenis",
+  "bolaEnSerie": 1,
+  "bolasPorSerie": 3,
+  "repeticion": 1,
+  "repeticiones": 5,
+  "modo": "partido",
+  "marcador": {
+    "nosotros": "15",
+    "ellos": "30"
+  },
+  "vision": {
+    "estado": "grabando",
+    "jugadas": 3
+  },
+  "golpe": {
+    "zona": "Red · revés",
+    "efecto": "Plano",
+    "velocidad": 5,
+    "segundos": 2,
+    "tipoGolpe": "volea"
+  }
+}

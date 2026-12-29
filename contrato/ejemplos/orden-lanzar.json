@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "orden": "lanzar",
+  "seq": 1,
+  "entrenoId": "p-fondo-dr",
+  "minutos": 20
+}

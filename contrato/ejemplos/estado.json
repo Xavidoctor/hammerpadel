@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "tipo": "estado",
+  "estado": "en_marcha",
+  "nombre": "Derecha y revés de fondo",
+  "deporte": "padel",
+  "bolaEnSerie": 4,
+  "bolasPorSerie": 10,
+  "repeticion": 2,
+  "repeticiones": 25,
+  "cola": {
+    "posicion": 1,
+    "total": 3
+  },
+  "bolasLanzadas": 14,
+  "golpe": {
+    "zona": "Fondo · derecha",
+    "efecto": "Cortado",
+    "velocidad": 6,
+    "segundos": 2.5,
+    "x": 0.74,
+    "y": 0.86
+  },
+  "siguiente": {
+    "zona": "Fondo · revés",
+    "efecto": "Cortado",
+    "velocidad": 6,
+    "segundos": 2.5
+  },
+  "transcurridoS": 95,
+  "restanteS": 1105
+}

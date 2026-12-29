@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "orden": "averia",
+  "seq": 10,
+  "mensaje": "No lanza bolas",
+  "gravedad": "alta"
+}
