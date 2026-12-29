@@ -307,6 +307,42 @@ function caraPala({ base, acento, segundo, estilo }, W, L) {
         g.closePath(); g.stroke();
       }
     }
+    const P = (x, y) => [x * w, (1 - y) * h];
+    const poli = (pts, c) => { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...P(...p)) : g.moveTo(...P(...p)))); g.closePath(); g.fill(); };
+    const linea = (pts, c, ancho) => { g.strokeStyle = c; g.lineWidth = ancho; g.lineJoin = "round"; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...P(...p)) : g.moveTo(...P(...p)))); g.stroke(); };
+    if (estilo === "diagonal") {
+      // banda ancha en diagonal y filete paralelo
+      poli([[0, 0.5], [1, 0.82], [1, 0.95], [0, 0.63]], acento);
+      linea([[0, 0.45], [1, 0.77]], segundo, 7);
+      linea([[0, 0.42], [1, 0.74]], segundo, 3);
+      g.globalAlpha = 0.35; poli([[0, 0.66], [1, 0.98], [1, 1.02], [0, 0.7]], acento); g.globalAlpha = 1;
+    } else if (estilo === "marco") {
+      // aro de color que recorre la parte alta de la cara
+      g.save(); g.strokeStyle = acento; g.lineWidth = w * 0.07;
+      g.beginPath(); g.ellipse(w * 0.5, h * 0.36, w * 0.4, h * 0.3, 0, Math.PI * 0.92, Math.PI * 2.08); g.stroke();
+      g.strokeStyle = segundo; g.lineWidth = 6;
+      g.beginPath(); g.ellipse(w * 0.5, h * 0.36, w * 0.34, h * 0.245, 0, Math.PI * 0.95, Math.PI * 2.05); g.stroke();
+      g.restore();
+      poli([[0.3, 0.42], [0.5, 0.38], [0.7, 0.42], [0.5, 0.4]], segundo);
+    } else if (estilo === "degradado") {
+      // fundido de color desde la punta y líneas de velocidad
+      const gr = g.createLinearGradient(0, 0, 0, h * 0.62);
+      gr.addColorStop(0, acento); gr.addColorStop(0.4, acento); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let k = 0; k < 7; k++) linea([[0.08 + k * 0.03, 0.5 - k * 0.012], [0.92 - k * 0.03, 0.5 - k * 0.012]], k === 3 ? segundo : "rgba(255,255,255,0.18)", k === 3 ? 6 : 2);
+    } else if (estilo === "ondas") {
+      // ondas que cruzan la cara
+      for (let k = 0; k < 5; k++) {
+        const pts = []; for (let x = 0; x <= 1.001; x += 0.02) pts.push([x, 0.5 + k * 0.075 + 0.03 * Math.sin(x * 7 + k * 0.9)]);
+        linea(pts, acento, k === 2 ? 22 : 9);
+      }
+      const pts = []; for (let x = 0; x <= 1.001; x += 0.02) pts.push([x, 0.45 + 0.03 * Math.sin(x * 7 - 0.6)]);
+      linea(pts, segundo, 5);
+    } else if (estilo === "punta") {
+      // punta de color y galones
+      poli([[0, 1], [0, 0.86], [0.5, 0.97], [1, 0.86], [1, 1]], acento);
+      for (let k = 0; k < 3; k++) linea([[0.12, 0.62 + k * 0.06], [0.5, 0.72 + k * 0.06], [0.88, 0.62 + k * 0.06]], k === 1 ? segundo : acento, k === 1 ? 6 : 14);
+    }
     // marco pintado muy fino siguiendo el borde
     g.strokeStyle = "rgba(255,255,255,0.05)"; g.lineWidth = 10; g.strokeRect(0, 0, w, h);
   }, { jpeg: true });
@@ -321,7 +357,12 @@ function textoMarco(colores) {
   });
 }
 
-export function pala({ forma = "diamante", base = "#121418", acento = "#e33a2c", segundo = "#f1f2ee", marco = "#121418", grip = "#f1f2ee", estilo = "facetas" } = {}) {
+/**
+ * Pala parametrizada. Todas las de la tienda salen de aquí: un cambio en esta función
+ * (marco, agujeros, mango, materiales…) se aplica a todas a la vez.
+ * tejido: tamaño del hilo de carbono (3, 12, 18, 24 K); aluminizado: brillo metálico.
+ */
+export function pala({ forma = "diamante", base = "#121418", acento = "#e33a2c", segundo = "#f1f2ee", marco = "#121418", grip = "#f1f2ee", estilo = "facetas", tejido = 12, aluminizado = false } = {}) {
   const { L, W, grosor, mango } = PALA;
   const c = contornoPala(forma);
   const grupo = new THREE.Group(); grupo.name = "pala";
@@ -349,8 +390,12 @@ export function pala({ forma = "diamante", base = "#121418", acento = "#e33a2c",
   const cara = caraPala({ base, acento, segundo, estilo }, W, L);
   cara.repeat.set(1 / (2 * W), 1 / L); cara.offset.set(0.5, 0);
   const normal = mapaNormales(256, alturaCarbono(0.45), 3.2);
-  normal.repeat.set(70, 70);
-  const mCara = mat("#ffffff", { map: cara, normalMap: normal, normalScale: new THREE.Vector2(0.55, 0.55), roughness: 0.62, clearcoat: 0.55, clearcoatRoughness: 0.42 });
+  const rep = { 3: 110, 12: 70, 16: 60, 18: 54, 24: 44 }[tejido] ?? 70;
+  normal.repeat.set(rep, rep);
+  const mCara = mat("#ffffff", {
+    map: cara, normalMap: normal, normalScale: new THREE.Vector2(0.55, 0.55),
+    roughness: aluminizado ? 0.5 : 0.62, metalness: aluminizado ? 0.22 : 0, clearcoat: 0.55, clearcoatRoughness: 0.42,
+  });
   mCara.name = "cara";
   const mNucleo = mat("#e9e6dc", { roughness: 0.9 }); mNucleo.name = "nucleo-eva";
   grupo.add(malla(geo, [mCara, mNucleo], "cuerpo"));
@@ -395,30 +440,38 @@ export function pala({ forma = "diamante", base = "#121418", acento = "#e33a2c",
 // ----------------------------------------------------------------- raqueta de tenis
 const RAQ = { A: 0.1245, B: 0.1655, yc: 0.509, n: 2.35, ancho: 0.0125, mango: 0.19 };
 
-function cabeza(t) {
-  const { A, B, yc, n } = RAQ;
+function cabeza(t, k = 1) {
+  const { yc, n } = RAQ;
+  const A = RAQ.A * k, B = RAQ.B * k;
   const c = Math.cos(t), s = Math.sin(t);
   const x = A * Math.sign(c) * Math.abs(c) ** (2 / n) * (1 + 0.035 * s);
   const y = yc + B * Math.sign(s) * Math.abs(s) ** (2 / n);
   return [x, y];
 }
 
-export function raqueta({ marco = "#6f7680", acento = "#d7ff1e", oscuro = "#16181c", cuerdas = "#dcded6", grip = "#16181c" } = {}) {
+/**
+ * Raqueta parametrizada (base común de todas). tamiz en pulgadas², haz = grosor del
+ * perfil [arriba, laterales] en metros, bandas = colores a lo largo del aro.
+ */
+export function raqueta({ marco = "#6f7680", acento = "#d7ff1e", oscuro = "#16181c", cuerdas = "#dcded6", grip = "#16181c", tamiz = 100, haz = [0.0225, 0.025], bandas = null, mate = false } = {}) {
   const { ancho, mango } = RAQ;
+  const k = Math.sqrt(tamiz / 100);
   const grupo = new THREE.Group(); grupo.name = "raqueta";
   const N = 360;
-  const cab = Array.from({ length: N }, (_, i) => cabeza((i / N) * Math.PI * 2));
+  const cab = Array.from({ length: N }, (_, i) => cabeza((i / N) * Math.PI * 2, k));
   // pintura a lo largo del aro: t=0 a las 3, arriba en u=0.25, abajo (puente) en u=0.75
-  const tCab = textoMarco([
+  const tCab = textoMarco(bandas ?? [
     [0, marco], [0.05, marco], [0.07, acento], [0.15, acento], [0.17, oscuro], [0.33, oscuro], [0.35, acento], [0.43, acento], [0.45, marco],
     [0.68, marco], [0.72, acento], [0.78, acento], [0.82, marco], [1, marco],
   ]);
-  const pint = { roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, metalness: 0.25 };
+  const pint = mate
+    ? { roughness: 0.48, clearcoat: 0.35, clearcoatRoughness: 0.5, metalness: 0.1 }
+    : { roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08, metalness: 0.25 };
   const mCab = mat("#ffffff", { map: tCab, ...pint }); mCab.name = "aro";
   // haz más ancho en los laterales (perfil aerodinámico) y más fino arriba
   const perfilCab = (s) => {
     const lateral = Math.abs(Math.cos(s * Math.PI * 2));
-    return perfilRedondeado(ancho, 0.0225 + 0.0025 * lateral, 0.0042, 5);
+    return perfilRedondeado(ancho, haz[0] + (haz[1] - haz[0]) * lateral, 0.0042, 5);
   };
   grupo.add(malla(barrido(cab, true, perfilCab), mCab, "aro"));
 
@@ -427,8 +480,8 @@ export function raqueta({ marco = "#6f7680", acento = "#d7ff1e", oscuro = "#1618
   const mBrazo = mat("#ffffff", { map: tBrazo, ...pint }); mBrazo.name = "garganta";
   for (const lado of [-1, 1]) {
     const t0 = 1.5 * Math.PI + lado * 0.62;
-    const p0 = cabeza(t0);
-    const tan = [cabeza(t0 + 0.01)[0] - p0[0], cabeza(t0 + 0.01)[1] - p0[1]];
+    const p0 = cabeza(t0, k);
+    const tan = [cabeza(t0 + 0.01, k)[0] - p0[0], cabeza(t0 + 0.01, k)[1] - p0[1]];
     const lt = Math.hypot(...tan);
     const dir = lado > 0 ? [-tan[0] / lt, -tan[1] / lt] : [tan[0] / lt, tan[1] / lt];
     const curva = new THREE.CubicBezierCurve(
@@ -476,7 +529,7 @@ export function raqueta({ marco = "#6f7680", acento = "#d7ff1e", oscuro = "#1618
     }
     return [Math.min(...hits), Math.max(...hits)];
   };
-  const MAINS = 16, CROSSES = 19, pm = 0.0122, pc = 0.0142, rc = 0.00062, amp = 0.0007;
+  const MAINS = 16, CROSSES = 19, pm = 0.0122 * k, pc = 0.0142 * k, rc = 0.00062, amp = 0.0007;
   const xs = Array.from({ length: MAINS }, (_, i) => (i - (MAINS - 1) / 2) * pm);
   const ys = Array.from({ length: CROSSES }, (_, i) => RAQ.yc + 0.008 + (i - (CROSSES - 1) / 2) * pc);
   const geos = [];
@@ -517,7 +570,34 @@ export function raqueta({ marco = "#6f7680", acento = "#d7ff1e", oscuro = "#1618
   return grupo;
 }
 
+// Colores y diseños propios (orientativos): sin logotipos ni dibujos de las marcas.
+const B = "#f1f2ee";
 export const MODELOS_3D = {
-  "bullpadel-vertex-05-2027": () => pala({ forma: "diamante", base: "#111317", acento: "#e33a2c", segundo: "#f1f2ee", marco: "#111317", grip: "#f1f2ee" }),
+  "bullpadel-vertex-05-2027": () => pala({ forma: "diamante", base: "#111317", acento: "#e33a2c", segundo: B, marco: "#111317", grip: B, estilo: "facetas", tejido: 12 }),
+  "bullpadel-hack-05-2027": () => pala({ forma: "diamante", base: "#0d0e11", acento: "#ff6a1a", segundo: "#ffd21a", marco: "#0d0e11", grip: "#16181c", estilo: "marco", tejido: 18 }),
+  "bullpadel-neuron-02-2027": () => pala({ forma: "lagrima", base: "#eceeea", acento: "#1fb5a8", segundo: "#16181c", marco: "#16181c", grip: B, estilo: "diagonal", tejido: 3 }),
+  "nox-at10-genius-18k-2026": () => pala({ forma: "lagrima", base: "#141518", acento: "#c9a24a", segundo: B, marco: "#141518", grip: "#16181c", estilo: "ondas", tejido: 18, aluminizado: true }),
+  "nox-at10-genius-attack-18k-2026": () => pala({ forma: "diamante", base: "#141518", acento: "#c9a24a", segundo: "#e33a2c", marco: "#141518", grip: "#16181c", estilo: "punta", tejido: 18, aluminizado: true }),
+  "adidas-metalbone-hrd-plus-2026": () => pala({ forma: "diamante", base: "#9aa0a8", acento: "#1a1c20", segundo: "#e8432f", marco: "#1a1c20", grip: "#16181c", estilo: "degradado", tejido: 16, aluminizado: true }),
+  "adidas-metalbone-2026": () => pala({ forma: "diamante", base: "#17191d", acento: "#8e959e", segundo: "#ffd21a", marco: "#17191d", grip: "#16181c", estilo: "diagonal", tejido: 16, aluminizado: true }),
+  "kombat-fuji-2026": () => pala({ forma: "lagrima", base: "#eceeea", acento: "#e8432f", segundo: "#16181c", marco: "#e8432f", grip: B, estilo: "ondas", tejido: 18, aluminizado: true }),
+  "starvie-raptor-2026-plus": () => pala({ forma: "redonda", base: "#1a2b55", acento: "#2fbfe0", segundo: B, marco: "#1a2b55", grip: B, estilo: "marco", tejido: 12 }),
+  "starvie-black-titan-2027": () => pala({ forma: "lagrima", base: "#0b0c0e", acento: "#6c727c", segundo: "#c9a24a", marco: "#0b0c0e", grip: "#16181c", estilo: "degradado", tejido: 24 }),
   "babolat-pure-aero-2026": () => raqueta({ marco: "#6f7680", acento: "#d7ff1e", oscuro: "#16181c", grip: "#16181c" }),
+  "babolat-pure-aero-lite-2026": () => raqueta({
+    marco: "#d7ff1e", acento: "#16181c", oscuro: "#16181c", grip: "#16181c",
+    bandas: [[0, "#d7ff1e"], [0.1, "#d7ff1e"], [0.13, "#16181c"], [0.37, "#16181c"], [0.4, "#d7ff1e"], [0.7, "#d7ff1e"], [0.75, "#16181c"], [0.8, "#d7ff1e"], [1, "#d7ff1e"]],
+  }),
+  "wilson-blade-98-v9": () => raqueta({
+    marco: "#3d5a3f", acento: "#c7b37a", oscuro: "#1a1d1b", grip: "#16181c", tamiz: 98, haz: [0.021, 0.021], mate: true,
+    bandas: [[0, "#3d5a3f"], [0.2, "#2f4732"], [0.25, "#24372a"], [0.3, "#2f4732"], [0.5, "#3d5a3f"], [0.73, "#3d5a3f"], [0.75, "#c7b37a"], [0.77, "#3d5a3f"], [1, "#3d5a3f"]],
+  }),
+  "head-speed-mp-2024": () => raqueta({
+    marco: "#eef0ec", acento: "#16181c", oscuro: "#16181c", grip: "#16181c", haz: [0.023, 0.023],
+    bandas: [[0, "#eef0ec"], [0.08, "#eef0ec"], [0.1, "#16181c"], [0.4, "#16181c"], [0.42, "#eef0ec"], [0.7, "#eef0ec"], [0.75, "#16181c"], [0.8, "#eef0ec"], [1, "#eef0ec"]],
+  }),
+  "babolat-evo-aero": () => raqueta({
+    marco: "#16181c", acento: "#ff5c8a", oscuro: "#16181c", grip: "#16181c", tamiz: 102,
+    bandas: [[0, "#16181c"], [0.05, "#16181c"], [0.08, "#ff5c8a"], [0.14, "#ff5c8a"], [0.17, "#16181c"], [0.33, "#16181c"], [0.36, "#ff5c8a"], [0.42, "#ff5c8a"], [0.45, "#16181c"], [1, "#16181c"]],
+  }),
 };
