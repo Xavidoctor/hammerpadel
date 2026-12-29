@@ -34,9 +34,9 @@ public enum Conexion: Equatable {
         switch self {
         case .demo: return "Modo demo, sin máquina"
         case .buscando: return "Buscando el móvil…"
-        case .conectado: return "Conectado a 2train"
+        case .conectado: return "Conectado a 2TRAIN"
         case .sinConexion: return "Sin conexión con el móvil"
-        case .appCerrada: return "Abre 2train en el móvil"
+        case .appCerrada: return "Abre 2TRAIN en el móvil"
         }
     }
     public var problema: Bool { self == .sinConexion || self == .appCerrada }
