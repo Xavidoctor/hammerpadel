@@ -16,7 +16,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { crearMaquina } from "../escena-2/maquina.js";
+import { crearMaquina } from "../escena-2/maquina2.js";
 import { materialPelota, texturaLogo } from "../escena-2/comun.js";
 import { texturaCesped, texturaMalla, texturaRed } from "../escena-2/escena.js";
 
@@ -51,8 +51,8 @@ export async function montar(canvas, w, h) {
   r.setPixelRatio(1);
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
-  r.toneMapping = THREE.AgXToneMapping;
-  r.toneMappingExposure = 0.95;
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure = 0.9;
   r.outputColorSpace = THREE.SRGBColorSpace;
   const vertical = h > w;
 
@@ -167,12 +167,12 @@ export async function montar(canvas, w, h) {
     const kf = led(t, T.focosFondo), kd = led(t, T.focosDelante);
     for (const [gr, k] of [[grupos.fondo, kf], [grupos.delante, kd]]) {
       gr.leds.forEach((m) => { m.emissiveIntensity = 6 * k; });
-      gr.luces.forEach((L) => { L.intensity = 62 * k; });
+      gr.luces.forEach((L) => { L.intensity = 46 * k; });
     }
     const amb = Math.max(kf, kd) > 0 ? clamp((t - T.focosFondo) / 0.8) : 0;
     hemi.intensity = 0.005 + 0.2 * amb;
     sc.environmentIntensity = 0.008 + 0.14 * amb;
-    clave.intensity = 5 * clamp((t - T.focosDelante) / 0.5);
+    clave.intensity = 7 * clamp((t - T.focosDelante) / 0.5);
     tenue.intensity = 1.6 * (1 - 0.6 * amb);
 
     // giro de la máquina hacia la cámara
