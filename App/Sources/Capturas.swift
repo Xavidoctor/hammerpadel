@@ -10,6 +10,7 @@ enum Capturas {
     static func preparar(_ c: ControlReloj) {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "-captura"), i + 1 < args.count else { return }
+        Idioma.forzar("es")   // el simulador está en inglés; las capturas «-en» lo cambian
         let demo = CatalogoDemo.catalogo
         switch args[i + 1] {
         case "entrenar":

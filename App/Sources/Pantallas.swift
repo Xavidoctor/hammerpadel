@@ -33,7 +33,7 @@ struct Avisos: View {
                     }
             }
             if let n = c.nota {
-                Burbuja(texto: tr(n), icono: c.notaEsError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill",
+                Burbuja(texto: traducirNota(n), icono: c.notaEsError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill",
                         color: c.notaEsError ? Tema.rojo : Tema.acento) { c.olvidarNota() }
                     .task(id: n) {
                         try? await Task.sleep(nanoseconds: 5_000_000_000)
@@ -45,6 +45,15 @@ struct Avisos: View {
         .padding(.bottom, 2)
         .animation(.easeOut(duration: 0.2), value: c.frase?.n)
     }
+}
+
+/// Las notas vienen del núcleo en español; las que llevan número se traducen con su plantilla.
+func traducirNota(_ n: String) -> String {
+    let guardada = "Jugada guardada · "
+    if n.hasPrefix(guardada), n.hasSuffix(" s") {
+        return tr("Jugada guardada · %@ s", String(n.dropFirst(guardada.count).dropLast(2)))
+    }
+    return tr(n)
 }
 
 struct Burbuja: View {

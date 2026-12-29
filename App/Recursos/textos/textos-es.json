@@ -255,5 +255,6 @@
  "Hace un ruido raro": "Hace un ruido raro",
  "Otra cosa": "Otra cosa",
  "Sin respuesta de 2train: la jugada puede no haberse guardado": "Sin respuesta de 2train: la jugada puede no haberse guardado",
- "No se pudo guardar la jugada": "No se pudo guardar la jugada"
+ "No se pudo guardar la jugada": "No se pudo guardar la jugada",
+ "Jugada guardada · %@ s": "Jugada guardada · %@ s"
 }

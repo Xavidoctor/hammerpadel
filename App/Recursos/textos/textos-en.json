@@ -230,8 +230,8 @@
  "Intermedio": "Intermediate",
  "Avanzado": "Advanced",
  "Toda la pista": "Whole court",
- "Derecha": "Forehand side",
- "Revés": "Backhand side",
+ "Derecha": "Right side",
+ "Revés": "Left side",
  "Cambio de jugador": "Player change",
  "Recoger y rellenar": "Collect and refill",
  "Descanso": "Rest",
@@ -255,5 +255,6 @@
  "Hace un ruido raro": "It makes a strange noise",
  "Otra cosa": "Something else",
  "Sin respuesta de 2train: la jugada puede no haberse guardado": "No answer from 2TRAIN: the play may not have been saved",
- "No se pudo guardar la jugada": "The play could not be saved"
+ "No se pudo guardar la jugada": "The play could not be saved",
+ "Jugada guardada · %@ s": "Play saved · %@ s"
 }
