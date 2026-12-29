@@ -40,8 +40,68 @@ enum Capturas {
             c.ir(.disparoUnico)
         case "averia":
             c.ir(.averia)
+        case "una-bola":
+            c.ir(.disparoUnico)
+        // Desde aquí, 2train del móvil simulado: los mensajes pasan por el mismo lector que los reales.
+        case "conectado":
+            movil(c)
+        case "sin-conexion":
+            movil(c); c.cambioDeAlcance(false)
+        case "partido":
+            movil(c); c.ir(.partido)
+        case "partido-curso":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "en_marcha", "nombre": "Partido", "deporte": "padel",
+                       "partido": ["punto": 7, "total": 10, "tu": 4, "maquina": 2, "porMarcar": 1]])
+        case "real":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                       "real": ["id": "pr-1", "deporte": "padel", "equipos": ["Xavi y Marc", "Rivales"],
+                                "sets": [[6, 4]], "juegos": [3, 2], "puntos": ["40", "30"], "n": 57,
+                                "saca": 0, "sacaNombre": "Xavi y Marc", "puntoOro": true]])
+        case "real-propuesta":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                       "real": ["id": "pr-1", "equipos": ["Xavi y Marc", "Rivales"], "juegos": [3, 2],
+                                "puntos": ["40", "30"], "n": 57, "propuesta": 1]])
+        case "vision":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                       "vision": ["estado": "grabando", "jugadas": 3, "bateria": 78, "minutos": 153,
+                                  "inicio": Int64(Date().timeIntervalSince1970 * 1000) - 754_000, "jugadaS": [15, 30, 60]]])
+            c.ir(.vision)
+        case "resumen":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                       "resumen": ["id": "ses-1", "series": 3, "hechas": 2, "sinAcabar": 1, "bolas": 115,
+                                   "minutos": 40, "hayProximo": true, "guardable": true, "aciertos": 71, "intentos": 115]])
+        case "voz":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "en_marcha", "nombre": "Bandejas", "deporte": "padel",
+                       "lado": "derecha", "jugador": "Marc", "bolaEnSerie": 2, "bolasPorSerie": 4, "repeticion": 1,
+                       "repeticiones": 3, "restanteS": 840,
+                       "golpe": ["zona": "Media pista · derecha", "efecto": "Slice", "velocidad": 5, "segundos": 3]])
+            enviar(c, ["v": 1, "tipo": "voz", "n": 1, "texto": "Sube a la red", "vibra": "corta", "hablar": false])
         default:
             break
         }
+    }
+
+    /// Simula un 2train 0.7.0 conectado con el catálogo del contrato (o uno mínimo).
+    private static func movil(_ c: ControlReloj) {
+        c.cambioDeAlcance(true)
+        enviar(c, ["v": 1, "tipo": "catalogo", "mias": [], "preparadas": [], "entreno": [],
+                   "ordenes": ["lanzar", "lanzar_entreno", "pausar", "seguir", "parar", "siguiente", "ajustar_velocidad",
+                               "ajustar_ritmo", "disparo_unico", "averia", "lanzar_partido", "marcar_punto",
+                               "elegir_deporte", "elegir_lado", "real_punto", "real_deshacer", "real_terminar",
+                               "real_propuesta", "vision_empezar", "vision_parar", "vision_jugada",
+                               "vision_seguimiento", "resumen_guardar", "resumen_cerrar"],
+                   "deporte": "padel", "lado": "derecha",
+                   "partido": ["puntos": [5, 10, 15, 20], "pausaS": 15, "sinComprobar": true]])
+        enviar(c, ["v": 1, "tipo": "maquina", "nombre": "Máquina 1", "conectada": true, "bloqueada": false, "bateria": 85])
+    }
+
+    private static func enviar(_ c: ControlReloj, _ j: [String: Any]) {
+        if let d = try? JSONSerialization.data(withJSONObject: j) { c.recibir(d) }
     }
 }

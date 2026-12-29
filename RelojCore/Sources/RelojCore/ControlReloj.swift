@@ -124,7 +124,8 @@ public final class ControlReloj {
         return .buscando
     }
 
-    private func cambioDeAlcance(_ si: Bool) {
+    /// El transporte avisa de que el móvil aparece o desaparece.
+    public func cambioDeAlcance(_ si: Bool) {
         alcanzable = si
         if si { saludar(); reenviarReal() }
         avisar()
@@ -359,7 +360,8 @@ public final class ControlReloj {
 
     // MARK: Mensajes del móvil
 
-    func recibir(_ datos: Data) {
+    /// Un mensaje del móvil (normalmente lo llama el transporte).
+    public func recibir(_ datos: Data) {
         guard let m = Protocolo.leer(datos) else { return }
         switch m {
         case let .catalogo(c):

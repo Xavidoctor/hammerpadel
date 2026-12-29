@@ -14,6 +14,56 @@ struct Raiz: View {
                 }
         }
         .background(Tema.fondo)
+        .overlay(alignment: .bottom) { Avisos() }
+    }
+}
+
+/// Encima de todo: la frase del entrenador y lo que el móvil diga de una orden que no pudo hacer.
+struct Avisos: View {
+    @EnvironmentObject var m: ModeloReloj
+
+    var body: some View {
+        let c = m.control
+        VStack(spacing: 4) {
+            if let f = c.frase {
+                Burbuja(texto: f.texto, icono: "megaphone.fill", color: Tema.acento) { c.olvidarFrase() }
+                    .task(id: f.n) {
+                        try? await Task.sleep(nanoseconds: 6_000_000_000)
+                        if c.frase?.n == f.n { c.olvidarFrase() }
+                    }
+            }
+            if let n = c.nota {
+                Burbuja(texto: n, icono: "exclamationmark.triangle.fill", color: Tema.rojo) { c.olvidarNota() }
+                    .task(id: n) {
+                        try? await Task.sleep(nanoseconds: 5_000_000_000)
+                        if c.nota == n { c.olvidarNota() }
+                    }
+            }
+        }
+        .padding(.horizontal, 6)
+        .padding(.bottom, 2)
+        .animation(.easeOut(duration: 0.2), value: c.frase?.n)
+    }
+}
+
+struct Burbuja: View {
+    let texto: String
+    let icono: String
+    let color: Color
+    let cerrar: () -> Void
+    var body: some View {
+        Button(action: cerrar) {
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: icono).font(.system(size: 12, weight: .bold)).foregroundStyle(color)
+                Text(texto).font(.system(size: 13, weight: .semibold)).foregroundStyle(Tema.tinta)
+                    .multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(8)
+            .background(RoundedRectangle(cornerRadius: 12).fill(Tema.superficie))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(color, lineWidth: 1.5))
+        }
+        .buttonStyle(.plain)
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }
 
@@ -38,6 +88,14 @@ struct PantallaDe: View {
         case .disparoUnico: DisparoUnico()
         case .averia: Averia()
         case let .averiaEnviada(alMovil): AveriaEnviada(alMovil: alMovil)
+        case .elegirLado: ElegirLado()
+        case .partido: PrepararPartido()
+        case .partidoReal: PartidoRealVista()
+        case .terminarReal: TerminarReal()
+        case .vision: VisionVista()
+        case .pararVision: PararVision()
+        case .resumen: ResumenVista()
+        case let .resumenGuardado(juntado): ResumenGuardado(juntado: juntado)
         }
     }
 }
@@ -50,28 +108,105 @@ struct Inicio: View {
     var body: some View {
         let c = m.control
         let mq = c.maquina
+        let cx = c.conexion
         List {
+            if cx.problema {
+                Text(cx.texto).font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.tinta)
+                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+                    .listRowBackground(RoundedRectangle(cornerRadius: 12).fill(Tema.rojo.opacity(0.85)))
+            }
             VStack(spacing: 2) {
-                Text("2TRAIN").font(.system(size: 20, weight: .black)).foregroundStyle(Tema.acento)
+                (Text("2").foregroundColor(Tema.acento) + Text("TRAIN").foregroundColor(Tema.tinta))
+                    .font(.system(size: 20, weight: .black))
                 Text(mq.conectada ? "\(mq.nombre)\(mq.bateria.map { " · ≈\($0) %" } ?? "")" : "Sin máquina")
                     .font(.system(size: 12)).foregroundStyle(Tema.tinta)
-                Text(c.conMovil ? "Conectado a 2TRAIN" : "Modo demo, sin iPhone")
-                    .font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                if !cx.problema {
+                    Text(cx.texto).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                }
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
 
+            if c.admite("elegir_deporte") {
+                SelectorDeporte(actual: c.deporte) { c.elegirDeporte($0) }
+            }
+            if c.deporte == .padel && c.admite("elegir_lado") {
+                Opcion(texto: "Lado: \(c.lado.texto)", detalle: "Toca para cambiar") { c.ir(.elegirLado) }
+            }
             if mq.bloqueada {
                 Opcion(texto: "Máquina bloqueada", detalle: "Hace falta una reserva activa", activa: false) {}
             }
+            if let r = c.resumen, c.conMovil {
+                Opcion(texto: "Resumen de la sesión", detalle: "\(r.hechas) de \(r.series) series · \(r.minutos) min") { c.ir(.resumen) }
+            }
             if c.estado.estado.activo {
-                Opcion(texto: "Volver al entreno", detalle: c.estado.nombre, principal: true) { c.ir(.enCurso) }
+                Opcion(texto: c.estado.partido != nil ? "Volver al partido" : "Volver al entreno",
+                       detalle: c.estado.nombre, principal: true) { c.ir(.enCurso) }
             } else {
                 Opcion(texto: "Entrenar", detalle: "Rápido, series o mi entreno", principal: true) { c.ir(.entrenar) }
             }
-            Opcion(texto: "Disparo único", detalle: "Lanza bolas una a una") { c.ir(.disparoUnico) }
-            Opcion(texto: "Avisar de una avería") { c.ir(.averia) }
+            if c.admite("lanzar_partido") {
+                Opcion(texto: "Partido", detalle: "Contra la máquina · sin comprobar en pista") { c.ir(.partido) }
+            }
+            if c.admite("real_punto") {
+                if let r = c.real, !r.terminado {
+                    Opcion(texto: "Partido real", detalle: "\(r.puntos.joined(separator: " - ")) · juegos \(r.juegos.map(String.init).joined(separator: "-"))") { c.ir(.partidoReal) }
+                } else {
+                    Opcion(texto: "Partido real", detalle: "Sin máquina. Se empieza en el móvil") { c.ir(.partidoReal) }
+                }
+            }
+            if c.admite("vision_empezar") {
+                let jugadas = c.vision?.jugadas ?? 0
+                Opcion(texto: c.vision?.grabando == true ? "Vision · grabando" : "Vision",
+                       detalle: jugadas > 0 ? "\(jugadas) jugadas guardadas" : "Grabar jugadas · en pruebas") { c.ir(.vision) }
+            }
+            if c.admite("disparo_unico") {
+                Opcion(texto: "Una bola", detalle: "Sin comprobar: podría lanzar varias") { c.ir(.disparoUnico) }
+            }
+            if c.admite("averia") {
+                Opcion(texto: "Avisar de una avería") { c.ir(.averia) }
+            }
+            if c.modoDemo {
+                Opcion(texto: "Salir del modo demo") { c.salirDeDemo() }
+            } else if !c.conMovil {
+                Opcion(texto: "Probar sin máquina", detalle: "Modo demo en el reloj") { c.entrarEnDemo() }
+            }
         }
+    }
+}
+
+/// Pádel o tenis, como píldoras (lo elige también 2train).
+struct SelectorDeporte: View {
+    let actual: Deporte
+    let elegir: (Deporte) -> Void
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Deporte.allCases, id: \.self) { d in
+                Button { elegir(d) } label: {
+                    Text(d.texto).font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(d == actual ? Tema.fondo : Tema.tinta)
+                        .frame(maxWidth: .infinity).padding(.vertical, 7)
+                        .background(Capsule().fill(d == actual ? Tema.acento : Tema.superficie))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(d == actual ? .isSelected : [])
+            }
+        }
+        .listRowBackground(Color.clear)
+    }
+}
+
+struct ElegirLado: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        let c = m.control
+        List {
+            ForEach(Lado.allCases, id: \.self) { l in
+                Opcion(texto: l.texto, detalle: l == c.lado ? "Elegido" : nil, principal: l == c.lado) { c.elegirLado(l) }
+            }
+            Nota("Todos los ejercicios van a ese lado de la pista.")
+        }
+        .navigationTitle("Lado")
     }
 }
 
@@ -328,12 +463,28 @@ struct EnCurso: View {
     var body: some View {
         let c = m.control
         let e = c.estado
+        if let p = e.partido {
+            EnCursoPartido(e: e, p: p)
+        } else {
+            entreno(c, e)
+        }
+    }
+
+    @ViewBuilder
+    private func entreno(_ c: ControlReloj, _ e: EstadoSesion) -> some View {
         let enPausa = e.estado == .enPausa
         VStack(spacing: 2) {
-            if e.seriesEnCola > 1 {
+            if let w = e.espera {
+                Text("\(w.texto.uppercased()) · \(w.segundos) s").font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(Tema.fondo).padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(Capsule().fill(Tema.acento))
+            } else if let j = e.jugador {
+                Text("Golpea: \(j)").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+            } else if e.seriesEnCola > 1 {
                 Text("SERIE \(e.serieEnCola)/\(e.seriesEnCola)").font(.system(size: 9, weight: .bold)).foregroundStyle(Tema.tintaSuave)
             }
-            Text(e.nombre.uppercased()).font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento).lineLimit(1)
+            Text(e.nombre.uppercased() + (e.lado != .toda ? " · \(e.lado.texto.uppercased())" : ""))
+                .font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento).lineLimit(1)
             HStack(alignment: .lastTextBaseline, spacing: 0) {
                 Text("\(e.bolaEnSerie)").font(.system(size: 38, weight: .black)).foregroundStyle(Tema.tinta)
                 Text(" /\(e.bolasPorSerie)").font(.system(size: 16)).foregroundStyle(Tema.tintaSuave)
@@ -352,6 +503,383 @@ struct EnCurso: View {
                 Text("quedan \(textoMinutos(e.restanteS))").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Tema.fondo)
+    }
+}
+
+/// Partido contra la máquina: marcador, pausa entre puntos y «¿Punto N?».
+struct EnCursoPartido: View {
+    @EnvironmentObject var m: ModeloReloj
+    let e: EstadoSesion
+    let p: PartidoMaquina
+
+    var body: some View {
+        let c = m.control
+        let enPausa = e.estado == .enPausa
+        VStack(spacing: 3) {
+            Text("PUNTO \(p.punto) DE \(p.total)").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+            HStack(spacing: 14) {
+                marcador("Tú", p.tu)
+                Text("·").font(.system(size: 24, weight: .black)).foregroundStyle(Tema.tintaSuave)
+                marcador("Máquina", p.maquina)
+            }
+            if p.porMarcar > 0 {
+                Text("¿Punto \(p.punto)?").font(.system(size: 13, weight: .bold)).foregroundStyle(Tema.tinta)
+                HStack(spacing: 6) {
+                    Boton(texto: "Lo gané", principal: true) { c.marcarPunto(ganado: true) }
+                    Boton(texto: "Lo perdí") { c.marcarPunto(ganado: false) }
+                }
+            } else if p.retenida != nil {
+                Text("Bola retenida").font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.rojo)
+            } else if let w = e.espera {
+                Text("Pausa · \(w.segundos) s").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+            } else {
+                Text(enPausa ? "EN PAUSA" : "Juega el punto").font(.system(size: 12, weight: enPausa ? .bold : .regular))
+                    .foregroundStyle(enPausa ? Tema.acento : Tema.tintaSuave)
+            }
+            HStack(spacing: 10) {
+                Redondo(simbolo: "stop.fill", tamano: 34, descripcion: "Parar el partido", borde: true) { c.parar() }
+                Redondo(simbolo: enPausa ? "play.fill" : "pause.fill", tamano: 46,
+                        descripcion: enPausa ? "Seguir" : "Pausar", principal: true) { c.pausarOSeguir() }
+            }
+            Text("Sin comprobar en pista").font(.system(size: 9)).foregroundStyle(Tema.tintaSuave)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Tema.fondo)
+    }
+
+    private func marcador(_ quien: String, _ n: Int) -> some View {
+        VStack(spacing: 0) {
+            Text("\(n)").font(.system(size: 32, weight: .black)).foregroundStyle(Tema.tinta)
+            Text(quien).font(.system(size: 10)).foregroundStyle(Tema.tintaSuave)
+        }
+    }
+}
+
+/// Botón de texto pequeño (dos en fila).
+struct Boton: View {
+    let texto: String
+    var principal = false
+    var color: Color? = nil
+    let accion: () -> Void
+    var body: some View {
+        Button(action: accion) {
+            Text(texto).font(.system(size: 13, weight: .bold))
+                .foregroundStyle(principal || color != nil ? Tema.fondo : Tema.tinta)
+                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                .background(Capsule().fill(color ?? (principal ? Tema.acento : Tema.superficie)))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+struct PrepararPartido: View {
+    @EnvironmentObject var m: ModeloReloj
+    @State private var nivel: Nivel = .intermedio
+    @State private var puntos: Int?
+
+    var body: some View {
+        let c = m.control
+        let o = c.opcionesPartido
+        let elegidos = puntos ?? (o.puntos.contains(10) ? 10 : o.puntos.first ?? 10)
+        let bloqueada = c.maquina.bloqueada
+        List {
+            Opcion(texto: "Nivel: \(nivel.texto)", detalle: "Toca para cambiar") {
+                let todos = Nivel.allCases
+                nivel = todos[((todos.firstIndex(of: nivel) ?? 0) + 1) % todos.count]
+            }
+            Opcion(texto: "Puntos: \(elegidos)", detalle: "Toca para cambiar") {
+                let i = o.puntos.firstIndex(of: elegidos) ?? -1
+                puntos = o.puntos.isEmpty ? 10 : o.puntos[(i + 1) % o.puntos.count]
+            }
+            Nota("\(c.deporte.texto)\(c.deporte == .padel ? " · \(c.lado.texto)" : "") · pausa de \(o.pausaS) s entre puntos")
+            Opcion(texto: bloqueada ? "Máquina bloqueada" : "Empezar partido", principal: !bloqueada, activa: !bloqueada) {
+                c.lanzarPartido(nivel: nivel, puntos: elegidos)
+            }
+            if o.sinComprobar { Nota("Modo partido sin comprobar en pista con la máquina real.") }
+        }
+        .navigationTitle("Modo partido")
+    }
+}
+
+/// Partido real entre personas: el reloj lleva el marcador, 2train lo guarda. La máquina no lanza.
+struct PartidoRealVista: View {
+    @EnvironmentObject var m: ModeloReloj
+
+    var body: some View {
+        let c = m.control
+        if let r = c.real {
+            if r.terminado {
+                FinReal(r: r)
+            } else if let p = r.propuesta {
+                PropuestaReal(r: r, equipo: p)
+            } else {
+                marcador(c, r)
+            }
+        } else {
+            List {
+                Nota("Empieza el partido en el móvil y aquí verás el marcador. La máquina no lanza nada en este modo.")
+            }
+            .navigationTitle("Partido real")
+        }
+    }
+
+    private func marcador(_ c: ControlReloj, _ r: PartidoReal) -> some View {
+        ScrollView {
+            VStack(spacing: 4) {
+                if let tb = r.tieBreak {
+                    Text(tb == "super" ? "Súper tie-break" : "Tie-break").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+                } else if r.puntoOro {
+                    Text("Punto de oro").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+                }
+                HStack(spacing: 4) {
+                    lado(c, r, 0)
+                    lado(c, r, 1)
+                }
+                Text("Juegos \(r.juegos.map(String.init).joined(separator: " - "))" +
+                     (r.sets.isEmpty ? "" : " · sets " + r.sets.map { $0.map(String.init).joined(separator: "-") }.joined(separator: " ")))
+                    .font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                if let s = r.sacaNombre ?? r.saca.map({ r.nombre($0) }) {
+                    Text("Saca \(s)").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                }
+                if !c.realPorEnviar.isEmpty {
+                    Text("\(c.realPorEnviar.count) por enviar al móvil").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.rojo)
+                }
+                Boton(texto: "Deshacer el último punto") { c.realDeshacer() }
+                Boton(texto: "Terminar el partido") { c.ir(.terminarReal) }
+            }
+            .padding(.horizontal, 4)
+        }
+        .background(Tema.fondo)
+    }
+
+    private func lado(_ c: ControlReloj, _ r: PartidoReal, _ i: Int) -> some View {
+        let punto = i < r.puntos.count ? r.puntos[i] : "0"
+        return Button { c.realPunto(i) } label: {
+            VStack(spacing: 0) {
+                Text(punto == "AD" ? "AD" : punto).font(.system(size: 30, weight: .black)).foregroundStyle(Tema.tinta)
+                    .minimumScaleFactor(0.6).lineLimit(1)
+                Text(r.nombre(i)).font(.system(size: 10)).foregroundStyle(Tema.tintaSuave).lineLimit(1)
+            }
+            .frame(maxWidth: .infinity).padding(.vertical, 8)
+            .background(RoundedRectangle(cornerRadius: 12).fill(i == 0 ? Tema.pista : Tema.superficie))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Punto para \(r.nombre(i))")
+    }
+}
+
+struct PropuestaReal: View {
+    @EnvironmentObject var m: ModeloReloj
+    let r: PartidoReal
+    let equipo: Int
+    var body: some View {
+        let c = m.control
+        VStack(spacing: 6) {
+            Text("HAMMER VISION").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+            Text("¿Punto de \(r.nombre(equipo))?").font(.system(size: 16, weight: .bold)).foregroundStyle(Tema.tinta)
+                .multilineTextAlignment(.center)
+            Boton(texto: "Sí, sumar", principal: true) { c.realPropuesta("aceptar") }
+            HStack(spacing: 4) {
+                Boton(texto: "Es del otro") { c.realPropuesta("corregir") }
+                Boton(texto: "No") { c.realPropuesta("descartar") }
+            }
+        }
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Tema.fondo)
+    }
+}
+
+struct TerminarReal: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        let c = m.control
+        VStack(spacing: 6) {
+            Text("¿Terminar el partido?").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+            Text("Se guarda con el marcador de ahora").font(.system(size: 12)).foregroundStyle(Tema.tinta)
+                .multilineTextAlignment(.center)
+            HStack(spacing: 4) {
+                Boton(texto: "Seguir", principal: true) { c.volver() }
+                Boton(texto: "Terminar", color: Tema.rojo) { c.realTerminar() }
+            }
+        }
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Tema.fondo)
+    }
+}
+
+struct FinReal: View {
+    @EnvironmentObject var m: ModeloReloj
+    let r: PartidoReal
+    var body: some View {
+        let c = m.control
+        List {
+            VStack(spacing: 3) {
+                Text("Partido terminado").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+                Text(r.ganador.map { "Gana \(r.nombre($0))" } ?? "Sin acabar").font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Tema.tinta)
+                Text(r.sets.map { $0.map(String.init).joined(separator: "-") }.joined(separator: "  "))
+                    .font(.system(size: 18, weight: .black)).foregroundStyle(Tema.tinta)
+                Text("Guardado en el historial del móvil").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+            }
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            Opcion(texto: "Cerrar", principal: true) { c.volver() }
+            Opcion(texto: "Deshacer el último punto") { c.realDeshacer() }
+        }
+    }
+}
+
+/// Hammer Vision desde el reloj: grabar, guardar la jugada y parar. Vision corre en el móvil.
+struct VisionVista: View {
+    @EnvironmentObject var m: ModeloReloj
+
+    var body: some View {
+        let c = m.control
+        let v = c.vision ?? EstadoVision()
+        if v.grabando {
+            VStack(spacing: 4) {
+                HStack(spacing: 6) {
+                    Circle().fill(Tema.rojo).frame(width: 8, height: 8)
+                    if let inicio = v.inicio {
+                        Text(Date(timeIntervalSince1970: Double(inicio) / 1000), style: .timer)
+                            .font(.system(size: 13, weight: .bold).monospacedDigit()).foregroundStyle(Tema.tinta)
+                    }
+                    Text("\(v.jugadas) jug.").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+                }
+                Button { c.guardarJugada() } label: {
+                    VStack(spacing: 0) {
+                        Text("GUARDAR JUGADA").font(.system(size: 15, weight: .black))
+                        Text("últimos \(c.segundosJugada) s").font(.system(size: 11))
+                    }
+                    .foregroundStyle(Tema.fondo).frame(maxWidth: .infinity).padding(.vertical, 12)
+                    .background(RoundedRectangle(cornerRadius: 16).fill(Tema.acento))
+                }
+                .buttonStyle(.plain)
+                HStack(spacing: 4) {
+                    Boton(texto: "Parar") { c.ir(.pararVision) }
+                    Boton(texto: "\(c.segundosJugada) seg.") { c.otrosSegundos() }
+                }
+                Text(estadoMovil(v)).font(.system(size: 10)).foregroundStyle(c.conexion == .conectado ? Tema.tintaSuave : Tema.rojo)
+            }
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Tema.fondo)
+        } else {
+            List {
+                Text("VISION · EN PRUEBAS").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+                    .frame(maxWidth: .infinity).listRowBackground(Color.clear)
+                Opcion(texto: "Grabar", detalle: "Guarda jugadas para el resumen", principal: true) { c.visionEmpezar() }
+                if v.seguimiento || v.siguiendo {
+                    Nota("Vision sigue la pelota sin grabar: para guardar jugadas, toca Grabar.")
+                } else if c.admite("vision_seguimiento") {
+                    Opcion(texto: "Seguir sin grabar", detalle: "Solo sigue la pelota") { c.visionSeguimiento() }
+                }
+                ForEach(v.avisos, id: \.self) { Nota($0) }
+            }
+            .navigationTitle("Vision")
+        }
+    }
+
+    private func estadoMovil(_ v: EstadoVision) -> String {
+        if m.control.conexion != .conectado { return "Sin conexión · el móvil sigue grabando" }
+        var partes: [String] = []
+        if let b = v.bateria { partes.append("Móvil \(b) %\(v.cargando ? " cargando" : "")") }
+        if let mi = v.minutos { partes.append("\(mi / 60) h \(mi % 60)") }
+        return partes.joined(separator: " · ")
+    }
+}
+
+struct PararVision: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        let c = m.control
+        VStack(spacing: 6) {
+            Text("¿Parar la grabación?").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+            Text("Las jugadas guardadas se quedan · La máquina sigue igual").font(.system(size: 11)).foregroundStyle(Tema.tinta)
+                .multilineTextAlignment(.center)
+            Boton(texto: "Seguir grabando", principal: true) { c.volver() }
+            Boton(texto: "Parar la grabación", color: Tema.rojo) { c.visionParar() }
+        }
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Tema.fondo)
+    }
+}
+
+/// Al terminar la sesión: lo hecho y «Guardar para la próxima».
+struct ResumenVista: View {
+    @EnvironmentObject var m: ModeloReloj
+    @State private var preguntar = false
+
+    var body: some View {
+        let c = m.control
+        if let r = c.resumen {
+            List {
+                VStack(spacing: 1) {
+                    Text("SESIÓN TERMINADA").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+                    Text("\(r.hechas)").font(.system(size: 36, weight: .black)).foregroundStyle(Tema.tinta)
+                    Text(r.hechas == 1 ? "serie hecha" : "series hechas").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+                    if r.sinAcabar > 0 {
+                        Text("\(r.sinAcabar) sin acabar").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .listRowBackground(Color.clear)
+                Fila(nombre: "Tiempo", valor: "\(r.minutos) min")
+                Fila(nombre: "Bolas", valor: "\(r.bolas)")
+                if let a = r.aciertos {
+                    Fila(nombre: "Aciertos", valor: r.intentos.map { "\(a) de \($0)" } ?? "\(a)")
+                }
+                if r.guardable {
+                    if preguntar {
+                        Nota("YA TIENES UN PRÓXIMO ENTRENO. ¿Qué hago con este?")
+                        Opcion(texto: "Sustituirlo", detalle: "Queda solo el de hoy", principal: true) { c.guardarResumen(modo: "sustituir") }
+                        Opcion(texto: "Juntarlos", detalle: "El de hoy va detrás") { c.guardarResumen(modo: "juntar") }
+                        Opcion(texto: "Cancelar") { preguntar = false }
+                    } else {
+                        Opcion(texto: "Guardar para la próxima", principal: true) {
+                            if r.hayProximo { preguntar = true } else { c.guardarResumen() }
+                        }
+                        Opcion(texto: "No, gracias") { c.cerrarResumen() }
+                    }
+                } else {
+                    Opcion(texto: "Cerrar", principal: true) { c.cerrarResumen() }
+                }
+            }
+        } else {
+            List { Nota("No hay resumen de sesión.") }
+        }
+    }
+}
+
+struct Fila: View {
+    let nombre: String
+    let valor: String
+    var body: some View {
+        HStack {
+            Text(nombre).font(.system(size: 13)).foregroundStyle(Tema.tintaSuave)
+            Spacer()
+            Text(valor).font(.system(size: 14, weight: .bold)).foregroundStyle(Tema.tinta)
+        }
+        .listRowBackground(RoundedRectangle(cornerRadius: 12).fill(Tema.superficie))
+    }
+}
+
+struct ResumenGuardado: View {
+    @EnvironmentObject var m: ModeloReloj
+    let juntado: Bool
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill").font(.system(size: 32)).foregroundStyle(Tema.acento)
+            Text(juntado ? "Juntado con el próximo entreno" : "Guardado para la próxima")
+                .font(.system(size: 14, weight: .semibold)).foregroundStyle(Tema.tinta).multilineTextAlignment(.center)
+            Redondo(simbolo: "checkmark", tamano: 40, descripcion: "Vale", principal: true) { m.control.volverConGesto() }
+        }
+        .padding(.horizontal, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Tema.fondo)
     }
@@ -441,28 +969,58 @@ struct Fin: View {
 
 // MARK: - Otros controles
 
+/// «Una bola»: efecto, velocidad y, si quieres, dónde bota (tocando la pista).
 struct DisparoUnico: View {
     @EnvironmentObject var m: ModeloReloj
     private let efectos = ["Plano", "Topspin", "Cortado", "Liftado"]
     @State private var efecto = 0
     @State private var velocidad = 4
+    @State private var sitio: CGPoint?
 
     var body: some View {
         let c = m.control
         List {
             VStack(spacing: 2) {
-                Redondo(simbolo: "play.fill", tamano: 58, descripcion: "Lanzar una bola", principal: true) {
-                    c.disparoUnico(efecto: efectos[efecto], velocidad: velocidad)
+                Redondo(simbolo: "play.fill", tamano: 54, descripcion: "Lanzar una bola", principal: true) {
+                    c.disparoUnico(efecto: efectos[efecto], velocidad: velocidad,
+                                   x: sitio.map { Double($0.x) }, y: sitio.map { Double($0.y) })
                 }
                 Text("Lanzadas: \(c.disparos)").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
+            VStack(spacing: 2) {
+                Text("Toca dónde quieres la bola").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                GeometryReader { geo in
+                    MiniPista(deporte: c.deporte,
+                              golpe: sitio.map { Golpe(zona: "", efecto: efectos[efecto], velocidad: velocidad, segundos: 1,
+                                                       x: Double($0.x), y: Double($0.y)) },
+                              siguiente: nil, numeroBola: c.disparos, enMarcha: true)
+                        .contentShape(Rectangle())
+                        .onTapGesture { p in sitio = Self.bote(p, geo.size) }
+                }
+                .frame(width: 64, height: 122)
+                Text(sitio == nil ? "Sin elegir: donde esté la máquina" : "Bote elegido").font(.system(size: 10)).foregroundStyle(Tema.tintaSuave)
+            }
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            if sitio != nil { Opcion(texto: "Quitar el sitio") { sitio = nil } }
             Regulador(nombre: "Velocidad", valor: "\(velocidad)/10",
                       menos: { velocidad = max(velocidad - 1, 1) }, mas: { velocidad = min(velocidad + 1, 10) })
             Opcion(texto: "Efecto: \(efectos[efecto])", detalle: "Toca para cambiar") { efecto = (efecto + 1) % efectos.count }
+            Nota("Sin comprobar: la máquina podría lanzar varias.")
         }
-        .navigationTitle("Disparo único")
+        .navigationTitle("Una bola")
+    }
+
+    /// Del toque en la pista dibujada a un bote (0 a 1) en el campo del jugador, como el de MiniPista.
+    static func bote(_ p: CGPoint, _ size: CGSize) -> CGPoint {
+        let margen = size.width * 0.08
+        let ancho = size.width - margen * 2, alto = size.height - margen * 2
+        let x = (p.x - margen) / ancho
+        let y = ((p.y - margen) / alto - 0.5) * 2
+        func ajustar(_ v: CGFloat) -> CGFloat { (min(max(v, 0), 1) * 100).rounded() / 100 }
+        return CGPoint(x: ajustar(x), y: ajustar(y))
     }
 }
 

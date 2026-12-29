@@ -43,8 +43,13 @@ El catálogo y la máquina pueden llegar como *application context* (vale el úl
 estuviera cerrado). Las **órdenes solo salen si el iPhone está al alcance**: nunca se dejan en cola,
 para que un «seguir» viejo no llegue tarde a la máquina.
 
-Propuesta para el protocolo (pendiente de 2TRAIN): el saludo del reloj lleva
-`{"tipo":"hola","reloj":"apple_watch","capacidades":[...]}` para que 2TRAIN sepa qué entiende cada reloj.
+El saludo (`hola`) va vacío, como en Wear OS. Al revés, **2TRAIN anuncia lo que sabe hacer** en el
+catálogo (`ordenes`): el reloj solo enseña Partido, Partido real, Vision o «Una bola» si su 2TRAIN
+las lista (`ControlReloj.admite`). Un 2TRAIN antiguo sin `ordenes` se trata como si lo admitiera todo.
+Las respuestas `confirmacion` (por `seq`) explican en el reloj una orden que no se pudo hacer, `enlace`
+avisa de que la app del móvil está cerrada, y `voz` / `voz_parar` son el entrenador: el reloj vibra y
+lo dice con la voz de watchOS. El reloj contesta con `info` (voz disponible, volumen, batería).
+Los puntos del partido real llevan id y hora: si no llegan, se reenvían al volver el iPhone sin duplicarse.
 
 ## 6. Al unirlo con 2TRAIN para iPhone
 
@@ -52,5 +57,9 @@ Propuesta para el protocolo (pendiente de 2TRAIN): el saludo del reloj lleva
   firma; el identificador del reloj empieza por el de la app del iPhone).
 - En el iPhone, 2TRAIN necesita un plugin de WatchConnectivity con la misma interfaz JS que el plugin
   `RelojWear`, para que `src/store/reloj.js` no cambie.
-- Pendiente: el protocolo actual del reloj 0.6.0 (Partido real, Hammer Vision, entrenador, resumen,
-  «Guardar para la próxima»), que está en el PC de Xavi. Se añadirá como pantallas nuevas sobre este núcleo.
+- Protocolo al día con 2TRAIN 1.6.2 / reloj Wear OS 0.7.0 (36 ejemplos en `contrato/ejemplos`).
+- Aún sin pantalla: `actividad` (pasos, pulso, calorías con HealthKit) e historial de entrenos. La orden ya
+  existe en el núcleo y pasa su prueba; falta decidir los datos de salud.
+- `info.json` del contrato manda `volumen` como número (0,6). El código Kotlin del reloj Wear OS 0.7.0
+  parece mandar `volumen: {actual, maximo}` y `voz.motivo`. Este reloj sigue el ejemplo; 2TRAIN debería
+  aceptar las dos formas o corregir una.

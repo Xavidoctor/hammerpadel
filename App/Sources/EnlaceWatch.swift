@@ -7,6 +7,10 @@ import RelojCore
 /// Mientras 2TRAIN para iPhone no exista, no llega nada y el reloj va en modo demo.
 final class EnlaceWatch: NSObject, Transporte, WCSessionDelegate {
     var alRecibir: ((Data) -> Void)?
+    var alCambiarAlcance: ((Bool) -> Void)?
+    var alcanzable: Bool {
+        WCSession.isSupported() && WCSession.default.activationState == .activated && WCSession.default.isReachable
+    }
 
     func activar() {
         guard WCSession.isSupported() else { return }
@@ -33,6 +37,15 @@ final class EnlaceWatch: NSObject, Transporte, WCSessionDelegate {
 
     func session(_ s: WCSession, activationDidCompleteWith estado: WCSessionActivationState, error: Error?) {
         if !s.receivedApplicationContext.isEmpty { entregar(s.receivedApplicationContext) }
+        avisarAlcance(s)
+    }
+
+    /// El iPhone aparece o desaparece (2TRAIN abierta y al alcance).
+    func sessionReachabilityDidChange(_ s: WCSession) { avisarAlcance(s) }
+
+    private func avisarAlcance(_ s: WCSession) {
+        let si = s.activationState == .activated && s.isReachable
+        DispatchQueue.main.async { self.alCambiarAlcance?(si) }
     }
 
     func session(_ s: WCSession, didReceiveMessage m: [String: Any]) { entregar(m) }
