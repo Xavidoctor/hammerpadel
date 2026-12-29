@@ -4,6 +4,7 @@
 set -euo pipefail
 SALIDA="${1:-capturas}"
 mkdir -p "$SALIDA"
+SALIDA="$(cd "$SALIDA" && pwd)"
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 ID_APP=com.hammertechsports.reloj.watch
 
@@ -27,7 +28,7 @@ xcrun simctl status_bar "$DISPOSITIVO" override --time "10:09" || true
 for p in inicio entrenar preparadas detalle detalle-tenis mientreno encurso ajustes parar fin disparo averia; do
   xcrun simctl launch --terminate-running-process "$DISPOSITIVO" "$ID_APP" -captura "$p" >/dev/null
   sleep 4
-  xcrun simctl io "$DISPOSITIVO" screenshot "$SALIDA/$p.png" >/dev/null 2>&1
+  xcrun simctl io "$DISPOSITIVO" screenshot "$SALIDA/$p.png" >/dev/null
   echo "Captura: $p"
 done
 xcrun simctl shutdown "$DISPOSITIVO" || true
