@@ -147,7 +147,7 @@ struct Preparadas: View {
     var body: some View {
         let c = m.control
         if let deporte, let nivel {
-            ListaSeries(titulo: "\(deporte.texto) · \(nivel.texto)",
+            ListaSeries(titulo: nivel.texto,
                         series: c.catalogo.preparadas.filter { $0.deporte == deporte && $0.nivel == nivel }) {
                 c.ir(.detalle(serieId: $0.id, rapido: false))
             }
