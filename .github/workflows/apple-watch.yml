@@ -23,8 +23,11 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Versión de Xcode
-        run: xcodebuild -version
+      - name: Usar el Xcode más nuevo (Apple exige Xcode 26 para publicar)
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
       - name: Pruebas del núcleo en macOS
         working-directory: RelojCore
         run: swift test

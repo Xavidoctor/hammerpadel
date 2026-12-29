@@ -9,7 +9,7 @@ ID_APP=com.hammertechsports.reloj.watch
 
 # Reloj más reciente disponible en el simulador.
 RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='watchOS' and x['isAvailable']]; print(r[-1]['identifier'])")
-TIPO=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=[x for x in json.load(sys.stdin)['devicetypes'] if 'Apple Watch' in x['name'] and ('46mm' in x['name'] or '45mm' in x['name'])]; print(t[-1]['identifier'])")
+TIPO=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=[x for x in json.load(sys.stdin)['devicetypes'] if 'Apple Watch' in x['name']]; m=[x for x in t if '46mm' in x['name']] or [x for x in t if '45mm' in x['name']] or t; print(m[-1]['identifier'])")
 echo "Simulador: $TIPO con $RUNTIME"
 DISPOSITIVO=$(xcrun simctl create "Reloj 2TRAIN" "$TIPO" "$RUNTIME")
 xcrun simctl boot "$DISPOSITIVO"
