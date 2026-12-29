@@ -206,7 +206,7 @@ main { flex: 1; }
 }
 @keyframes foot-rise {
   from { transform: translate(-50%, 35%); opacity: 0; filter: blur(12px); }
-  to { transform: translate(-50%, 0); opacity: .9; filter: blur(0); }
+  to { transform: translate(-50%, 0); opacity: .9; filter: blur(0px); }
 }
 
 @media (max-width: 860px) {
@@ -416,6 +416,56 @@ html.hp-static [data-sc-stagger] > * {
   .pista__court { transform-origin: 50% 70%; }
   .cta-row .btn { flex: 1 1 14rem; }
 }
+
+/* ---- escena 1 · intro (29-12-2026): vídeo una vez por tiempo + titular en el impacto.
+   Sin JS, con movimiento reducido o en modo ligero se ve el final (foto + texto). */
+.intro__final, .intro, .intro__video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro__final, .intro__video { object-fit: cover; object-position: 50% 62%; }
+.intro { pointer-events: none; }
+.intro__video { opacity: 0; background: #020306; }
+.intro--activa .intro__video { opacity: 1; }
+.intro--saltada .intro__video { opacity: 0; transition: opacity .25s; }
+/* Destello del impacto: la bola llena la pantalla y se abre en luz amarilla. */
+.intro__destello {
+  position: absolute; inset: -20%; opacity: 0;
+  background: radial-gradient(circle at 50% 55%, rgb(236 255 120 / .95) 0 18%, rgb(216 255 58 / .55) 38%, transparent 70%);
+  mix-blend-mode: screen;
+}
+.intro--impacto:not(.intro--saltada) .intro__destello { animation: intro-destello .7s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes intro-destello {
+  0% { opacity: 1; transform: scale(.6); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+/* Texto: oculto mientras dura la intro (con JS y movimiento permitido); por
+   seguridad aparece solo a los 7 s aunque falle el script. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.hp-static) .act--intro:not(.intro--texto) .pista__copy,
+  html:not(.hp-static) .act--intro:not(.intro--texto) .sc-scrim,
+  html:not(.hp-static) .act--intro:not(.intro--texto) .pista__haze { opacity: 0; animation: intro-seguro 0s 7s forwards; }
+  .act--intro.intro--texto:not(.intro--saltada) .sc-scrim,
+  .act--intro.intro--texto:not(.intro--saltada) .pista__haze { animation: intro-sube .9s ease-out both; }
+  .act--intro.intro--texto:not(.intro--saltada) .hero-title__brand { animation: intro-marca .9s cubic-bezier(.16,1,.3,1) both; }
+  .act--intro.intro--texto:not(.intro--saltada) .hero-title__claim { animation: intro-sube .7s .25s cubic-bezier(.16,1,.3,1) both; }
+  .act--intro.intro--texto:not(.intro--saltada) .hero-sub { animation: intro-sube .7s .45s cubic-bezier(.16,1,.3,1) both; }
+  .act--intro.intro--texto:not(.intro--saltada) .cta-row,
+  .act--intro.intro--texto:not(.intro--saltada) .motion-toggle { animation: intro-sube .7s .6s cubic-bezier(.16,1,.3,1) both; }
+}
+@keyframes intro-seguro { to { opacity: 1; } }
+@keyframes intro-marca {
+  0% { opacity: 0; transform: translate3d(0, .35em, 0) scale(1.08); filter: blur(14px); letter-spacing: .08em; }
+  60% { filter: blur(0px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes intro-sube {
+  0% { opacity: 0; transform: translate3d(0, 1.2rem, 0); }
+  100% { opacity: 1; transform: none; }
+}
+/* Logo y menú durante la intro: discretos (por defecto) u ocultos (?intro=sin-menu). */
+.bar { transition: opacity .6s ease; }
+html.hp-intro-en-curso .bar { opacity: .35; }
+html.hp-intro-en-curso .bar:focus-within { opacity: 1; }
+@media (hover: hover) { html.hp-intro-en-curso .bar:hover { opacity: 1; } }
+html.hp-intro-sin-menu .bar { opacity: 0; pointer-events: none; }
 
 /* ---- escena 2 · entrenamiento (máquina 3D, scrub de render propio) */
 .act--train .stage { background: #070a12; }

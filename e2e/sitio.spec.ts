@@ -40,11 +40,28 @@ test.describe("la landing nunca bloquea la reserva ni la compra", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const reservar = page.getByRole("link", { name: /^Reservar sesión/ });
     await expect(reservar).toBeVisible();
-    expect(await reservar.evaluate((el) => getComputedStyle(el.closest("[data-sc-cue]")!).opacity)).toBe("1");
+    expect(await reservar.evaluate((el) => getComputedStyle(el.closest(".pista__copy")!).opacity)).toBe("1");
     await expect(page.getByRole("link", { name: "Quiero mi propia Hammer X MAX" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Reservar entrenamiento" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Comprar recogebolas" })).toBeVisible();
     await ctx.close();
+  });
+
+  test("la intro de portada se salta con una tecla y deja ver el titular", async ({ page }) => {
+    await page.goto("/");
+    const copia = page.locator(".act--intro .pista__copy");
+    await page.waitForTimeout(400);
+    await page.keyboard.press("ArrowDown");
+    await expect(copia).toHaveCSS("opacity", "1");
+    await expect(page.getByRole("link", { name: /^Reservar sesión/ })).toBeVisible();
+  });
+
+  test("la intro completa solo se ve una vez por sesión", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".act--intro")).toHaveClass(/intro--activa/);
+    await page.goto("/");
+    await expect(page.locator(".act--intro")).toHaveClass(/intro--fin/);
+    await expect(page.locator(".act--intro")).not.toHaveClass(/intro--activa/);
   });
 
   test("con movimiento reducido el contenido sigue accesible", async ({ browser }) => {

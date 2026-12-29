@@ -1,99 +1,45 @@
 import Link from "next/link";
 import { AppMockup } from "@/components/AppMockup";
 import { ZonaRecogebolas } from "@/components/ZonaRecogebolas";
+import { IntroInicio } from "@/components/IntroInicio";
 import { EtiquetasMapa } from "@/components/EtiquetasMapa";
-import { CourtSvg } from "@/components/CourtSvg";
 import { ProductPhoto } from "@/components/ProductPhoto";
-import { ProductSlot } from "@/components/ProductSlot";
 import { ProductVideo } from "@/components/ProductVideo";
 import { Price } from "@/components/Price";
 import { MotionToggle, ScrollCraftStage } from "@/components/ScrollCraftStage";
 import { alquiler, listaLocalidades, localidades, maquina, recogebolas } from "@/content/catalogo";
 import { app } from "@/content/app";
-import { HORIZONTAL, VERTICAL, golpes } from "@/lib/pista";
-import { mediosPista } from "@/content/medios";
-
-/** Focos de la foto iluminada (en % del encuadre 1671x941), de fondo a primer plano. */
-const LAMPARAS = [
-  { x: 38.3, y: 45.7, orden: 0 }, { x: 61.7, y: 45.7, orden: 0 },
-  { x: 29.1, y: 28.8, orden: 1 }, { x: 70.8, y: 28.8, orden: 1 },
-  { x: 18.3, y: 6.5, orden: 2 }, { x: 81.7, y: 6.5, orden: 2 },
-];
+import { golpes } from "@/lib/pista";
 
 /** Instante (0..1 del scroll de la escena 2) en que la máquina lanza cada bola; igual que SALIDAS en produccion/escena-2/escena.js. */
 const SALIDAS = golpes.map((_, i) => 0.03 + i * 0.1);
 
 export default function Inicio() {
-  const medios = mediosPista();
   return (
     <ScrollCraftStage>
-      {/* ESCENA 1 · LA PISTA. Usa los medios reales si existen (ver src/content/medios.ts). */}
+      {/* ESCENA 1 · INTRO (propuesta 29-12-2026): pista a oscuras, se encienden los focos, la máquina
+          gira hacia la cámara y lanza una bola a la pantalla; en el impacto entra el titular.
+          El HTML lleva siempre el final (foto fija + texto): buscadores, lectores de pantalla,
+          movimiento reducido y sin JS. Fuente del vídeo: produccion/escena-intro. */}
       <section
         id="pista"
-        className={`act act--pista${medios.foto ? " act--pista-real" : ""}`}
-        data-sc-act={medios.video ? "scrub" : "pin"}
-        data-sc-span="2.2"
+        className="act act--pista act--intro"
+        data-sc-act="pin"
+        data-sc-span="1.2"
         data-sc-drift="#0b0d10"
         aria-labelledby="t-hero"
       >
         <div data-sc-stage className="stage">
-          {medios.foto && !medios.video ? (
-            <div className="pista__frame">
-              <img className="pista__layer pista__foto" src={medios.foto} width={2200} height={1238}
-                alt="Máquina Hammer Tech Sports en una pista de pádel azul" fetchPriority="high" />
-              {medios.luces.map((src, n) => (
-                <img key={src} className="pista__layer pista__luz" src={src} alt="" aria-hidden="true"
-                  style={{ ["--n" as string]: n }} />
-              ))}
-              <div className="pista__suelo" aria-hidden="true" />
-              {LAMPARAS.map((l, i) => (
-                <span key={i} className="pista__lamp" aria-hidden="true"
-                  style={{ left: `${l.x}%`, top: `${l.y}%`, ["--n" as string]: l.orden }}>
-                  <span className="pista__beam" />
-                </span>
-              ))}
-            </div>
-          ) : medios.foto ? (
-            <>
-              <picture>
-                {medios.fotoMovil ? <source media="(max-aspect-ratio: 1/1)" srcSet={medios.fotoMovil} /> : null}
-                {medios.fotoUltra ? <source media="(min-aspect-ratio: 2/1)" srcSet={medios.fotoUltra} /> : null}
-                <img
-                  className={medios.video ? "sc-stage__poster pista__photo" : "pista__photo pista__photo--fx"}
-                  src={medios.foto}
-                  alt=""
-                  fetchPriority="high"
-                />
-              </picture>
-              {medios.video ? (
-                <video
-                  data-sc-scrub
-                  data-sc-src={medios.video}
-                  {...(medios.videoBase ? { "data-hp-base": medios.videoBase } : {})}
-                  {...(medios.videoMovil ? { "data-sc-src-mobile": medios.videoMovil } : {})}
-                  muted
-                  playsInline
-                  aria-hidden="true"
-                />
-              ) : null}
-            </>
-          ) : (
-            <>
-              <div className="pista__sky" aria-hidden="true" />
-              <div className="pista__court">
-                <CourtSvg e={HORIZONTAL} className="only-wide" />
-                <CourtSvg e={VERTICAL} className="only-tall" />
-              </div>
-            </>
-          )}
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet="/medios/intro/final-m.webp" />
+            <img className="intro__final" src="/medios/intro/final.webp" width={1920} height={1080} fetchPriority="high"
+              alt="Máquina lanzapelotas Hammer X MAX de frente en una pista azul iluminada de noche" />
+          </picture>
+          <IntroInicio video="/medios/intro/intro.mp4" videoMovil="/medios/intro/intro-m.mp4"
+            inicio="/medios/intro/inicio.webp" inicioMovil="/medios/intro/inicio-m.webp" />
           <div className="pista__haze" aria-hidden="true" />
           <div className="sc-scrim sc-scrim--lead only-wide" aria-hidden="true" />
-          {medios.fotoIncluyeMaquina ? null : (
-            <div className="pista__product">
-              <ProductSlot producto="Máquina Hammer Tech Sports" variante="pista" />
-            </div>
-          )}
-          <div className="pista__copy" data-sc-cue="0 1 0 0">
+          <div className="pista__copy">
             <h1 id="t-hero" className="hero-title">
               <span className="hero-title__brand">Hammer Tech Sports</span>
               <span className="hero-title__claim">Tu entrenamiento. Tu ritmo. Tu pista.</span>

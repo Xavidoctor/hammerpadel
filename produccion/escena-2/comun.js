@@ -1,5 +1,5 @@
 // Utilidades compartidas por el visor y el render de la escena 2.
-export async function texturaLogo(THREE, url, color = "#c9ccd1") {
+export async function texturaLogo(THREE, url, color = "#c9ccd1", subtitulo = "PADEL") {
   const svg = await (await fetch(url)).text();
   const coloreado = svg.replace('fill="currentColor"', `fill="${color}"`);
   const img = new Image();
@@ -11,7 +11,7 @@ export async function texturaLogo(THREE, url, color = "#c9ccd1") {
   x.drawImage(img, 0, 0, W, W * img.height / img.width);
   x.fillStyle = color; x.font = "500 110px Arial, sans-serif"; x.textAlign = "center";
   x.letterSpacing = "30px";
-  x.fillText("PADEL", W / 2, H - 25);
+  if (subtitulo) x.fillText(subtitulo, W / 2, H - 25);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
