@@ -33,7 +33,8 @@ struct Avisos: View {
                     }
             }
             if let n = c.nota {
-                Burbuja(texto: n, icono: "exclamationmark.triangle.fill", color: Tema.rojo) { c.olvidarNota() }
+                Burbuja(texto: tr(n), icono: c.notaEsError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill",
+                        color: c.notaEsError ? Tema.rojo : Tema.acento) { c.olvidarNota() }
                     .task(id: n) {
                         try? await Task.sleep(nanoseconds: 5_000_000_000)
                         if c.nota == n { c.olvidarNota() }
@@ -96,6 +97,10 @@ struct PantallaDe: View {
         case .pararVision: PararVision()
         case .resumen: ResumenVista()
         case let .resumenGuardado(juntado): ResumenGuardado(juntado: juntado)
+        case .historial: Historial()
+        case let .detalleHistorial(id): DetalleHistorial(id: id)
+        case .permisoActividad: PermisoActividad()
+        case .ajustesReloj: AjustesReloj()
         }
     }
 }
@@ -111,17 +116,17 @@ struct Inicio: View {
         let cx = c.conexion
         List {
             if cx.problema {
-                Text(cx.texto).font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.tinta)
+                Text(tr(cx.texto)).font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.tinta)
                     .frame(maxWidth: .infinity).padding(.vertical, 4)
                     .listRowBackground(RoundedRectangle(cornerRadius: 12).fill(Tema.rojo.opacity(0.85)))
             }
             VStack(spacing: 2) {
                 (Text("2").foregroundColor(Tema.acento) + Text("TRAIN").foregroundColor(Tema.tinta))
                     .font(.system(size: 20, weight: .black))
-                Text(mq.conectada ? "\(mq.nombre)\(mq.bateria.map { " · ≈\($0) %" } ?? "")" : "Sin máquina")
+                Text(mq.conectada ? "\(mq.nombre)\(mq.bateria.map { " · ≈\($0) %" } ?? "")" : tr("Sin máquina"))
                     .font(.system(size: 12)).foregroundStyle(Tema.tinta)
                 if !cx.problema {
-                    Text(cx.texto).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                    Text(tr(cx.texto)).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -131,45 +136,53 @@ struct Inicio: View {
                 SelectorDeporte(actual: c.deporte) { c.elegirDeporte($0) }
             }
             if c.deporte == .padel && c.admite("elegir_lado") {
-                Opcion(texto: "Lado: \(c.lado.texto)", detalle: "Toca para cambiar") { c.ir(.elegirLado) }
+                Opcion(texto: tr("Lado: %@", tr(c.lado.texto)), detalle: tr("Toca para cambiar")) { c.ir(.elegirLado) }
             }
             if mq.bloqueada {
-                Opcion(texto: "Máquina bloqueada", detalle: "Hace falta una reserva activa", activa: false) {}
+                Opcion(texto: tr("Máquina bloqueada"), detalle: tr("Hace falta una reserva activa"), activa: false) {}
             }
             if let r = c.resumen, c.conMovil {
-                Opcion(texto: "Resumen de la sesión", detalle: "\(r.hechas) de \(r.series) series · \(r.minutos) min") { c.ir(.resumen) }
+                Opcion(texto: tr("Resumen de la sesión"), detalle: tr("%@ de %@ series · %@ min", r.hechas, r.series, r.minutos)) { c.ir(.resumen) }
             }
             if c.estado.estado.activo {
-                Opcion(texto: c.estado.partido != nil ? "Volver al partido" : "Volver al entreno",
+                Opcion(texto: c.estado.partido != nil ? tr("Volver al partido") : tr("Volver al entreno"),
                        detalle: c.estado.nombre, principal: true) { c.ir(.enCurso) }
             } else {
-                Opcion(texto: "Entrenar", detalle: "Rápido, series o mi entreno", principal: true) { c.ir(.entrenar) }
+                Opcion(texto: tr("Entrenar"), detalle: tr("Rápido, series o mi entreno"), principal: true) { c.ir(.entrenar) }
             }
             if c.admite("lanzar_partido") {
-                Opcion(texto: "Partido", detalle: "Contra la máquina · sin comprobar en pista") { c.ir(.partido) }
+                Opcion(texto: tr("Partido"), detalle: tr("Contra la máquina · sin comprobar en pista")) { c.ir(.partido) }
             }
             if c.admite("real_punto") {
                 if let r = c.real, !r.terminado {
-                    Opcion(texto: "Partido real", detalle: "\(r.puntos.joined(separator: " - ")) · juegos \(r.juegos.map(String.init).joined(separator: "-"))") { c.ir(.partidoReal) }
+                    Opcion(texto: tr("Partido real"), detalle: tr("%@ · juegos %@", r.puntos.joined(separator: " - "), r.juegos.map(String.init).joined(separator: "-"))) { c.ir(.partidoReal) }
                 } else {
-                    Opcion(texto: "Partido real", detalle: "Sin máquina. Se empieza en el móvil") { c.ir(.partidoReal) }
+                    Opcion(texto: tr("Partido real"), detalle: tr("Sin máquina. Se empieza en el móvil")) { c.ir(.partidoReal) }
                 }
             }
             if c.admite("vision_empezar") {
                 let jugadas = c.vision?.jugadas ?? 0
-                Opcion(texto: c.vision?.grabando == true ? "Vision · grabando" : "Vision",
-                       detalle: jugadas > 0 ? "\(jugadas) jugadas guardadas" : "Grabar jugadas · en pruebas") { c.ir(.vision) }
+                Opcion(texto: c.vision?.grabando == true ? tr("Vision · grabando") : tr("Vision"),
+                       detalle: jugadas > 0 ? tr("%@ jugadas guardadas", jugadas) : tr("Grabar jugadas · en pruebas")) { c.ir(.vision) }
+            }
+            if c.vision?.grabando == true {
+                Opcion(texto: c.guardandoJugada ? tr("Guardando…") : tr("Guardar jugada"),
+                       detalle: tr("Últimos %@ s", c.segundosJugada), activa: !c.guardandoJugada) { c.guardarJugada() }
             }
             if c.admite("disparo_unico") {
-                Opcion(texto: "Una bola", detalle: "Sin comprobar: podría lanzar varias") { c.ir(.disparoUnico) }
+                Opcion(texto: tr("Una bola"), detalle: tr("Sin comprobar: podría lanzar varias")) { c.ir(.disparoUnico) }
             }
             if c.admite("averia") {
-                Opcion(texto: "Avisar de una avería") { c.ir(.averia) }
+                Opcion(texto: tr("Avisar de una avería")) { c.ir(.averia) }
             }
+            if !c.historial.isEmpty {
+                Opcion(texto: tr("Últimos entrenos"), detalle: c.actividadPorEnviar.isEmpty ? nil : tr("%@ por enviar al móvil", c.actividadPorEnviar.count)) { c.ir(.historial) }
+            }
+            Opcion(texto: tr("Ajustes del reloj"), detalle: tr("Idioma, voz y actividad")) { c.ir(.ajustesReloj) }
             if c.modoDemo {
-                Opcion(texto: "Salir del modo demo") { c.salirDeDemo() }
+                Opcion(texto: tr("Salir del modo demo")) { c.salirDeDemo() }
             } else if !c.conMovil {
-                Opcion(texto: "Probar sin máquina", detalle: "Modo demo en el reloj") { c.entrarEnDemo() }
+                Opcion(texto: tr("Probar sin máquina"), detalle: tr("Modo demo en el reloj")) { c.entrarEnDemo() }
             }
         }
     }
@@ -183,7 +196,7 @@ struct SelectorDeporte: View {
         HStack(spacing: 4) {
             ForEach(Deporte.allCases, id: \.self) { d in
                 Button { elegir(d) } label: {
-                    Text(d.texto).font(.system(size: 13, weight: .bold))
+                    Text(tr(d.texto)).font(.system(size: 13, weight: .bold))
                         .foregroundStyle(d == actual ? Tema.fondo : Tema.tinta)
                         .frame(maxWidth: .infinity).padding(.vertical, 7)
                         .background(Capsule().fill(d == actual ? Tema.acento : Tema.superficie))
@@ -202,11 +215,11 @@ struct ElegirLado: View {
         let c = m.control
         List {
             ForEach(Lado.allCases, id: \.self) { l in
-                Opcion(texto: l.texto, detalle: l == c.lado ? "Elegido" : nil, principal: l == c.lado) { c.elegirLado(l) }
+                Opcion(texto: tr(l.texto), detalle: l == c.lado ? tr("Elegido") : nil, principal: l == c.lado) { c.elegirLado(l) }
             }
-            Nota("Todos los ejercicios van a ese lado de la pista.")
+            Nota(tr("Todos los ejercicios van a ese lado de la pista."))
         }
-        .navigationTitle("Lado")
+        .navigationTitle(tr("Lado"))
     }
 }
 
@@ -217,12 +230,12 @@ struct Entrenar: View {
         let c = m.control
         let n = c.cola.count
         List {
-            Opcion(texto: "Entreno rápido", detalle: "Elige nivel y objetivo") { c.ir(.rapido(deporte: nil, modalidad: nil, nivel: nil)) }
-            Opcion(texto: "Mi entreno", detalle: n == 0 ? "Tu cola de series está vacía" : "\(n) \(n == 1 ? "serie" : "series") en cola") { c.ir(.miEntreno) }
-            Opcion(texto: "Series preparadas", detalle: "Por nivel y tipo de golpe") { c.ir(.preparadas(deporte: nil, nivel: nil)) }
-            Opcion(texto: "Mis series", detalle: "Las que creaste en el móvil") { c.ir(.misSeries) }
+            Opcion(texto: tr("Entreno rápido"), detalle: tr("Elige nivel y objetivo")) { c.ir(.rapido(deporte: nil, modalidad: nil, nivel: nil)) }
+            Opcion(texto: tr("Mi entreno"), detalle: n == 0 ? tr("Tu cola de series está vacía") : tr("%@ %@ en cola", n, n == 1 ? tr("serie") : tr("series"))) { c.ir(.miEntreno) }
+            Opcion(texto: tr("Series preparadas"), detalle: tr("Por nivel y tipo de golpe")) { c.ir(.preparadas(deporte: nil, nivel: nil)) }
+            Opcion(texto: tr("Mis series"), detalle: tr("Las que creaste en el móvil")) { c.ir(.misSeries) }
         }
-        .navigationTitle("Entrenar")
+        .navigationTitle(tr("Entrenar"))
     }
 }
 
@@ -235,15 +248,15 @@ struct MisSeries: View {
         let c = m.control
         List {
             if c.catalogo.mias.isEmpty {
-                Nota("Crea tus series en la app 2TRAIN y aparecerán aquí.")
+                Nota(tr("Crea tus series en la app 2TRAIN y aparecerán aquí."))
             }
             ForEach(c.catalogo.mias, id: \.id) { s in
-                Opcion(texto: s.nombre, detalle: "\(s.deporte.texto) · \(s.golpes.count) bolas × \(s.repeticiones)") {
+                Opcion(texto: s.nombre, detalle: tr("%@ · %@ bolas × %@", tr(s.deporte.texto), s.golpes.count, s.repeticiones)) {
                     c.ir(.detalle(serieId: s.id, rapido: false))
                 }
             }
         }
-        .navigationTitle("Mis series")
+        .navigationTitle(tr("Mis series"))
     }
 }
 
@@ -255,22 +268,22 @@ struct MiEntreno: View {
         let bloqueada = c.maquina.bloqueada
         List {
             if c.cola.isEmpty {
-                Nota("Abre una serie y toca «Añadir a mi entreno». Se lanzarán una detrás de otra.")
+                Nota(tr("Abre una serie y toca «Añadir a mi entreno». Se lanzarán una detrás de otra."))
             } else {
-                Opcion(texto: bloqueada ? "Máquina bloqueada" : "Lanzar entreno",
-                       detalle: bloqueada ? "Hace falta una reserva activa" : "\(c.cola.count) series seguidas",
+                Opcion(texto: bloqueada ? tr("Máquina bloqueada") : tr("Lanzar entreno"),
+                       detalle: bloqueada ? tr("Hace falta una reserva activa") : tr("%@ series seguidas", c.cola.count),
                        principal: !bloqueada, activa: !bloqueada) { c.lanzarEntreno() }
                 ForEach(Array(c.cola.enumerated()), id: \.offset) { i, item in
                     let s = c.buscar(item.serieId)
-                    let detalle = (item.minutos.map { "\($0) min" } ?? s.map { "\($0.golpes.count) bolas × \($0.repeticiones)" } ?? "")
-                        + (i > 0 ? " · toca para subir" : "")
-                    Opcion(texto: "\(i + 1). \(s?.nombre ?? "Serie no disponible")", detalle: detalle) { c.subirEnCola(i) }
+                    let detalle = (item.minutos.map { tr("%@ min", $0) } ?? s.map { tr("%@ bolas × %@", $0.golpes.count, $0.repeticiones) } ?? "")
+                        + (i > 0 ? tr(" · toca para subir") : "")
+                    Opcion(texto: "\(i + 1). \(s?.nombre ?? tr("Serie no disponible"))", detalle: detalle) { c.subirEnCola(i) }
                 }
-                Opcion(texto: "Quitar la última") { c.quitarDeCola(c.cola.count - 1) }
-                Opcion(texto: "Vaciar") { c.vaciarCola() }
+                Opcion(texto: tr("Quitar la última")) { c.quitarDeCola(c.cola.count - 1) }
+                Opcion(texto: tr("Vaciar")) { c.vaciarCola() }
             }
         }
-        .navigationTitle("Mi entreno")
+        .navigationTitle(tr("Mi entreno"))
     }
 }
 
@@ -282,14 +295,14 @@ struct Preparadas: View {
     var body: some View {
         let c = m.control
         if let deporte, let nivel {
-            ListaSeries(titulo: nivel.texto,
+            ListaSeries(titulo: tr(nivel.texto),
                         series: c.catalogo.preparadas.filter { $0.deporte == deporte && $0.nivel == nivel }) {
                 c.ir(.detalle(serieId: $0.id, rapido: false))
             }
         } else if let deporte {
-            ElegirNivel(titulo: "Series preparadas") { c.ir(.preparadas(deporte: deporte, nivel: $0)) }
+            ElegirNivel(titulo: tr("Series preparadas")) { c.ir(.preparadas(deporte: deporte, nivel: $0)) }
         } else {
-            ElegirDeporte(titulo: "Series preparadas") { c.ir(.preparadas(deporte: $0, nivel: nil)) }
+            ElegirDeporte(titulo: tr("Series preparadas")) { c.ir(.preparadas(deporte: $0, nivel: nil)) }
         }
     }
 }
@@ -303,20 +316,20 @@ struct Rapido: View {
     var body: some View {
         let c = m.control
         if deporte == nil {
-            ElegirDeporte(titulo: "Entreno rápido") { c.ir(.rapido(deporte: $0, modalidad: nil, nivel: nil)) }
+            ElegirDeporte(titulo: tr("Entreno rápido")) { c.ir(.rapido(deporte: $0, modalidad: nil, nivel: nil)) }
         } else if deporte == .tenis && modalidad == nil {
             List {
                 ForEach(Modalidad.allCases, id: \.self) { mo in
-                    Opcion(texto: mo.texto, detalle: mo.detalle) { c.ir(.rapido(deporte: deporte, modalidad: mo, nivel: nil)) }
+                    Opcion(texto: tr(mo.texto), detalle: tr(mo.detalle)) { c.ir(.rapido(deporte: deporte, modalidad: mo, nivel: nil)) }
                 }
             }
-            .navigationTitle("¿Individuales o dobles?")
+            .navigationTitle(tr("¿Individuales o dobles?"))
         } else if nivel == nil {
-            ElegirNivel(titulo: "Entreno rápido") { c.ir(.rapido(deporte: deporte, modalidad: modalidad, nivel: $0)) }
+            ElegirNivel(titulo: tr("Entreno rápido")) { c.ir(.rapido(deporte: deporte, modalidad: modalidad, nivel: $0)) }
         } else {
             let delDeporte = c.catalogo.preparadas.filter { $0.deporte == deporte }
             let deNivel = delDeporte.filter { $0.nivel == nivel }
-            ListaSeries(titulo: "¿Qué trabajamos?", series: deNivel.isEmpty ? delDeporte : deNivel) {
+            ListaSeries(titulo: tr("¿Qué trabajamos?"), series: deNivel.isEmpty ? delDeporte : deNivel) {
                 c.ir(.detalle(serieId: $0.id, rapido: true))
             }
         }
@@ -327,7 +340,7 @@ struct ElegirDeporte: View {
     let titulo: String
     let elegir: (Deporte) -> Void
     var body: some View {
-        List { ForEach(Deporte.allCases, id: \.self) { d in Opcion(texto: d.texto) { elegir(d) } } }
+        List { ForEach(Deporte.allCases, id: \.self) { d in Opcion(texto: tr(d.texto)) { elegir(d) } } }
             .navigationTitle(titulo)
     }
 }
@@ -336,10 +349,10 @@ struct ElegirNivel: View {
     let titulo: String
     let elegir: (Nivel) -> Void
     private let detalle: [Nivel: String] = [
-        .iniciacion: "Aprendiendo los golpes", .intermedio: "Juegas con regularidad", .avanzado: "Compites o juegas mucho",
+        .iniciacion: tr("Aprendiendo los golpes"), .intermedio: tr("Juegas con regularidad"), .avanzado: tr("Compites o juegas mucho"),
     ]
     var body: some View {
-        List { ForEach(Nivel.allCases, id: \.self) { n in Opcion(texto: n.texto, detalle: detalle[n]) { elegir(n) } } }
+        List { ForEach(Nivel.allCases, id: \.self) { n in Opcion(texto: tr(n.texto), detalle: detalle[n]) { elegir(n) } } }
             .navigationTitle(titulo)
     }
 }
@@ -350,8 +363,8 @@ struct ListaSeries: View {
     let abrir: (Serie) -> Void
     var body: some View {
         List {
-            if series.isEmpty { Nota("No hay series para esta elección.") }
-            ForEach(series, id: \.id) { s in Opcion(texto: s.nombre, detalle: s.categoria ?? "\(s.golpes.count) bolas") { abrir(s) } }
+            if series.isEmpty { Nota(tr("No hay series para esta elección.")) }
+            ForEach(series, id: \.id) { s in Opcion(texto: s.nombre, detalle: s.categoria ?? tr("%@ bolas", s.golpes.count)) { abrir(s) } }
         }
         .navigationTitle(titulo)
     }
@@ -371,31 +384,31 @@ struct Detalle: View {
             List {
                 VStack(spacing: 4) {
                     Text(s.nombre).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.tinta).multilineTextAlignment(.center)
-                    Text([s.deporte.texto, s.nivel?.texto].compactMap { $0 }.joined(separator: " · "))
+                    Text([tr(s.deporte.texto), s.nivel.map { tr($0.texto) }].compactMap { $0 }.joined(separator: " · "))
                         .font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                     VistaPrevia(serie: s)
                 }
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)
                 if let minutos {
-                    Opcion(texto: "Duración: \(minutos) min", detalle: "Toca para cambiar") { c.ir(.elegirDuracion(serieId: s.id)) }
+                    Opcion(texto: tr("Duración: %@ min", minutos), detalle: tr("Toca para cambiar")) { c.ir(.elegirDuracion(serieId: s.id)) }
                 } else {
-                    Nota("\(s.golpes.count) bolas × \(s.repeticiones) repeticiones")
+                    Nota(tr("%@ bolas × %@ repeticiones", s.golpes.count, s.repeticiones))
                 }
-                Opcion(texto: bloqueada ? "Máquina bloqueada" : "Lanzar ahora",
-                       detalle: bloqueada ? "Hace falta una reserva activa" : nil,
+                Opcion(texto: bloqueada ? tr("Máquina bloqueada") : tr("Lanzar ahora"),
+                       detalle: bloqueada ? tr("Hace falta una reserva activa") : nil,
                        principal: !bloqueada, activa: !bloqueada) { c.lanzar(s, minutos: minutos) }
-                Opcion(texto: anadida ? "Añadida a mi entreno" : "Añadir a mi entreno",
-                       detalle: anadida ? "Toca para añadirla otra vez" : "Se lanza en cola con otras series") {
+                Opcion(texto: anadida ? tr("Añadida a mi entreno") : tr("Añadir a mi entreno"),
+                       detalle: anadida ? tr("Toca para añadirla otra vez") : tr("Se lanza en cola con otras series")) {
                     c.anadirACola(s, minutos: minutos)
                     anadida = true
                 }
                 ForEach(Array(s.golpes.enumerated()), id: \.offset) { i, g in
-                    Nota("\(i + 1). \(g.zona)\n\(g.efecto) · vel. \(g.velocidad) · \(textoSegundos(g.segundos))")
+                    Nota(tr("%@. %@\n%@ · vel. %@ · %@", i + 1, g.zona, g.efecto, g.velocidad, textoSegundos(g.segundos)))
                 }
             }
         } else {
-            List { Nota("Esta serie ya no está en el móvil.") }
+            List { Nota(tr("Esta serie ya no está en el móvil.")) }
         }
     }
 }
@@ -411,14 +424,14 @@ struct ElegirDuracion: View {
             let actual = c.minutos(de: s)
             List {
                 ForEach(s.duraciones, id: \.self) { mi in
-                    Opcion(texto: "\(mi) min", detalle: mi == actual ? "Elegido" : nil, principal: mi == actual) {
+                    Opcion(texto: tr("%@ min", mi), detalle: mi == actual ? tr("Elegido") : nil, principal: mi == actual) {
                         c.elegirMinutos(s, mi)
                         c.volver()
                     }
                 }
-                Nota("La serie se repite hasta llenar ese tiempo. Puedes pararla cuando quieras.")
+                Nota(tr("La serie se repite hasta llenar ese tiempo. Puedes pararla cuando quieras."))
             }
-            .navigationTitle("¿Cuánto tiempo tienes?")
+            .navigationTitle(tr("¿Cuánto tiempo tienes?"))
         }
     }
 }
@@ -438,9 +451,9 @@ struct VistaPrevia: View {
                           numeroBola: bola, enMarcha: true)
                     .frame(width: 50, height: 96)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("BOLA \(i + 1)/\(serie.golpes.count)").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+                    Text(tr("BOLA %@/%@", i + 1, serie.golpes.count)).font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
                     Text(g.zona).font(.system(size: 12, weight: .semibold)).foregroundStyle(Tema.tinta).lineLimit(2)
-                    Text("\(g.efecto) · vel. \(g.velocidad)").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                    Text(tr("%@ · vel. %@", g.efecto, g.velocidad)).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                     Text(textoSegundos(g.segundos)).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 }
             }
@@ -475,33 +488,34 @@ struct EnCurso: View {
         let enPausa = e.estado == .enPausa
         VStack(spacing: 2) {
             if let w = e.espera {
-                Text("\(w.texto.uppercased()) · \(w.segundos) s").font(.system(size: 10, weight: .bold))
+                Text(tr("%@ · %@ s", tr(w.texto).uppercased(), w.segundos)).font(.system(size: 10, weight: .bold))
                     .foregroundStyle(Tema.fondo).padding(.horizontal, 8).padding(.vertical, 2)
                     .background(Capsule().fill(Tema.acento))
             } else if let j = e.jugador {
-                Text("Golpea: \(j)").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+                Text(tr("Golpea: %@", j)).font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
             } else if e.seriesEnCola > 1 {
-                Text("SERIE \(e.serieEnCola)/\(e.seriesEnCola)").font(.system(size: 9, weight: .bold)).foregroundStyle(Tema.tintaSuave)
+                Text(tr("SERIE %@/%@", e.serieEnCola, e.seriesEnCola)).font(.system(size: 9, weight: .bold)).foregroundStyle(Tema.tintaSuave)
             }
-            Text(e.nombre.uppercased() + (e.lado != .toda ? " · \(e.lado.texto.uppercased())" : ""))
+            Text(e.nombre.uppercased() + (e.lado != .toda ? " · \(tr(e.lado.texto).uppercased())" : ""))
                 .font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento).lineLimit(1)
             HStack(alignment: .lastTextBaseline, spacing: 0) {
                 Text("\(e.bolaEnSerie)").font(.system(size: 38, weight: .black)).foregroundStyle(Tema.tinta)
                 Text(" /\(e.bolasPorSerie)").font(.system(size: 16)).foregroundStyle(Tema.tintaSuave)
             }
-            Text(enPausa ? "EN PAUSA" : (e.golpe.map { "\($0.efecto) · vel. \($0.velocidad) · rep. \(e.repeticion)/\(e.repeticiones)" } ?? ""))
+            Text(enPausa ? tr("EN PAUSA") : (e.golpe.map { tr("%@ · vel. %@ · rep. %@/%@", $0.efecto, $0.velocidad, e.repeticion, e.repeticiones) } ?? ""))
                 .font(.system(size: 11)).foregroundStyle(enPausa ? Tema.acento : Tema.tintaSuave).lineLimit(1)
             HStack(spacing: 8) {
-                Redondo(simbolo: "stop.fill", tamano: 36, descripcion: "Parar", borde: true) { c.parar() }
+                Redondo(simbolo: "stop.fill", tamano: 36, descripcion: tr("Parar"), borde: true) { c.parar() }
                 Redondo(simbolo: enPausa ? "play.fill" : "pause.fill", tamano: 54,
-                        descripcion: enPausa ? "Seguir" : "Pausar", principal: true) { c.pausarOSeguir() }
-                Redondo(simbolo: "forward.end.fill", tamano: 36, descripcion: "Siguiente repetición", borde: true) { c.ordenar(.siguiente) }
+                        descripcion: enPausa ? tr("Seguir") : tr("Pausar"), principal: true) { c.pausarOSeguir() }
+                Redondo(simbolo: "forward.end.fill", tamano: 36, descripcion: tr("Siguiente repetición"), borde: true) { c.ordenar(.siguiente) }
             }
             .padding(.top, 4)
             HStack(spacing: 6) {
-                Redondo(simbolo: "slider.horizontal.3", tamano: 28, descripcion: "Ajustar") { c.ir(.ajustes) }
-                Text("quedan \(textoMinutos(e.restanteS))").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                Redondo(simbolo: "slider.horizontal.3", tamano: 28, descripcion: tr("Ajustar")) { c.ir(.ajustes) }
+                Text(tr("quedan %@", textoMinutos(e.restanteS))).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
             }
+            RecuadroActividad()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Tema.fondo)
@@ -518,32 +532,33 @@ struct EnCursoPartido: View {
         let c = m.control
         let enPausa = e.estado == .enPausa
         VStack(spacing: 3) {
-            Text("PUNTO \(p.punto) DE \(p.total)").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+            Text(tr("PUNTO %@ DE %@", p.punto, p.total)).font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
             HStack(spacing: 14) {
-                marcador("Tú", p.tu)
+                marcador(tr("Tú"), p.tu)
                 Text("·").font(.system(size: 24, weight: .black)).foregroundStyle(Tema.tintaSuave)
-                marcador("Máquina", p.maquina)
+                marcador(tr("Máquina"), p.maquina)
             }
             if p.porMarcar > 0 {
-                Text("¿Punto \(p.punto)?").font(.system(size: 13, weight: .bold)).foregroundStyle(Tema.tinta)
+                Text(tr("¿Punto %@?", p.punto)).font(.system(size: 13, weight: .bold)).foregroundStyle(Tema.tinta)
                 HStack(spacing: 6) {
-                    Boton(texto: "Lo gané", principal: true) { c.marcarPunto(ganado: true) }
-                    Boton(texto: "Lo perdí") { c.marcarPunto(ganado: false) }
+                    Boton(texto: tr("Lo gané"), principal: true) { c.marcarPunto(ganado: true) }
+                    Boton(texto: tr("Lo perdí")) { c.marcarPunto(ganado: false) }
                 }
             } else if p.retenida != nil {
-                Text("Bola retenida").font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.rojo)
+                Text(tr("Bola retenida")).font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.rojo)
             } else if let w = e.espera {
-                Text("Pausa · \(w.segundos) s").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+                Text(tr("Pausa · %@ s", w.segundos)).font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
             } else {
-                Text(enPausa ? "EN PAUSA" : "Juega el punto").font(.system(size: 12, weight: enPausa ? .bold : .regular))
+                Text(enPausa ? tr("EN PAUSA") : tr("Juega el punto")).font(.system(size: 12, weight: enPausa ? .bold : .regular))
                     .foregroundStyle(enPausa ? Tema.acento : Tema.tintaSuave)
             }
             HStack(spacing: 10) {
-                Redondo(simbolo: "stop.fill", tamano: 34, descripcion: "Parar el partido", borde: true) { c.parar() }
+                Redondo(simbolo: "stop.fill", tamano: 34, descripcion: tr("Parar el partido"), borde: true) { c.parar() }
                 Redondo(simbolo: enPausa ? "play.fill" : "pause.fill", tamano: 46,
-                        descripcion: enPausa ? "Seguir" : "Pausar", principal: true) { c.pausarOSeguir() }
+                        descripcion: enPausa ? tr("Seguir") : tr("Pausar"), principal: true) { c.pausarOSeguir() }
             }
-            Text("Sin comprobar en pista").font(.system(size: 9)).foregroundStyle(Tema.tintaSuave)
+            Text(tr("Sin comprobar en pista")).font(.system(size: 9)).foregroundStyle(Tema.tintaSuave)
+            RecuadroActividad()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Tema.fondo)
@@ -585,21 +600,21 @@ struct PrepararPartido: View {
         let elegidos = puntos ?? (o.puntos.contains(10) ? 10 : o.puntos.first ?? 10)
         let bloqueada = c.maquina.bloqueada
         List {
-            Opcion(texto: "Nivel: \(nivel.texto)", detalle: "Toca para cambiar") {
+            Opcion(texto: tr("Nivel: %@", tr(nivel.texto)), detalle: tr("Toca para cambiar")) {
                 let todos = Nivel.allCases
                 nivel = todos[((todos.firstIndex(of: nivel) ?? 0) + 1) % todos.count]
             }
-            Opcion(texto: "Puntos: \(elegidos)", detalle: "Toca para cambiar") {
+            Opcion(texto: tr("Puntos: %@", elegidos), detalle: tr("Toca para cambiar")) {
                 let i = o.puntos.firstIndex(of: elegidos) ?? -1
                 puntos = o.puntos.isEmpty ? 10 : o.puntos[(i + 1) % o.puntos.count]
             }
-            Nota("\(c.deporte.texto)\(c.deporte == .padel ? " · \(c.lado.texto)" : "") · pausa de \(o.pausaS) s entre puntos")
-            Opcion(texto: bloqueada ? "Máquina bloqueada" : "Empezar partido", principal: !bloqueada, activa: !bloqueada) {
+            Nota(tr("%@%@ · pausa de %@ s entre puntos", tr(c.deporte.texto), c.deporte == .padel ? " · \(tr(c.lado.texto))" : "", o.pausaS))
+            Opcion(texto: bloqueada ? tr("Máquina bloqueada") : tr("Empezar partido"), principal: !bloqueada, activa: !bloqueada) {
                 c.lanzarPartido(nivel: nivel, puntos: elegidos)
             }
-            if o.sinComprobar { Nota("Modo partido sin comprobar en pista con la máquina real.") }
+            if o.sinComprobar { Nota(tr("Modo partido sin comprobar en pista con la máquina real.")) }
         }
-        .navigationTitle("Modo partido")
+        .navigationTitle(tr("Modo partido"))
     }
 }
 
@@ -619,9 +634,9 @@ struct PartidoRealVista: View {
             }
         } else {
             List {
-                Nota("Empieza el partido en el móvil y aquí verás el marcador. La máquina no lanza nada en este modo.")
+                Nota(tr("Empieza el partido en el móvil y aquí verás el marcador. La máquina no lanza nada en este modo."))
             }
-            .navigationTitle("Partido real")
+            .navigationTitle(tr("Partido real"))
         }
     }
 
@@ -629,25 +644,25 @@ struct PartidoRealVista: View {
         ScrollView {
             VStack(spacing: 4) {
                 if let tb = r.tieBreak {
-                    Text(tb == "super" ? "Súper tie-break" : "Tie-break").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+                    Text(tb == "super" ? tr("Súper tie-break") : tr("Tie-break")).font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
                 } else if r.puntoOro {
-                    Text("Punto de oro").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+                    Text(tr("Punto de oro")).font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
                 }
                 HStack(spacing: 4) {
                     lado(c, r, 0)
                     lado(c, r, 1)
                 }
-                Text("Juegos \(r.juegos.map(String.init).joined(separator: " - "))" +
-                     (r.sets.isEmpty ? "" : " · sets " + r.sets.map { $0.map(String.init).joined(separator: "-") }.joined(separator: " ")))
+                Text(tr("Juegos %@", r.juegos.map(String.init).joined(separator: " - ")) +
+                     (r.sets.isEmpty ? "" : tr(" · sets ") + r.sets.map { $0.map(String.init).joined(separator: "-") }.joined(separator: " ")))
                     .font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 if let s = r.sacaNombre ?? r.saca.map({ r.nombre($0) }) {
-                    Text("Saca \(s)").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                    Text(tr("Saca %@", s)).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 }
                 if !c.realPorEnviar.isEmpty {
-                    Text("\(c.realPorEnviar.count) por enviar al móvil").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.rojo)
+                    Text(tr("%@ por enviar al móvil", c.realPorEnviar.count)).font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.rojo)
                 }
-                Boton(texto: "Deshacer el último punto") { c.realDeshacer() }
-                Boton(texto: "Terminar el partido") { c.ir(.terminarReal) }
+                Boton(texto: tr("Deshacer el último punto")) { c.realDeshacer() }
+                Boton(texto: tr("Terminar el partido")) { c.ir(.terminarReal) }
             }
             .padding(.horizontal, 4)
         }
@@ -666,7 +681,7 @@ struct PartidoRealVista: View {
             .background(RoundedRectangle(cornerRadius: 12).fill(i == 0 ? Tema.pista : Tema.superficie))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Punto para \(r.nombre(i))")
+        .accessibilityLabel(tr("Punto para %@", r.nombre(i)))
     }
 }
 
@@ -677,13 +692,13 @@ struct PropuestaReal: View {
     var body: some View {
         let c = m.control
         VStack(spacing: 6) {
-            Text("HAMMER VISION").font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
-            Text("¿Punto de \(r.nombre(equipo))?").font(.system(size: 16, weight: .bold)).foregroundStyle(Tema.tinta)
+            Text(tr("HAMMER VISION")).font(.system(size: 10, weight: .bold)).foregroundStyle(Tema.acento)
+            Text(tr("¿Punto de %@?", r.nombre(equipo))).font(.system(size: 16, weight: .bold)).foregroundStyle(Tema.tinta)
                 .multilineTextAlignment(.center)
-            Boton(texto: "Sí, sumar", principal: true) { c.realPropuesta("aceptar") }
+            Boton(texto: tr("Sí, sumar"), principal: true) { c.realPropuesta("aceptar") }
             HStack(spacing: 4) {
-                Boton(texto: "Es del otro") { c.realPropuesta("corregir") }
-                Boton(texto: "No") { c.realPropuesta("descartar") }
+                Boton(texto: tr("Es del otro")) { c.realPropuesta("corregir") }
+                Boton(texto: tr("No")) { c.realPropuesta("descartar") }
             }
         }
         .padding(.horizontal, 6)
@@ -697,12 +712,12 @@ struct TerminarReal: View {
     var body: some View {
         let c = m.control
         VStack(spacing: 6) {
-            Text("¿Terminar el partido?").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
-            Text("Se guarda con el marcador de ahora").font(.system(size: 12)).foregroundStyle(Tema.tinta)
+            Text(tr("¿Terminar el partido?")).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+            Text(tr("Se guarda con el marcador de ahora")).font(.system(size: 12)).foregroundStyle(Tema.tinta)
                 .multilineTextAlignment(.center)
             HStack(spacing: 4) {
-                Boton(texto: "Seguir", principal: true) { c.volver() }
-                Boton(texto: "Terminar", color: Tema.rojo) { c.realTerminar() }
+                Boton(texto: tr("Seguir"), principal: true) { c.volver() }
+                Boton(texto: tr("Terminar"), color: Tema.rojo) { c.realTerminar() }
             }
         }
         .padding(.horizontal, 6)
@@ -718,17 +733,17 @@ struct FinReal: View {
         let c = m.control
         List {
             VStack(spacing: 3) {
-                Text("Partido terminado").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
-                Text(r.ganador.map { "Gana \(r.nombre($0))" } ?? "Sin acabar").font(.system(size: 14, weight: .semibold))
+                Text(tr("Partido terminado")).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+                Text(r.ganador.map { tr("Gana %@", r.nombre($0)) } ?? tr("Sin acabar")).font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Tema.tinta)
                 Text(r.sets.map { $0.map(String.init).joined(separator: "-") }.joined(separator: "  "))
                     .font(.system(size: 18, weight: .black)).foregroundStyle(Tema.tinta)
-                Text("Guardado en el historial del móvil").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                Text(tr("Guardado en el historial del móvil")).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
-            Opcion(texto: "Cerrar", principal: true) { c.volver() }
-            Opcion(texto: "Deshacer el último punto") { c.realDeshacer() }
+            Opcion(texto: tr("Cerrar"), principal: true) { c.volver() }
+            Opcion(texto: tr("Deshacer el último punto")) { c.realDeshacer() }
         }
     }
 }
@@ -748,20 +763,20 @@ struct VisionVista: View {
                         Text(Date(timeIntervalSince1970: Double(inicio) / 1000), style: .timer)
                             .font(.system(size: 13, weight: .bold).monospacedDigit()).foregroundStyle(Tema.tinta)
                     }
-                    Text("\(v.jugadas) jug.").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+                    Text(tr("%@ jug.", v.jugadas)).font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
                 }
                 Button { c.guardarJugada() } label: {
                     VStack(spacing: 0) {
-                        Text("GUARDAR JUGADA").font(.system(size: 15, weight: .black))
-                        Text("últimos \(c.segundosJugada) s").font(.system(size: 11))
+                        Text(c.guardandoJugada ? tr("GUARDANDO…") : tr("GUARDAR JUGADA")).font(.system(size: 15, weight: .black))
+                        Text(tr("últimos %@ s", c.segundosJugada)).font(.system(size: 11))
                     }
                     .foregroundStyle(Tema.fondo).frame(maxWidth: .infinity).padding(.vertical, 12)
                     .background(RoundedRectangle(cornerRadius: 16).fill(Tema.acento))
                 }
                 .buttonStyle(.plain)
                 HStack(spacing: 4) {
-                    Boton(texto: "Parar") { c.ir(.pararVision) }
-                    Boton(texto: "\(c.segundosJugada) seg.") { c.otrosSegundos() }
+                    Boton(texto: tr("Parar")) { c.ir(.pararVision) }
+                    Boton(texto: tr("%@ seg.", c.segundosJugada)) { c.otrosSegundos() }
                 }
                 Text(estadoMovil(v)).font(.system(size: 10)).foregroundStyle(c.conexion == .conectado ? Tema.tintaSuave : Tema.rojo)
             }
@@ -770,25 +785,25 @@ struct VisionVista: View {
             .background(Tema.fondo)
         } else {
             List {
-                Text("VISION · EN PRUEBAS").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+                Text(tr("VISION · EN PRUEBAS")).font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
                     .frame(maxWidth: .infinity).listRowBackground(Color.clear)
-                Opcion(texto: "Grabar", detalle: "Guarda jugadas para el resumen", principal: true) { c.visionEmpezar() }
+                Opcion(texto: tr("Grabar"), detalle: tr("Guarda jugadas para el resumen"), principal: true) { c.visionEmpezar() }
                 if v.seguimiento || v.siguiendo {
-                    Nota("Vision sigue la pelota sin grabar: para guardar jugadas, toca Grabar.")
+                    Nota(tr("Vision sigue la pelota sin grabar: para guardar jugadas, toca Grabar."))
                 } else if c.admite("vision_seguimiento") {
-                    Opcion(texto: "Seguir sin grabar", detalle: "Solo sigue la pelota") { c.visionSeguimiento() }
+                    Opcion(texto: tr("Seguir sin grabar"), detalle: tr("Solo sigue la pelota")) { c.visionSeguimiento() }
                 }
                 ForEach(v.avisos, id: \.self) { Nota($0) }
             }
-            .navigationTitle("Vision")
+            .navigationTitle(tr("Vision"))
         }
     }
 
     private func estadoMovil(_ v: EstadoVision) -> String {
-        if m.control.conexion != .conectado { return "Sin conexión · el móvil sigue grabando" }
+        if m.control.conexion != .conectado { return tr("Sin conexión · el móvil sigue grabando") }
         var partes: [String] = []
-        if let b = v.bateria { partes.append("Móvil \(b) %\(v.cargando ? " cargando" : "")") }
-        if let mi = v.minutos { partes.append("\(mi / 60) h \(mi % 60)") }
+        if let b = v.bateria { partes.append(tr("Móvil %@ %", b) + (v.cargando ? tr(" cargando") : "")) }
+        if let mi = v.minutos { partes.append(tr("%@ h %@", mi / 60, mi % 60)) }
         return partes.joined(separator: " · ")
     }
 }
@@ -798,11 +813,11 @@ struct PararVision: View {
     var body: some View {
         let c = m.control
         VStack(spacing: 6) {
-            Text("¿Parar la grabación?").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
-            Text("Las jugadas guardadas se quedan · La máquina sigue igual").font(.system(size: 11)).foregroundStyle(Tema.tinta)
+            Text(tr("¿Parar la grabación?")).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+            Text(tr("Las jugadas guardadas se quedan · La máquina sigue igual")).font(.system(size: 11)).foregroundStyle(Tema.tinta)
                 .multilineTextAlignment(.center)
-            Boton(texto: "Seguir grabando", principal: true) { c.volver() }
-            Boton(texto: "Parar la grabación", color: Tema.rojo) { c.visionParar() }
+            Boton(texto: tr("Seguir grabando"), principal: true) { c.volver() }
+            Boton(texto: tr("Parar la grabación"), color: Tema.rojo) { c.visionParar() }
         }
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -820,38 +835,38 @@ struct ResumenVista: View {
         if let r = c.resumen {
             List {
                 VStack(spacing: 1) {
-                    Text("SESIÓN TERMINADA").font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
+                    Text(tr("SESIÓN TERMINADA")).font(.system(size: 11, weight: .bold)).foregroundStyle(Tema.acento)
                     Text("\(r.hechas)").font(.system(size: 36, weight: .black)).foregroundStyle(Tema.tinta)
-                    Text(r.hechas == 1 ? "serie hecha" : "series hechas").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+                    Text(r.hechas == 1 ? tr("serie hecha") : tr("series hechas")).font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
                     if r.sinAcabar > 0 {
-                        Text("\(r.sinAcabar) sin acabar").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                        Text(tr("%@ sin acabar", r.sinAcabar)).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                     }
                 }
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)
-                Fila(nombre: "Tiempo", valor: "\(r.minutos) min")
-                Fila(nombre: "Bolas", valor: "\(r.bolas)")
+                Fila(nombre: tr("Tiempo"), valor: tr("%@ min", r.minutos))
+                Fila(nombre: tr("Bolas"), valor: "\(r.bolas)")
                 if let a = r.aciertos {
-                    Fila(nombre: "Aciertos", valor: r.intentos.map { "\(a) de \($0)" } ?? "\(a)")
+                    Fila(nombre: tr("Aciertos"), valor: r.intentos.map { tr("%@ de %@", a, $0) } ?? "\(a)")
                 }
                 if r.guardable {
                     if preguntar {
-                        Nota("YA TIENES UN PRÓXIMO ENTRENO. ¿Qué hago con este?")
-                        Opcion(texto: "Sustituirlo", detalle: "Queda solo el de hoy", principal: true) { c.guardarResumen(modo: "sustituir") }
-                        Opcion(texto: "Juntarlos", detalle: "El de hoy va detrás") { c.guardarResumen(modo: "juntar") }
-                        Opcion(texto: "Cancelar") { preguntar = false }
+                        Nota(tr("YA TIENES UN PRÓXIMO ENTRENO. ¿Qué hago con este?"))
+                        Opcion(texto: tr("Sustituirlo"), detalle: tr("Queda solo el de hoy"), principal: true) { c.guardarResumen(modo: "sustituir") }
+                        Opcion(texto: tr("Juntarlos"), detalle: tr("El de hoy va detrás")) { c.guardarResumen(modo: "juntar") }
+                        Opcion(texto: tr("Cancelar")) { preguntar = false }
                     } else {
-                        Opcion(texto: "Guardar para la próxima", principal: true) {
+                        Opcion(texto: tr("Guardar para la próxima"), principal: true) {
                             if r.hayProximo { preguntar = true } else { c.guardarResumen() }
                         }
-                        Opcion(texto: "No, gracias") { c.cerrarResumen() }
+                        Opcion(texto: tr("No, gracias")) { c.cerrarResumen() }
                     }
                 } else {
-                    Opcion(texto: "Cerrar", principal: true) { c.cerrarResumen() }
+                    Opcion(texto: tr("Cerrar"), principal: true) { c.cerrarResumen() }
                 }
             }
         } else {
-            List { Nota("No hay resumen de sesión.") }
+            List { Nota(tr("No hay resumen de sesión.")) }
         }
     }
 }
@@ -875,9 +890,9 @@ struct ResumenGuardado: View {
     var body: some View {
         VStack(spacing: 8) {
             Image(systemName: "checkmark.circle.fill").font(.system(size: 32)).foregroundStyle(Tema.acento)
-            Text(juntado ? "Juntado con el próximo entreno" : "Guardado para la próxima")
+            Text(juntado ? tr("Juntado con el próximo entreno") : tr("Guardado para la próxima"))
                 .font(.system(size: 14, weight: .semibold)).foregroundStyle(Tema.tinta).multilineTextAlignment(.center)
-            Redondo(simbolo: "checkmark", tamano: 40, descripcion: "Vale", principal: true) { m.control.volverConGesto() }
+            Redondo(simbolo: "checkmark", tamano: 40, descripcion: tr("Vale"), principal: true) { m.control.volverConGesto() }
         }
         .padding(.horizontal, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -892,14 +907,14 @@ struct Ajustes: View {
         let c = m.control
         let g = c.estado.golpe
         List {
-            Regulador(nombre: "Velocidad", valor: g.map { "\($0.velocidad)/10" } ?? "-",
+            Regulador(nombre: tr("Velocidad"), valor: g.map { "\($0.velocidad)/10" } ?? "-",
                       menos: { c.ordenar(.ajustarVelocidad(cambio: -1)) }, mas: { c.ordenar(.ajustarVelocidad(cambio: 1)) })
-            Regulador(nombre: "Tiempo entre bolas", valor: g.map { textoSegundos($0.segundos) } ?? "-",
+            Regulador(nombre: tr("Tiempo entre bolas"), valor: g.map { textoSegundos($0.segundos) } ?? "-",
                       menos: { c.ordenar(.ajustarRitmo(cambioS: -0.5)) }, mas: { c.ordenar(.ajustarRitmo(cambioS: 0.5)) })
-            Opcion(texto: "Saltar a la siguiente repetición") { c.ordenar(.siguiente) }
-            Opcion(texto: "Volver", principal: true) { c.volver() }
+            Opcion(texto: tr("Saltar a la siguiente repetición")) { c.ordenar(.siguiente) }
+            Opcion(texto: tr("Volver"), principal: true) { c.volver() }
         }
-        .navigationTitle("Ajustar en pista")
+        .navigationTitle(tr("Ajustar en pista"))
     }
 }
 
@@ -912,9 +927,9 @@ struct Regulador: View {
         VStack(spacing: 2) {
             Text(nombre).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
             HStack(spacing: 8) {
-                Redondo(simbolo: "minus", tamano: 34, descripcion: "Bajar \(nombre)", borde: true, accion: menos)
+                Redondo(simbolo: "minus", tamano: 34, descripcion: tr("Bajar %@", nombre), borde: true, accion: menos)
                 Text(valor).font(.system(size: 17, weight: .bold)).foregroundStyle(Tema.tinta).frame(width: 62)
-                Redondo(simbolo: "plus", tamano: 34, descripcion: "Subir \(nombre)", borde: true, accion: mas)
+                Redondo(simbolo: "plus", tamano: 34, descripcion: tr("Subir %@", nombre), borde: true, accion: mas)
             }
         }
         .frame(maxWidth: .infinity)
@@ -928,16 +943,16 @@ struct ConfirmarParar: View {
     var body: some View {
         let c = m.control
         VStack(spacing: 4) {
-            Text("Entreno parado").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
-            Text("¿Seguir o terminar?").font(.system(size: 14)).foregroundStyle(Tema.tinta)
+            Text(tr("Entreno parado")).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+            Text(tr("¿Seguir o terminar?")).font(.system(size: 14)).foregroundStyle(Tema.tinta)
             HStack(spacing: 18) {
                 VStack {
-                    Redondo(simbolo: "play.fill", tamano: 50, descripcion: "Seguir", principal: true) { c.seguirTrasParar() }
-                    Text("Seguir").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                    Redondo(simbolo: "play.fill", tamano: 50, descripcion: tr("Seguir"), principal: true) { c.seguirTrasParar() }
+                    Text(tr("Seguir")).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 }
                 VStack {
-                    Redondo(simbolo: "stop.fill", tamano: 50, descripcion: "Terminar", fondo: Tema.rojo) { c.terminar() }
-                    Text("Terminar").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                    Redondo(simbolo: "stop.fill", tamano: 50, descripcion: tr("Terminar"), fondo: Tema.rojo) { c.terminar() }
+                    Text(tr("Terminar")).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 }
             }
             .padding(.top, 8)
@@ -955,15 +970,147 @@ struct Fin: View {
         let e = c.estado
         List {
             VStack(spacing: 2) {
-                Text("Entreno terminado").font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
+                Text(tr("Entreno terminado")).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.acento)
                 Text(e.nombre).font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
                 Text("\(e.bolasLanzadas)").font(.system(size: 34, weight: .black)).foregroundStyle(Tema.tinta)
-                Text("bolas en \(textoMinutos(e.transcurridoS))").font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
+                Text(tr("bolas en %@", textoMinutos(e.transcurridoS))).font(.system(size: 12)).foregroundStyle(Tema.tintaSuave)
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
-            Opcion(texto: "Hecho", principal: true) { c.cerrarEntreno() }
+            Opcion(texto: tr("Hecho"), principal: true) { c.cerrarEntreno() }
         }
+    }
+}
+
+// MARK: - Actividad, historial y ajustes del reloj
+
+/// Pulso, calorías, pasos y distancia mientras se entrena (si se mide y no está oculto).
+struct RecuadroActividad: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        let c = m.control
+        if c.midiendo && c.recuadroActividad {
+            let md = c.medida ?? MedidaEnVivo()
+            Text(tr("♥ %@ · %@ kcal · %@ pasos", md.pulso.map(String.init) ?? "--", md.kcal.map(String.init) ?? "--", textoPasos(md.pasos)))
+                .font(.system(size: 10, weight: .semibold).monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                .lineLimit(1).minimumScaleFactor(0.7)
+        }
+    }
+}
+
+func textoPasos(_ p: Int?) -> String {
+    guard let p else { return "--" }
+    let f = NumberFormatter()
+    f.numberStyle = .decimal
+    f.locale = Locale(identifier: Idioma.actual == "es" ? "es_ES" : "en_GB")
+    return f.string(from: NSNumber(value: p)) ?? "\(p)"
+}
+
+func textoDistancia(_ m: Int?) -> String {
+    guard let m else { return "--" }
+    if m >= 1000 { return "≈ " + (formatoES.string(from: NSNumber(value: Double(m) / 1000)) ?? "\(m / 1000)") + tr(" km") }
+    return tr("≈ %@ m", Int((Double(m) / 10).rounded()) * 10)
+}
+
+func textoFecha(_ ms: Int64) -> String {
+    let f = DateFormatter()
+    f.locale = Locale(identifier: Idioma.actual == "es" ? "es_ES" : "en_GB")
+    f.setLocalizedDateFormatFromTemplate("EEE d MMM HH:mm")
+    return f.string(from: Date(timeIntervalSince1970: Double(ms) / 1000))
+}
+
+struct Historial: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        let c = m.control
+        List {
+            if !c.actividadPorEnviar.isEmpty {
+                Nota(tr("%@ por enviar al móvil", c.actividadPorEnviar.count))
+            }
+            ForEach(c.historial, id: \.id) { e in
+                Opcion(texto: textoFecha(e.fecha), detalle: lineaHistorial(e)) { c.ir(.detalleHistorial(id: e.id)) }
+            }
+        }
+        .navigationTitle(tr("Últimos entrenos"))
+    }
+
+    private func lineaHistorial(_ e: EntradaHistorial) -> String {
+        var partes: [String] = []
+        if let r = e.resumen { partes.append(tr("%@ series · %@ min", r.hechas, r.minutos)) }
+        else if let a = e.actividad { partes.append(tr("%@ min", a.minutos)) }
+        if let k = e.actividad?.kcal { partes.append(tr("%@ kcal", k)) }
+        return partes.joined(separator: " · ")
+    }
+}
+
+struct DetalleHistorial: View {
+    @EnvironmentObject var m: ModeloReloj
+    let id: String
+    var body: some View {
+        let c = m.control
+        if let e = c.entradaHistorial(id) {
+            List {
+                Text(textoFecha(e.fecha)).font(.system(size: 12, weight: .bold)).foregroundStyle(Tema.acento)
+                    .frame(maxWidth: .infinity).listRowBackground(Color.clear)
+                if let r = e.resumen {
+                    Fila(nombre: tr("Tiempo"), valor: tr("%@ min", r.minutos))
+                    Fila(nombre: tr("Series hechas"), valor: tr("%@ de %@", r.hechas, r.series))
+                    Fila(nombre: tr("Bolas"), valor: "\(r.bolas)")
+                    if let a = r.aciertos { Fila(nombre: tr("Aciertos"), valor: r.intentos.map { tr("%@ de %@", a, $0) } ?? "\(a)") }
+                } else if let a = e.actividad {
+                    Fila(nombre: tr("Tiempo"), valor: tr("%@ min", a.minutos))
+                }
+                if let a = e.actividad {
+                    Fila(nombre: tr("Pulso medio"), valor: a.pulsoMedio.map { tr("%@ ppm", $0) } ?? "--")
+                    Fila(nombre: tr("Pulso máximo"), valor: a.pulsoMax.map { tr("%@ ppm", $0) } ?? "--")
+                    Fila(nombre: tr("Calorías"), valor: a.kcal.map { tr("%@ kcal", $0) } ?? "--")
+                    Fila(nombre: tr("Pasos"), valor: textoPasos(a.pasos))
+                    Fila(nombre: tr("Distancia"), valor: textoDistancia(a.distanciaM))
+                }
+            }
+        } else {
+            List { Nota(tr("Este entreno ya no está en el reloj.")) }
+        }
+    }
+}
+
+struct PermisoActividad: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        List {
+            VStack(spacing: 4) {
+                Image(systemName: "heart.fill").font(.system(size: 26)).foregroundStyle(Tema.rojo)
+                Text(tr("Medir pulso y pasos")).font(.system(size: 15, weight: .bold)).foregroundStyle(Tema.tinta)
+                Text(tr("Pulso y calorías durante el entreno. Se guardan en «Últimos entrenos» y se mandan a 2TRAIN, que solo los guarda en tu cuenta si lo activas allí."))
+                    .font(.system(size: 11)).foregroundStyle(Tema.tintaSuave).multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            Opcion(texto: tr("Permitir"), principal: true) { m.permitirActividad(true) }
+            Opcion(texto: tr("Ahora no")) { m.control.volver() }
+        }
+    }
+}
+
+struct AjustesReloj: View {
+    @EnvironmentObject var m: ModeloReloj
+    var body: some View {
+        let c = m.control
+        let voz = VozEntrenador.elegida(m.idiomaEntrenador)
+        List {
+            Opcion(texto: tr("Idioma del reloj: %@", tr(Idioma.nombreElegido)), detalle: tr("Toca para cambiar")) { m.cambiarIdioma() }
+            Opcion(texto: tr("Voz del entrenador: %@", voz?.name ?? "--"),
+                   detalle: tr("%@ · toca para cambiar", m.idiomaEntrenador)) { m.cambiarVoz() }
+            Opcion(texto: tr("Probar voz")) { m.probarVoz() }
+            Nota(tr("El idioma del entrenador se elige en 2TRAIN y puede ser distinto del de la app."))
+            if c.medirActividad {
+                Opcion(texto: tr("Medir pulso y pasos: sí"), detalle: tr("Toca para dejar de medir")) { m.permitirActividad(false) }
+                Opcion(texto: c.recuadroActividad ? tr("Ocultar recuadro de actividad") : tr("Mostrar recuadro de actividad")) { c.cambiarRecuadro() }
+            } else {
+                Opcion(texto: tr("Medir pulso y pasos: no"), detalle: tr("Apagado. Toca para activarlo")) { c.ir(.permisoActividad) }
+            }
+        }
+        .navigationTitle(tr("Ajustes del reloj"))
     }
 }
 
@@ -972,7 +1119,7 @@ struct Fin: View {
 /// «Una bola»: efecto, velocidad y, si quieres, dónde bota (tocando la pista).
 struct DisparoUnico: View {
     @EnvironmentObject var m: ModeloReloj
-    private let efectos = ["Plano", "Topspin", "Cortado", "Liftado"]
+    private let efectos = ["Plano", "Topspin", "Cortado", "Liftado"]   // se mandan tal cual a 2train
     @State private var efecto = 0
     @State private var velocidad = 4
     @State private var sitio: CGPoint?
@@ -981,16 +1128,16 @@ struct DisparoUnico: View {
         let c = m.control
         List {
             VStack(spacing: 2) {
-                Redondo(simbolo: "play.fill", tamano: 54, descripcion: "Lanzar una bola", principal: true) {
+                Redondo(simbolo: "play.fill", tamano: 54, descripcion: tr("Lanzar una bola"), principal: true) {
                     c.disparoUnico(efecto: efectos[efecto], velocidad: velocidad,
                                    x: sitio.map { Double($0.x) }, y: sitio.map { Double($0.y) })
                 }
-                Text("Lanzadas: \(c.disparos)").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                Text(tr("Lanzadas: %@", c.disparos)).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
             VStack(spacing: 2) {
-                Text("Toca dónde quieres la bola").font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
+                Text(tr("Toca dónde quieres la bola")).font(.system(size: 11)).foregroundStyle(Tema.tintaSuave)
                 GeometryReader { geo in
                     MiniPista(deporte: c.deporte,
                               golpe: sitio.map { Golpe(zona: "", efecto: efectos[efecto], velocidad: velocidad, segundos: 1,
@@ -1000,17 +1147,17 @@ struct DisparoUnico: View {
                         .onTapGesture { p in sitio = Self.bote(p, geo.size) }
                 }
                 .frame(width: 64, height: 122)
-                Text(sitio == nil ? "Sin elegir: donde esté la máquina" : "Bote elegido").font(.system(size: 10)).foregroundStyle(Tema.tintaSuave)
+                Text(sitio == nil ? tr("Sin elegir: donde esté la máquina") : tr("Bote elegido")).font(.system(size: 10)).foregroundStyle(Tema.tintaSuave)
             }
             .frame(maxWidth: .infinity)
             .listRowBackground(Color.clear)
-            if sitio != nil { Opcion(texto: "Quitar el sitio") { sitio = nil } }
-            Regulador(nombre: "Velocidad", valor: "\(velocidad)/10",
+            if sitio != nil { Opcion(texto: tr("Quitar el sitio")) { sitio = nil } }
+            Regulador(nombre: tr("Velocidad"), valor: "\(velocidad)/10",
                       menos: { velocidad = max(velocidad - 1, 1) }, mas: { velocidad = min(velocidad + 1, 10) })
-            Opcion(texto: "Efecto: \(efectos[efecto])", detalle: "Toca para cambiar") { efecto = (efecto + 1) % efectos.count }
-            Nota("Sin comprobar: la máquina podría lanzar varias.")
+            Opcion(texto: tr("Efecto: %@", tr(efectos[efecto])), detalle: tr("Toca para cambiar")) { efecto = (efecto + 1) % efectos.count }
+            Nota(tr("Sin comprobar: la máquina podría lanzar varias."))
         }
-        .navigationTitle("Una bola")
+        .navigationTitle(tr("Una bola"))
     }
 
     /// Del toque en la pista dibujada a un bote (0 a 1) en el campo del jugador, como el de MiniPista.
@@ -1026,16 +1173,17 @@ struct DisparoUnico: View {
 
 struct Averia: View {
     @EnvironmentObject var m: ModeloReloj
+    // Se mandan en español a 2train (el panel los lee así); en pantalla, traducidos.
     private let motivos = [("No lanza bolas", "alta"), ("Se atasca la bola", "alta"), ("No conecta con el móvil", "media"),
                            ("Se queda sin batería", "media"), ("Hace un ruido raro", "baja"), ("Otra cosa", "baja")]
 
     var body: some View {
         List {
             ForEach(motivos, id: \.0) { texto, gravedad in
-                Opcion(texto: texto) { m.control.avisarAveria(mensaje: texto, gravedad: gravedad) }
+                Opcion(texto: tr(texto)) { m.control.avisarAveria(mensaje: texto, gravedad: gravedad) }
             }
         }
-        .navigationTitle("¿Qué le pasa?")
+        .navigationTitle(tr("¿Qué le pasa?"))
     }
 }
 
@@ -1046,9 +1194,9 @@ struct AveriaEnviada: View {
     var body: some View {
         VStack(spacing: 8) {
             Image(systemName: "checkmark.circle.fill").font(.system(size: 32)).foregroundStyle(Tema.acento)
-            Text(alMovil ? "Aviso enviado. Lo verás en 2TRAIN." : "Modo demo: con 2TRAIN conectado, el aviso llega al panel.")
+            Text(alMovil ? tr("Aviso enviado. Lo verás en 2TRAIN.") : tr("Modo demo: con 2TRAIN conectado, el aviso llega al panel."))
                 .font(.system(size: 13)).foregroundStyle(Tema.tinta).multilineTextAlignment(.center)
-            Redondo(simbolo: "checkmark", tamano: 40, descripcion: "Vale", principal: true) { m.control.volver() }
+            Redondo(simbolo: "checkmark", tamano: 40, descripcion: tr("Vale"), principal: true) { m.control.volver() }
         }
         .padding(.horizontal, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

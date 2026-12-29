@@ -5,6 +5,8 @@ import RelojCore
 /// `xcrun simctl launch booted com.hammertechsports.reloj.watch -captura encurso`.
 /// Sin ese argumento no hace nada.
 enum Capturas {
+    static var activas: Bool { ProcessInfo.processInfo.arguments.contains("-captura") }
+
     static func preparar(_ c: ControlReloj) {
         let args = ProcessInfo.processInfo.arguments
         guard let i = args.firstIndex(of: "-captura"), i + 1 < args.count else { return }
@@ -75,6 +77,46 @@ enum Capturas {
             enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
                        "resumen": ["id": "ses-1", "series": 3, "hechas": 2, "sinAcabar": 1, "bolas": 115,
                                    "minutos": 40, "hayProximo": true, "guardable": true, "aciertos": 71, "intentos": 115]])
+        case "ajustes-reloj":
+            c.ir(.ajustesReloj)
+        case "permiso":
+            c.ir(.ajustesReloj); c.ir(.permisoActividad)
+        case "recuadro":
+            movil(c)
+            c.permitirActividad(true)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "en_marcha", "nombre": "Bandejas", "deporte": "padel",
+                       "bolaEnSerie": 3, "bolasPorSerie": 4, "repeticion": 2, "repeticiones": 3, "restanteS": 600,
+                       "golpe": ["zona": "Media pista · revés", "efecto": "Slice", "velocidad": 5, "segundos": 3]])
+            c.actualizarMedida(MedidaEnVivo(pulso: 132, kcal: 214, pasos: 2480, distanciaM: 1710))
+        case "historial", "historial-detalle":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                       "resumen": ["id": "ses-1", "series": 3, "hechas": 3, "sinAcabar": 0, "bolas": 132, "minutos": 45]])
+            let fin = Int64(Date().timeIntervalSince1970 * 1000)
+            c.registrarActividad(Actividad(id: "a-1", inicio: fin - 2_700_000, fin: fin, deporte: .padel, minutos: 45,
+                                           pasos: 3820, distanciaM: 2634, kcal: 412, pulsoMedio: 124, pulsoMax: 168,
+                                           sesionId: "ses-1"))
+            c.registrarActividad(Actividad(id: "a-0", inicio: fin - 90_000_000, fin: fin - 86_400_000, deporte: .tenis,
+                                           minutos: 60, pasos: 5210, distanciaM: 3900, kcal: 540, pulsoMedio: 131, pulsoMax: 175))
+            c.cerrarResumen()
+            c.ir(.historial)
+            if args[i + 1] == "historial-detalle" { c.ir(.detalleHistorial(id: "ses-1")) }
+        case "inicio-en":
+            Idioma.forzar("en"); movil(c)
+        case "encurso-en":
+            Idioma.forzar("en")
+            c.lanzar(demo.mias[0], minutos: nil)
+            c.demo.avanzar(ms: 6_500)
+        case "vision-guardando":
+            movil(c)
+            enviar(c, ["v": 1, "tipo": "catalogo", "ordenes": ["guardar_jugada", "vision_empezar", "vision_parar"]])
+            enviar(c, ["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                       "vision": ["estado": "grabando", "jugadas": 5, "bateria": 64, "minutos": 98,
+                                  "inicio": Int64(Date().timeIntervalSince1970 * 1000) - 1_254_000]])
+            c.ir(.vision)
+            c.guardarJugada()
+            enviar(c, ["v": 1, "tipo": "confirmacion", "seq": 1, "orden": "guardar_jugada", "ok": true,
+                       "jugada": ["segundos": 30, "pedidos": 30, "completo": true]])
         case "voz":
             movil(c)
             enviar(c, ["v": 1, "tipo": "estado", "estado": "en_marcha", "nombre": "Bandejas", "deporte": "padel",

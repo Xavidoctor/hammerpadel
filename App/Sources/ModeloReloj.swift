@@ -12,12 +12,21 @@ final class ModeloReloj: ObservableObject {
     private let enlace = EnlaceWatch()
     private var temporizador: Timer?
     private let voz = AVSpeechSynthesizer()
+    private let medidor = MedidorSalud()
+    /// Idioma de la última frase del entrenador (lo elige 2train).
+    @Published private(set) var idiomaEntrenador = VozEntrenador.idiomaPorDefecto
 
     init() {
-        control = ControlReloj(transporte: enlace)
+        Idioma.cargar()
+        control = ControlReloj(transporte: enlace, almacen: Capturas.activas ? AlmacenEnMemoria() : AlmacenDefaults())
         control.alCambiar = { [weak self] in self?.objectWillChange.send() }
         control.alAvisar = { aviso in ModeloReloj.vibrar(aviso) }
-        control.alHablar = { [weak self] f in self?.decir(f.texto) }
+        control.alHablar = { [weak self] f in self?.decir(f.texto, idioma: f.idioma) }
+        control.alEmpezarMedicion = { [weak self] d in self?.medidor.empezar(d) }
+        control.alTerminarMedicion = { [weak self] sesionId in
+            self?.medidor.terminar(sesionId: sesionId) { a in if let a { self?.control.registrarActividad(a) } }
+        }
+        medidor.alMedir = { [weak self] m in self?.control.actualizarMedida(m) }
         control.alCallar = { [weak self] in self?.voz.stopSpeaking(at: .immediate) }
         enlace.alCambiarAlcance = { [weak self] si in
             guard let self else { return }
@@ -27,7 +36,10 @@ final class ModeloReloj: ObservableObject {
         enlace.activar()
         control.saludar()
         temporizador = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.control.demo.avanzar(ms: 250) }
+            Task { @MainActor in
+                self?.control.demo.avanzar(ms: 250)
+                self?.control.latido()
+            }
         }
         Capturas.preparar(control)
     }
@@ -39,9 +51,27 @@ final class ModeloReloj: ObservableObject {
         )
     }
 
-    private func decir(_ texto: String) {
+    /// Permitir medir: primero el permiso de Salud; si no lo da, sigue apagado.
+    func permitirActividad(_ si: Bool) {
+        guard si else { return control.permitirActividad(false) }
+        medidor.pedirPermiso { [weak self] ok in self?.control.permitirActividad(ok) }
+    }
+
+    func cambiarIdioma() { Idioma.siguiente(); objectWillChange.send() }
+
+    func cambiarVoz() { VozEntrenador.siguiente(idiomaEntrenador); objectWillChange.send() }
+
+    func probarVoz() {
+        let muestra = ["es": "Sube a la red", "en": "Go to the net", "fr": "Monte au filet", "it": "Vai a rete",
+                       "pt": "Sobe à rede", "de": "Geh ans Netz", "ca": "Puja a la xarxa"]
+        decir(muestra[String(idiomaEntrenador.prefix(2))] ?? "Sube a la red", idioma: idiomaEntrenador)
+    }
+
+    func decir(_ texto: String, idioma: String?) {
+        let lengua = idioma ?? VozEntrenador.idiomaPorDefecto
+        idiomaEntrenador = lengua
         let frase = AVSpeechUtterance(string: texto)
-        frase.voice = AVSpeechSynthesisVoice(language: "es-ES")
+        frase.voice = VozEntrenador.elegida(lengua) ?? AVSpeechSynthesisVoice(language: lengua)
         if voz.isSpeaking { voz.stopSpeaking(at: .immediate) }
         voz.speak(frase)
     }
@@ -53,7 +83,7 @@ final class ModeloReloj: ObservableObject {
         let bateria = d.batteryLevel >= 0 ? Int((d.batteryLevel * 100).rounded()) : nil
         return InfoReloj(vozDisponible: AVSpeechSynthesisVoice(language: "es-ES") != nil,
                          motor: "com.apple.speech", volumen: Double(AVAudioSession.sharedInstance().outputVolume),
-                         bateria: bateria)
+                         bateria: bateria, idiomas: VozEntrenador.idiomasInstalados)
     }
 
     /// Corta al pausar o seguir, doble al cambiar de repetición o de serie, larga al terminar.

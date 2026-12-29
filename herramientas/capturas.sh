@@ -25,7 +25,7 @@ xcrun simctl install "$DISPOSITIVO" "$APP"
 # Pantalla de la hora limpia, como en las capturas de la App Store.
 xcrun simctl status_bar "$DISPOSITIVO" override --time "10:09" || true
 
-for p in inicio conectado sin-conexion entrenar preparadas detalle detalle-tenis mientreno encurso ajustes parar fin una-bola averia partido partido-curso real real-propuesta vision resumen voz; do
+for p in inicio conectado sin-conexion entrenar preparadas detalle detalle-tenis mientreno encurso ajustes parar fin una-bola averia partido partido-curso real real-propuesta vision resumen voz recuadro vision-guardando historial historial-detalle ajustes-reloj permiso inicio-en encurso-en; do
   xcrun simctl launch --terminate-running-process "$DISPOSITIVO" "$ID_APP" -captura "$p" >/dev/null
   sleep 4
   xcrun simctl io "$DISPOSITIVO" screenshot "$SALIDA/$p.png" >/dev/null

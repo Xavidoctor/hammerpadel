@@ -31,6 +31,8 @@ jobs:
       - name: Pruebas del núcleo en macOS
         working-directory: RelojCore
         run: swift test
+      - name: Textos en todos los idiomas
+        run: python3 herramientas/comprobar-textos.py
       - name: Instalar XcodeGen
         run: brew install xcodegen
       - name: Compilar para el simulador y hacer capturas

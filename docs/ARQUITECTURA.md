@@ -63,3 +63,22 @@ Los puntos del partido real llevan id y hora: si no llegan, se reenvían al volv
 - `info.json` del contrato manda `volumen` como número (0,6). El código Kotlin del reloj Wear OS 0.7.0
   parece mandar `volumen: {actual, maximo}` y `voz.motivo`. Este reloj sigue el ejemplo; 2TRAIN debería
   aceptar las dos formas o corregir una.
+
+## 7. Idiomas, voz del entrenador y datos de salud (0.3.0)
+
+- **Textos de la app**: cada idioma es `App/Recursos/textos/textos-<código>.json` (clave = texto en
+  español, valor = traducción). En el código todo texto visible pasa por `tr("...")`. Hay español e
+  inglés. Añadir un idioma = copiar `textos-en.json`, traducir y añadir su línea en `Idioma.disponibles`.
+  `herramientas/comprobar-textos.py` (también en GitHub) avisa si falta un texto o no cuadran los huecos `%@`.
+  Lo que llega del móvil (nombres de series, frases del entrenador) ya viene en su idioma.
+- **Voz del entrenador**: su idioma lo decide 2TRAIN y puede ser distinto del de la app. Propuesta para
+  el protocolo: `voz` lleva `idioma` (por ejemplo `"en-GB"`); sin él, español. El reloj cuenta en `info`
+  qué idiomas tienen voz instalada (`voz.idiomas`). En el reloj se elige la voz concreta de cada idioma
+  (Ajustes del reloj).
+- **Salud**: como el reloj Wear OS 0.7.1. Apagado por defecto; al activarlo se pide permiso a Salud.
+  Durante el entreno se mide con un entreno de HealthKit (pádel se mide como tenis) y al terminar se
+  descarta: no se guarda en la app Salud. Los totales van a «Últimos entrenos» (10 como mucho) y a
+  2TRAIN con la orden `actividad`; sin móvil se quedan en cola (20 como mucho) y se mandan al volver.
+  2TRAIN decide si los guarda en la cuenta (su interruptor también viene apagado).
+- **Guardar jugada**: con Vision dentro de 2TRAIN (`guardar_jugada` en `ordenes`) se manda
+  `guardar_jugada` con 15 o 30 s y se repite con el mismo `seq` cada 3 s hasta 24 s. Si no, `vision_jugada`.

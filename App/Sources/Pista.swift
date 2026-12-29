@@ -17,7 +17,7 @@ struct MiniPista: View {
         DibujoPista(deporte: deporte, golpe: golpe, siguiente: siguiente, vuelo: vuelo)
             .onChange(of: numeroBola) { _, _ in volar() }
             .onAppear { volar() }
-            .accessibilityLabel(golpe.map { "Bola a \($0.zona)" } ?? "Pista")
+            .accessibilityLabel(golpe.map { tr("Bola a %@", $0.zona) } ?? tr("Pista"))
     }
 
     private func volar() {

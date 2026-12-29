@@ -18,6 +18,15 @@ targets:
       - Recursos
     dependencies:
       - package: RelojCore
+      - sdk: HealthKit.framework
+    entitlements:
+      path: Reloj.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    info:
+      path: Info.plist
+      properties:
+        WKBackgroundModes: [workout-processing]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hammertechsports.reloj.watch
@@ -26,7 +35,9 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: 2TRAIN
         INFOPLIST_KEY_WKWatchOnly: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        MARKETING_VERSION: "0.2.0"
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "2TRAIN lee tu pulso, pasos, distancia y calorías durante el entreno para enseñártelos y guardarlos en tu cuenta si lo permites."
+        INFOPLIST_KEY_NSHealthUpdateUsageDescription: "2TRAIN necesita empezar un entreno en el reloj para medir tu pulso y tus pasos."
+        MARKETING_VERSION: "0.3.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
         CODE_SIGN_STYLE: Automatic
