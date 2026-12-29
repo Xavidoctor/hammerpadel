@@ -27,6 +27,8 @@ export type ArticuloTienda = {
   etiquetas: string[];
   destacado: boolean;
   fotos: FotoTienda[];
+  /** Opcional: modelo 3D girable en la ficha (GLB). La app puede ignorarlo. */
+  modelo3d?: { src: string; alt: string; orientativo?: boolean };
 };
 export type Opcion = { id: string; nombre: string };
 

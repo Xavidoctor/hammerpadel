@@ -141,7 +141,12 @@
           "alt": "Imagen orientativa de Bullpadel Vertex 05 2027, negra con detalles rojos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/bullpadel-vertex-05-2027.glb",
+        "alt": "Modelo 3D orientativo de una pala de pádel de forma diamante, negra con detalles rojos",
+        "orientativo": true
+      }
     },
     {
       "id": "bullpadel-hack-05-2027",
@@ -760,7 +765,12 @@
           "alt": "Imagen orientativa de Babolat Pure Aero 2026, gris con detalles amarillos, vista desde otro ángulo",
           "orientativa": true
         }
-      ]
+      ],
+      "modelo3d": {
+        "src": "/tienda/3d/babolat-pure-aero-2026.glb",
+        "alt": "Modelo 3D orientativo de una raqueta de tenis de 100 pulgadas, gris con detalles amarillos",
+        "orientativo": true
+      }
     },
     {
       "id": "babolat-pure-aero-lite-2026",

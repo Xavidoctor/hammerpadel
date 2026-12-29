@@ -43,14 +43,14 @@ export function TiendaListado() {
             </button>
           ))}
         </div>
+        <div className="chips chips--desliza" role="radiogroup" aria-label="Categoría">
+          {[{ id: "todas", nombre: "Todo el catálogo" }, ...tienda.categorias].map((c) => (
+            <button key={c.id} type="button" role="radio" aria-checked={categoria === c.id} className="chip chip--sm" onClick={() => setCategoria(c.id)}>
+              {c.nombre}
+            </button>
+          ))}
+        </div>
         <div className="tienda__selects">
-          <label className="sel">
-            <span>Categoría</span>
-            <select value={categoria} onChange={(e) => setCategoria(e.target.value)}>
-              <option value="todas">Todas</option>
-              {tienda.categorias.map((c) => <option key={c.id} value={c.id}>{c.nombre}</option>)}
-            </select>
-          </label>
           <label className="sel">
             <span>Marca</span>
             <select value={marca} onChange={(e) => setMarca(e.target.value)}>
