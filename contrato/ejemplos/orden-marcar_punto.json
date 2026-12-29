@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "seq": 12,
+  "orden": "marcar_punto",
+  "resultado": "ganado"
+}

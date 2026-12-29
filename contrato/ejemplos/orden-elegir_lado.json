@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "seq": 14,
+  "orden": "elegir_lado",
+  "lado": "derecha"
+}

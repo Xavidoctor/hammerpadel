@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "seq": 25,
+  "orden": "actividad",
+  "actividad": {
+    "id": "a-5d1e",
+    "inicio": 1767021600000,
+    "fin": 1767024000000,
+    "deporte": "padel",
+    "minutos": 40,
+    "pasos": 3820,
+    "distanciaM": 2634,
+    "kcal": 412,
+    "pulsoMedio": 124,
+    "pulsoMax": 168,
+    "sesionId": "ses-1767020000000"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "v": 1,
   "tipo": "orden",
-  "orden": "lanzar_entreno",
   "seq": 2,
+  "orden": "lanzar_entreno",
   "series": [
     {
-      "id": "p-fondo-dr",
+      "id": "p-fondo-dr~padel~intermedio",
       "minutos": 20
     },
     {

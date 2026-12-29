@@ -7,6 +7,10 @@ public protocol Transporte: AnyObject {
     var alRecibir: ((Data) -> Void)? { get set }
     /// Devuelve true si el móvil lo recibió.
     func enviar(ruta: String, datos: Data, alTerminar: @escaping (Bool) -> Void)
+    /// true si ahora mismo se puede hablar con el móvil.
+    var alcanzable: Bool { get }
+    /// Se llama cuando el móvil aparece o desaparece.
+    var alCambiarAlcance: ((Bool) -> Void)? { get set }
 }
 
 /// Sobre para transportes que mandan diccionarios (WatchConnectivity):
@@ -32,7 +36,9 @@ public enum Sobre {
 /// Transporte en memoria para pruebas: guarda lo enviado y permite simular mensajes del móvil.
 public final class TransporteDePrueba: Transporte {
     public var alRecibir: ((Data) -> Void)?
-    public var hayMovil: Bool
+    public var alCambiarAlcance: ((Bool) -> Void)?
+    public var hayMovil: Bool { didSet { alCambiarAlcance?(hayMovil) } }
+    public var alcanzable: Bool { hayMovil }
     public private(set) var enviados: [(ruta: String, json: [String: Any])] = []
 
     public init(hayMovil: Bool = true) { self.hayMovil = hayMovil }

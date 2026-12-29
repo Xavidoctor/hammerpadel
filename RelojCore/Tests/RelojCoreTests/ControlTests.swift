@@ -8,6 +8,13 @@ final class ControlTests: XCTestCase {
         t.alRecibir?(try ejemplo(archivo))
     }
 
+    /// Un entreno en marcha mandado por 2train.
+    static let enMarcha: [String: Any] = [
+        "v": 1, "tipo": "estado", "estado": "en_marcha", "nombre": "Bandejas", "deporte": "padel",
+        "bolaEnSerie": 1, "bolasPorSerie": 1, "repeticion": 1, "repeticiones": 3,
+        "golpe": ["zona": "Media pista · revés", "efecto": "Slice", "velocidad": 5, "segundos": 3],
+    ]
+
     func testSinMovilVaEnDemo() {
         let c = ControlReloj(transporte: TransporteDePrueba(hayMovil: false))
         XCTAssertFalse(c.conMovil)
@@ -35,7 +42,8 @@ final class ControlTests: XCTestCase {
         XCTAssertEqual(t.enviados.first?.ruta, Protocolo.rutaHola)
         try movil(t, "catalogo.json")
         XCTAssertTrue(c.conMovil)
-        XCTAssertEqual(c.cola.count, 2, "Usa «Mi entreno» del móvil como cola de partida")
+        XCTAssertEqual(c.cola.count, 0, "El «Mi entreno» del ejemplo viene vacío")
+        c.anadirACola(c.catalogo.mias[0], minutos: nil)
         c.lanzar(c.catalogo.preparadas[0], minutos: 20)
         c.lanzarEntreno()
         let ordenes = t.enviados.filter { $0.ruta == Protocolo.rutaOrden }
@@ -48,7 +56,7 @@ final class ControlTests: XCTestCase {
         let t = TransporteDePrueba()
         let c = ControlReloj(transporte: t)
         try movil(t, "catalogo.json")
-        try movil(t, "estado.json")
+        t.recibir(Self.enMarcha)
         XCTAssertEqual(c.pantalla, .enCurso)
         XCTAssertEqual(c.estado.origen, .movil)
     }
@@ -58,12 +66,140 @@ final class ControlTests: XCTestCase {
         let t = TransporteDePrueba()
         let c = ControlReloj(transporte: t)
         try movil(t, "catalogo.json")
-        try movil(t, "estado.json")
+        t.recibir(Self.enMarcha)
         c.parar()
         XCTAssertEqual(t.enviados.last?.json["orden"] as? String, "pausar")
         XCTAssertEqual(c.pantalla, .confirmarParar)
         c.terminar()
         XCTAssertEqual(t.enviados.last?.json["orden"] as? String, "parar")
+    }
+
+    // Lo que no anuncia el 2train del móvil no se ofrece; en demo, solo lo que el demo sabe hacer.
+    func testFuncionesSegunLoQueAnuncia2train() throws {
+        let t = TransporteDePrueba()
+        let c = ControlReloj(transporte: t)
+        XCTAssertFalse(c.admite("vision_empezar"))
+        XCTAssertTrue(c.admite("disparo_unico"))
+        try movil(t, "catalogo.json")
+        XCTAssertTrue(c.admite("vision_empezar"))
+        t.recibir(["v": 1, "tipo": "catalogo", "ordenes": ["lanzar", "pausar"]])
+        XCTAssertFalse(c.admite("lanzar_partido"))
+        XCTAssertTrue(c.admite("pausar"))
+    }
+
+    func testEstadoDeLaConexion() throws {
+        let t = TransporteDePrueba(hayMovil: false)
+        let c = ControlReloj(transporte: t)
+        XCTAssertEqual(c.conexion, .buscando)
+        t.hayMovil = true
+        try movil(t, "catalogo.json")
+        XCTAssertEqual(c.conexion, .conectado)
+        try movil(t, "enlace.json")
+        XCTAssertEqual(c.conexion, .appCerrada)
+        try movil(t, "estado.json")
+        XCTAssertEqual(c.conexion, .conectado)
+        t.hayMovil = false
+        XCTAssertEqual(c.conexion, .sinConexion)
+        c.entrarEnDemo()
+        XCTAssertEqual(c.conexion, .demo)
+        XCTAssertFalse(c.conMovil)
+    }
+
+    func testVuelveElMovilYSaluda() {
+        let t = TransporteDePrueba(hayMovil: false)
+        let c = ControlReloj(transporte: t)
+        t.hayMovil = true
+        XCTAssertEqual(t.enviados.last?.ruta, Protocolo.rutaHola)
+        withExtendedLifetime(c) {}
+    }
+
+    func testElegirDeporteYLadoSeMandanAlMovil() throws {
+        let t = TransporteDePrueba()
+        let c = ControlReloj(transporte: t)
+        try movil(t, "catalogo.json")
+        c.ir(.elegirLado)
+        c.elegirLado(.derecha)
+        c.elegirDeporte(.tenis)
+        XCTAssertEqual(t.enviados.suffix(2).map { $0.json["orden"] as? String }, ["elegir_lado", "elegir_deporte"])
+        XCTAssertEqual(t.enviados.last?.json["deporte"] as? String, "tenis")
+        XCTAssertEqual(c.pantalla, .inicio)
+    }
+
+    // Una orden que 2train no pudo hacer se explica en el reloj.
+    func testConfirmacionFallidaDejaNota() throws {
+        let t = TransporteDePrueba()
+        var avisos: [Aviso] = []
+        let c = ControlReloj(transporte: t)
+        c.alAvisar = { avisos.append($0) }
+        try movil(t, "catalogo.json")
+        try movil(t, "confirmacion-sin-grabar.json")
+        XCTAssertEqual(c.nota, "Vision solo sigue la pelota: no hay vídeo que guardar.")
+        XCTAssertEqual(avisos, [.error])
+        try movil(t, "confirmacion-ok.json")
+        XCTAssertNil(c.nota)
+    }
+
+    func testFraseDelEntrenador() throws {
+        let t = TransporteDePrueba()
+        var dichas: [String] = []
+        var avisos: [Aviso] = []
+        let c = ControlReloj(transporte: t)
+        c.alHablar = { dichas.append($0.texto) }
+        c.alAvisar = { avisos.append($0) }
+        try movil(t, "voz.json")
+        XCTAssertEqual(dichas, ["Bien, más pronto la pala"])
+        XCTAssertEqual(avisos, [.voz(vibra: "corta")])
+        XCTAssertEqual(c.frase?.n, 12)
+        try movil(t, "voz-parar.json")
+        XCTAssertNil(c.frase)
+    }
+
+    // Partido real: un punto sin conexión se guarda y se reenvía (con el mismo id) al volver el móvil.
+    func testPuntoRealSinConexionSeReenvia() throws {
+        let t = TransporteDePrueba()
+        let c = ControlReloj(transporte: t)
+        c.usarReloj { 1767024000000 }
+        try movil(t, "catalogo.json")
+        t.recibir(["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                   "real": ["id": "pr-1", "equipos": ["Nosotros", "Ellos"], "n": 4]])
+        XCTAssertEqual(c.pantalla, .partidoReal, "El marcador se abre solo")
+        t.hayMovil = false
+        c.realPunto(1)
+        XCTAssertEqual(c.realPorEnviar.count, 1)
+        t.hayMovil = true
+        XCTAssertEqual(c.realPorEnviar.count, 0)
+        let punto = try XCTUnwrap(t.enviados.last { $0.json["orden"] as? String == "real_punto" })
+        XCTAssertEqual(punto.json["equipo"] as? Int, 1)
+        XCTAssertEqual(punto.json["id"] as? String, "p-" + String(Int64(1767024000000), radix: 16))
+        c.realDeshacer()
+        XCTAssertEqual(t.enviados.last?.json["n"] as? Int, 4)
+    }
+
+    func testResumenSeAbreYSeGuarda() throws {
+        let t = TransporteDePrueba()
+        let c = ControlReloj(transporte: t)
+        try movil(t, "catalogo.json")
+        try movil(t, "estado-con-resumen.json")
+        XCTAssertEqual(c.pantalla, .resumen)
+        c.guardarResumen()
+        XCTAssertEqual(t.enviados.last?.json["orden"] as? String, "resumen_guardar")
+        XCTAssertEqual(t.enviados.last?.json["modo"] as? String, "sustituir")
+        XCTAssertEqual(c.pantalla, .resumenGuardado(juntado: false))
+        try movil(t, "estado-con-resumen.json")
+        XCTAssertEqual(c.pantalla, .resumenGuardado(juntado: false), "El mismo resumen no se abre dos veces")
+    }
+
+    func testVisionGuardaJugadaConLosSegundosElegidos() throws {
+        let t = TransporteDePrueba()
+        let c = ControlReloj(transporte: t)
+        c.usarReloj { 1767024000000 }
+        try movil(t, "catalogo.json")
+        t.recibir(["v": 1, "tipo": "estado", "estado": "sin_entreno",
+                   "vision": ["estado": "grabando", "jugadaS": [15, 30, 60]]])
+        c.otrosSegundos()
+        c.guardarJugada()
+        XCTAssertEqual(t.enviados.last?.json["orden"] as? String, "vision_jugada")
+        XCTAssertEqual(t.enviados.last?.json["segundos"] as? Int, 60)
     }
 
     func testPararEnDemo() {

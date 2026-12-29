@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "tipo": "estado",
+  "estado": "sin_entreno",
+  "resumen": {
+    "id": "ses-1767020000000",
+    "series": 3,
+    "hechas": 2,
+    "sinAcabar": 1,
+    "bolas": 115,
+    "minutos": 40,
+    "hayProximo": false,
+    "guardable": true
+  }
+}

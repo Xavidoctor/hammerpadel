@@ -1,8 +1,11 @@
 {
   "v": 1,
   "tipo": "orden",
-  "orden": "disparo_unico",
   "seq": 9,
-  "efecto": "Cortado",
-  "velocidad": 6
+  "orden": "disparo_unico",
+  "efecto": "Topspin",
+  "velocidad": 5,
+  "deporte": "padel",
+  "x": 0.3,
+  "y": 0.8
 }

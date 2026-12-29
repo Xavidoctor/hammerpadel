@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "tipo": "confirmacion",
+  "seq": 21,
+  "orden": "vision_jugada",
+  "ok": false,
+  "motivo": "sin_grabar",
+  "mensaje": "Vision solo sigue la pelota: no hay vídeo que guardar."
+}

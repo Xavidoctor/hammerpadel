@@ -82,12 +82,15 @@ public struct Serie: Equatable {
     public var repeticiones: Int
     /// Minutos que se pueden elegir. Vacío: se usan las repeticiones.
     public var duraciones: [Int]
+    /// Tenis individuales: la serie no usa los pasillos.
+    public var sinPasillos: Bool
 
     public init(id: String, tipo: TipoSerie, nombre: String, deporte: Deporte, nivel: Nivel? = nil,
-                categoria: String? = nil, golpes: [Golpe], repeticiones: Int = 1, duraciones: [Int] = []) {
+                categoria: String? = nil, golpes: [Golpe], repeticiones: Int = 1, duraciones: [Int] = [],
+                sinPasillos: Bool = false) {
         self.id = id; self.tipo = tipo; self.nombre = nombre; self.deporte = deporte; self.nivel = nivel
         self.categoria = categoria; self.golpes = golpes; self.repeticiones = repeticiones
-        self.duraciones = duraciones
+        self.duraciones = duraciones; self.sinPasillos = sinPasillos
     }
 }
 
@@ -98,13 +101,46 @@ public struct EnCola: Equatable {
     public init(serieId: String, minutos: Int? = nil) { self.serieId = serieId; self.minutos = minutos }
 }
 
+/// Lado de la pista en pádel: todos los ejercicios van a ese lado.
+public enum Lado: String, CaseIterable {
+    case toda, derecha, reves
+    public var texto: String {
+        switch self {
+        case .toda: return "Toda la pista"
+        case .derecha: return "Derecha"
+        case .reves: return "Revés"
+        }
+    }
+    public static func desde(_ clave: String?) -> Lado { Lado(rawValue: clave ?? "") ?? .toda }
+}
+
+/// Opciones del modo partido contra la máquina que manda 2train.
+public struct OpcionesPartido: Equatable {
+    public var puntos: [Int]
+    public var pausaS: Int
+    /// El modo partido aún no se ha probado en pista con la máquina real.
+    public var sinComprobar: Bool
+    public init(puntos: [Int] = [5, 10, 15, 20], pausaS: Int = 15, sinComprobar: Bool = true) {
+        self.puntos = puntos; self.pausaS = pausaS; self.sinComprobar = sinComprobar
+    }
+}
+
 public struct Catalogo: Equatable {
     public var mias: [Serie]          // «Mis series»
     public var preparadas: [Serie]    // «Series preparadas»
     public var entreno: [EnCola]      // «Mi entreno» guardado en el móvil
-    public init(mias: [Serie] = [], preparadas: [Serie] = [], entreno: [EnCola] = []) {
-        self.mias = mias; self.preparadas = preparadas; self.entreno = entreno
+    /// Órdenes que entiende esta versión de 2train. nil = no lo dice (versión antigua): se supone todo.
+    public var ordenes: Set<String>?
+    public var deporte: Deporte?
+    public var lado: Lado?
+    public var partido: OpcionesPartido?
+    public init(mias: [Serie] = [], preparadas: [Serie] = [], entreno: [EnCola] = [], ordenes: Set<String>? = nil,
+                deporte: Deporte? = nil, lado: Lado? = nil, partido: OpcionesPartido? = nil) {
+        self.mias = mias; self.preparadas = preparadas; self.entreno = entreno; self.ordenes = ordenes
+        self.deporte = deporte; self.lado = lado; self.partido = partido
     }
+    /// ¿2train sabe hacer esta orden? Las pantallas que la necesitan se esconden si no.
+    public func admite(_ orden: String) -> Bool { ordenes?.contains(orden) ?? true }
     public func buscar(_ id: String) -> Serie? { (mias + preparadas).first { $0.id == id } }
 }
 
@@ -149,7 +185,155 @@ public struct EstadoSesion: Equatable {
     public var transcurridoS = 0
     public var restanteS = 0
     public var origen: Origen = .demo
+    /// Pausa entre series o jugadores (descanso, turno, recarga).
+    public var espera: Espera?
+    /// A quién le toca golpear (entrenos de varias personas).
+    public var jugador: String?
+    public var sinPasillos = false
+    public var lado: Lado = .toda
+    /// Modo partido contra la máquina.
+    public var partido: PartidoMaquina?
+    /// Partido real entre personas (marcador).
+    public var real: PartidoReal?
+    /// Estado de Hammer Vision en el móvil.
+    public var vision: EstadoVision?
+    /// Resumen de la sesión al terminar.
+    public var resumen: ResumenSesion?
     public init() {}
+}
+
+public struct Espera: Equatable {
+    public var tipo: String      // descanso, turno, recarga
+    public var segundos: Int
+    public init(tipo: String, segundos: Int) { self.tipo = tipo; self.segundos = segundos }
+    public var texto: String {
+        switch tipo {
+        case "turno": return "Cambio de jugador"
+        case "recarga": return "Recoger y rellenar"
+        default: return "Descanso"
+        }
+    }
+}
+
+/// Partido contra la máquina.
+public struct PartidoMaquina: Equatable {
+    public var punto = 1
+    public var total = 0
+    public var tu = 0
+    public var maquina = 0
+    /// Puntos jugados que aún hay que marcar (¿lo ganaste o lo perdiste?).
+    public var porMarcar = 0
+    /// Por qué la máquina retiene la bola (por ejemplo, Vision no responde). nil = no la retiene.
+    public var retenida: String?
+    public init() {}
+}
+
+/// Partido real entre personas: el reloj lleva el marcador y 2train lo guarda.
+public struct PartidoReal: Equatable {
+    public var id = ""
+    public var deporte: Deporte = .padel
+    public var equipos: [String] = []
+    public var sets: [[Int]] = []
+    public var juegos: [Int] = [0, 0]
+    public var puntos: [String] = ["0", "0"]
+    public var n = 0
+    public var terminado = false
+    public var fin = false
+    public var tieBreak: String?     // "normal" o "super"
+    public var saca: Int?
+    public var sacaNombre: String?
+    public var puntoOro = false
+    public var ganador: Int?
+    /// Equipo al que Hammer Vision propone dar el punto (0 o 1).
+    public var propuesta: Int?
+    public init() {}
+    public func nombre(_ equipo: Int) -> String {
+        equipo < equipos.count ? equipos[equipo] : (equipo == 0 ? "Equipo 1" : "Equipo 2")
+    }
+}
+
+public struct EstadoVision: Equatable {
+    public var estado = "parado"     // parado, grabando...
+    public var enPantalla = true
+    public var jugadas = 0
+    public var inicio: Int64?        // ms desde 1970, al empezar a grabar
+    public var bateria: Int?
+    public var cargando = false
+    public var libreMB: Int?
+    public var minutos: Int?         // minutos de grabación que quedan
+    public var termico: Int?
+    public var avisos: [String] = []
+    /// Vision solo sigue la pelota, sin grabar.
+    public var seguimiento = false
+    /// Duraciones posibles de una jugada guardada, en segundos.
+    public var jugadaS: [Int] = []
+    public var siguiendo = false
+    public init() {}
+    public var grabando: Bool { estado == "grabando" }
+}
+
+public struct ResumenSesion: Equatable {
+    public var id = ""
+    public var series = 0
+    public var hechas = 0
+    public var sinAcabar = 0
+    public var bolas = 0
+    public var minutos = 0
+    /// Ya hay un entreno guardado para la próxima: preguntar si sustituir o juntar.
+    public var hayProximo = false
+    public var guardable = true
+    public var aciertos: Int?
+    public var intentos: Int?
+    public init() {}
+}
+
+/// Respuesta del móvil a una orden.
+public struct Confirmacion: Equatable {
+    public var seq: Int
+    public var orden: String
+    public var ok: Bool
+    public var motivo: String?
+    public var mensaje: String
+}
+
+/// Frase del entrenador de voz para el reloj.
+public struct FraseVoz: Equatable {
+    public var n: Int
+    public var texto: String
+    public var vibra: String        // corta, doble, larga
+    public var hablar: Bool
+}
+
+/// Datos del reloj que 2train usa para decidir dónde suena el entrenador.
+public struct InfoReloj: Equatable {
+    public var vozDisponible: Bool
+    public var motor: String?
+    public var volumen: Double?     // 0 a 1
+    public var bateria: Int?
+    public init(vozDisponible: Bool, motor: String? = nil, volumen: Double? = nil, bateria: Int? = nil) {
+        self.vozDisponible = vozDisponible; self.motor = motor; self.volumen = volumen; self.bateria = bateria
+    }
+}
+
+/// Actividad física medida en el reloj (pasos, pulso, calorías) para 2train.
+public struct Actividad: Equatable {
+    public var id: String
+    public var inicio: Int64
+    public var fin: Int64
+    public var deporte: Deporte
+    public var minutos: Int
+    public var pasos: Int?
+    public var distanciaM: Int?
+    public var kcal: Int?
+    public var pulsoMedio: Int?
+    public var pulsoMax: Int?
+    public var sesionId: String?
+    public init(id: String, inicio: Int64, fin: Int64, deporte: Deporte, minutos: Int, pasos: Int? = nil,
+                distanciaM: Int? = nil, kcal: Int? = nil, pulsoMedio: Int? = nil, pulsoMax: Int? = nil, sesionId: String? = nil) {
+        self.id = id; self.inicio = inicio; self.fin = fin; self.deporte = deporte; self.minutos = minutos
+        self.pasos = pasos; self.distanciaM = distanciaM; self.kcal = kcal; self.pulsoMedio = pulsoMedio
+        self.pulsoMax = pulsoMax; self.sesionId = sesionId
+    }
 }
 
 /// Órdenes que el reloj manda al móvil (o al modo demo). Mismo vocabulario que Wear OS y la sesión compartida.
@@ -159,8 +343,21 @@ public enum Orden: Equatable {
     case pausar, seguir, parar, siguiente
     case ajustarVelocidad(cambio: Int)
     case ajustarRitmo(cambioS: Double)
-    case disparoUnico(efecto: String, velocidad: Int)
+    case disparoUnico(efecto: String, velocidad: Int, deporte: Deporte? = nil, x: Double? = nil, y: Double? = nil)
     case averia(mensaje: String, gravedad: String)
+    case lanzarPartido(deporte: Deporte, nivel: Nivel, lado: Lado, puntos: Int)
+    case marcarPunto(ganado: Bool)
+    case elegirDeporte(Deporte)
+    case elegirLado(Lado)
+    case realPunto(equipo: Int, id: String, t: Int64)
+    case realDeshacer(n: Int)
+    case realTerminar
+    case realPropuesta(accion: String)          // aceptar, corregir, descartar
+    case visionEmpezar, visionParar, visionSeguimiento
+    case visionJugada(id: String, t: Int64, segundos: Int)
+    case resumenGuardar(id: String, modo: String)   // sustituir, juntar
+    case resumenCerrar(id: String)
+    case actividad(Actividad)
 
     public var clave: String {
         switch self {
@@ -174,6 +371,21 @@ public enum Orden: Equatable {
         case .ajustarRitmo: return "ajustar_ritmo"
         case .disparoUnico: return "disparo_unico"
         case .averia: return "averia"
+        case .lanzarPartido: return "lanzar_partido"
+        case .marcarPunto: return "marcar_punto"
+        case .elegirDeporte: return "elegir_deporte"
+        case .elegirLado: return "elegir_lado"
+        case .realPunto: return "real_punto"
+        case .realDeshacer: return "real_deshacer"
+        case .realTerminar: return "real_terminar"
+        case .realPropuesta: return "real_propuesta"
+        case .visionEmpezar: return "vision_empezar"
+        case .visionParar: return "vision_parar"
+        case .visionSeguimiento: return "vision_seguimiento"
+        case .visionJugada: return "vision_jugada"
+        case .resumenGuardar: return "resumen_guardar"
+        case .resumenCerrar: return "resumen_cerrar"
+        case .actividad: return "actividad"
         }
     }
 }

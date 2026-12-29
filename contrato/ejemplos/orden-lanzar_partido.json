@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "tipo": "orden",
+  "seq": 11,
+  "orden": "lanzar_partido",
+  "deporte": "padel",
+  "nivel": "intermedio",
+  "lado": "toda",
+  "puntos": 10
+}

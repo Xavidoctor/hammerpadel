@@ -1,6 +1,6 @@
 {
   "v": 1,
   "tipo": "orden",
-  "orden": "seguir",
-  "seq": 4
+  "seq": 4,
+  "orden": "seguir"
 }

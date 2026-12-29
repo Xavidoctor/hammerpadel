@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "tipo": "info",
+  "voz": {
+    "disponible": true,
+    "motor": "com.samsung.SMT"
+  },
+  "volumen": 0.6,
+  "bateria": 72
+}

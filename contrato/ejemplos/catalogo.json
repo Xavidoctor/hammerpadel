@@ -4,22 +4,74 @@
   "mias": [
     {
       "id": "r-41",
-      "nombre": "Mi serie de fondo",
+      "nombre": "Bandejas",
       "deporte": "padel",
-      "repeticiones": 2,
+      "repeticiones": 3,
       "golpes": [
         {
-          "zona": "Fondo · revés",
-          "efecto": "Liftado",
-          "velocidad": 4,
-          "segundos": 3
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.3,
+          "y": 0.5
         }
       ]
     }
   ],
   "preparadas": [
     {
-      "id": "p-fondo-dr",
+      "id": "p-fondo-alterno~padel~iniciacion",
+      "nombre": "Derecha y revés de fondo",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.73
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-alterno~padel~intermedio",
       "nombre": "Derecha y revés de fondo",
       "deporte": "padel",
       "nivel": "intermedio",
@@ -38,24 +90,5339 @@
           "zona": "Fondo · derecha",
           "efecto": "Liftado",
           "velocidad": 4,
-          "segundos": 3
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
         },
         {
           "zona": "Fondo · revés",
           "efecto": "Liftado",
           "velocidad": 4,
-          "segundos": 3
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.73
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-alterno~padel~avanzado",
+      "nombre": "Derecha y revés de fondo",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.73
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-reves~padel~iniciacion",
+      "nombre": "Revés sólido",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.18,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-reves~padel~intermedio",
+      "nombre": "Revés sólido",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.18,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-reves~padel~avanzado",
+      "nombre": "Revés sólido",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.18,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-red-volea~padel~iniciacion",
+      "nombre": "Voleas en la red",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.83,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.17,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-red-volea~padel~intermedio",
+      "nombre": "Voleas en la red",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-red-volea~padel~avanzado",
+      "nombre": "Voleas en la red",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.83,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.17,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-transicion~padel~iniciacion",
+      "nombre": "Del fondo a la red",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-transicion~padel~intermedio",
+      "nombre": "Del fondo a la red",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-transicion~padel~avanzado",
+      "nombre": "Del fondo a la red",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-lado-a-lado~padel~iniciacion",
+      "nombre": "De lado a lado",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.85,
+          "y": 0.5
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.15,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.15,
+          "y": 0.73
+        }
+      ]
+    },
+    {
+      "id": "p-lado-a-lado~padel~intermedio",
+      "nombre": "De lado a lado",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.5
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.15,
+          "y": 0.73
+        }
+      ]
+    },
+    {
+      "id": "p-lado-a-lado~padel~avanzado",
+      "nombre": "De lado a lado",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.85,
+          "y": 0.5
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.15,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.73
+        }
+      ]
+    },
+    {
+      "id": "p-adelante-atras~padel~iniciacion",
+      "nombre": "Adelante y atrás",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 2,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-adelante-atras~padel~intermedio",
+      "nombre": "Adelante y atrás",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-adelante-atras~padel~avanzado",
+      "nombre": "Adelante y atrás",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-esquinas~padel~iniciacion",
+      "nombre": "Salidas de esquina",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.89,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-esquinas~padel~intermedio",
+      "nombre": "Salidas de esquina",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.89,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-esquinas~padel~avanzado",
+      "nombre": "Salidas de esquina",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-partido~padel~iniciacion",
+      "nombre": "Punto completo",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-partido~padel~intermedio",
+      "nombre": "Punto completo",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-partido~padel~avanzado",
+      "nombre": "Punto completo",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-largo~padel~iniciacion",
+      "nombre": "Peloteo largo de fondo",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-largo~padel~intermedio",
+      "nombre": "Peloteo largo de fondo",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-largo~padel~avanzado",
+      "nombre": "Peloteo largo de fondo",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-red-larga~padel~iniciacion",
+      "nombre": "Muro de voleas",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.83,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.17,
+          "y": 0.15
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-red-larga~padel~intermedio",
+      "nombre": "Muro de voleas",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.15
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-red-larga~padel~avanzado",
+      "nombre": "Muro de voleas",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.83,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.17,
+          "y": 0.15
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        }
+      ]
+    },
+    {
+      "id": "p-circuito~padel~iniciacion",
+      "nombre": "Circuito por toda la pista",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.15,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.85,
+          "y": 0.5
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.15,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.15,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 2,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-circuito~padel~intermedio",
+      "nombre": "Circuito por toda la pista",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.15,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.5
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.15,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-circuito~padel~avanzado",
+      "nombre": "Circuito por toda la pista",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.85,
+          "y": 0.5
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.15,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.73
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.73
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-paredes-largo~padel~iniciacion",
+      "nombre": "Esquinas sin parar",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-paredes-largo~padel~intermedio",
+      "nombre": "Esquinas sin parar",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-paredes-largo~padel~avanzado",
+      "nombre": "Esquinas sin parar",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.89
+        }
+      ]
+    },
+    {
+      "id": "p-partido-largo~padel~iniciacion",
+      "nombre": "Juego completo",
+      "deporte": "padel",
+      "nivel": "iniciacion",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 2,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-partido-largo~padel~intermedio",
+      "nombre": "Juego completo",
+      "deporte": "padel",
+      "nivel": "intermedio",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-partido-largo~padel~avanzado",
+      "nombre": "Juego completo",
+      "deporte": "padel",
+      "nivel": "avanzado",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.85
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.5
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.15
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.15
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.73
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.15
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.85
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.89
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.85
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-alterno~tenis~iniciacion",
+      "nombre": "Derecha y revés de fondo",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.67
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-alterno~tenis~intermedio",
+      "nombre": "Derecha y revés de fondo",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.67
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-alterno~tenis~avanzado",
+      "nombre": "Derecha y revés de fondo",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.67
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-reves~tenis~iniciacion",
+      "nombre": "Revés sólido",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.18,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-reves~tenis~intermedio",
+      "nombre": "Revés sólido",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.18,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-reves~tenis~avanzado",
+      "nombre": "Revés sólido",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.18,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-red-volea~tenis~iniciacion",
+      "nombre": "Voleas en la red",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.83,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.17,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-red-volea~tenis~intermedio",
+      "nombre": "Voleas en la red",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-red-volea~tenis~avanzado",
+      "nombre": "Voleas en la red",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.83,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.17,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-transicion~tenis~iniciacion",
+      "nombre": "Del fondo a la red",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-transicion~tenis~intermedio",
+      "nombre": "Del fondo a la red",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-transicion~tenis~avanzado",
+      "nombre": "Del fondo a la red",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-lado-a-lado~tenis~iniciacion",
+      "nombre": "De lado a lado",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.85,
+          "y": 0.38
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.15,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.15,
+          "y": 0.67
+        }
+      ]
+    },
+    {
+      "id": "p-lado-a-lado~tenis~intermedio",
+      "nombre": "De lado a lado",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.38
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.15,
+          "y": 0.67
+        }
+      ]
+    },
+    {
+      "id": "p-lado-a-lado~tenis~avanzado",
+      "nombre": "De lado a lado",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.85,
+          "y": 0.38
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.15,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.67
+        }
+      ]
+    },
+    {
+      "id": "p-adelante-atras~tenis~iniciacion",
+      "nombre": "Adelante y atrás",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 2,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-adelante-atras~tenis~intermedio",
+      "nombre": "Adelante y atrás",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-adelante-atras~tenis~avanzado",
+      "nombre": "Adelante y atrás",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-profundas~tenis~iniciacion",
+      "nombre": "Bolas profundas",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 4.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 4.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-profundas~tenis~intermedio",
+      "nombre": "Bolas profundas",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-profundas~tenis~avanzado",
+      "nombre": "Bolas profundas",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-partido~tenis~iniciacion",
+      "nombre": "Punto completo",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.9
+        }
+      ]
+    },
+    {
+      "id": "p-partido~tenis~intermedio",
+      "nombre": "Punto completo",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.9
+        }
+      ]
+    },
+    {
+      "id": "p-partido~tenis~avanzado",
+      "nombre": "Punto completo",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.9
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-largo~tenis~iniciacion",
+      "nombre": "Peloteo largo de fondo",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-largo~tenis~intermedio",
+      "nombre": "Peloteo largo de fondo",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-fondo-largo~tenis~avanzado",
+      "nombre": "Peloteo largo de fondo",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Fondo de pista",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-red-larga~tenis~iniciacion",
+      "nombre": "Muro de voleas",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.83,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.17,
+          "y": 0.11
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-red-larga~tenis~intermedio",
+      "nombre": "Muro de voleas",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.11
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-red-larga~tenis~avanzado",
+      "nombre": "Muro de voleas",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Volea y red",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.83,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.17,
+          "y": 0.11
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        }
+      ]
+    },
+    {
+      "id": "p-circuito~tenis~iniciacion",
+      "nombre": "Circuito por toda la pista",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.15,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.85,
+          "y": 0.38
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.15,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.15,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 2,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-circuito~tenis~intermedio",
+      "nombre": "Circuito por toda la pista",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.15,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.38
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.15,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-circuito~tenis~avanzado",
+      "nombre": "Circuito por toda la pista",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Movilidad",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.85,
+          "y": 0.38
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.15,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.38
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.15,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.85,
+          "y": 0.67
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-profundas-largo~tenis~iniciacion",
+      "nombre": "Defensa en el fondo",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 4.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 4.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 4.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 4.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-profundas-largo~tenis~intermedio",
+      "nombre": "Defensa en el fondo",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-profundas-largo~tenis~avanzado",
+      "nombre": "Defensa en el fondo",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Esquinas y paredes",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.77
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.17,
+          "y": 0.67
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-partido-largo~tenis~iniciacion",
+      "nombre": "Juego completo",
+      "deporte": "tenis",
+      "nivel": "iniciacion",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Sin efecto",
+          "velocidad": 3,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.38
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 2,
+          "segundos": 4,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 3,
+          "segundos": 4.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-partido-largo~tenis~intermedio",
+      "nombre": "Juego completo",
+      "deporte": "tenis",
+      "nivel": "intermedio",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Sin efecto",
+          "velocidad": 4,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.38
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 3,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 4,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 4,
+          "segundos": 3.5,
+          "x": 0.5,
+          "y": 0.77
+        }
+      ]
+    },
+    {
+      "id": "p-partido-largo~tenis~avanzado",
+      "nombre": "Juego completo",
+      "deporte": "tenis",
+      "nivel": "avanzado",
+      "categoria": "Como en un partido",
+      "duraciones": [
+        5,
+        10,
+        15,
+        20,
+        30,
+        45,
+        60
+      ],
+      "golpes": [
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.75,
+          "y": 0.77
+        },
+        {
+          "zona": "Media pista · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.25,
+          "y": 0.38
+        },
+        {
+          "zona": "Red · derecha",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.75,
+          "y": 0.11
+        },
+        {
+          "zona": "Red · revés",
+          "efecto": "Slice",
+          "velocidad": 5,
+          "segundos": 2,
+          "x": 0.25,
+          "y": 0.11
+        },
+        {
+          "zona": "Esquina · revés",
+          "efecto": "Liftado",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.11,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo · derecha",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.83,
+          "y": 0.67
+        },
+        {
+          "zona": "Media pista",
+          "efecto": "Sin efecto",
+          "velocidad": 5,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.38
+        },
+        {
+          "zona": "Red",
+          "efecto": "Slice",
+          "velocidad": 4,
+          "segundos": 2.5,
+          "x": 0.5,
+          "y": 0.11
+        },
+        {
+          "zona": "Fondo · revés",
+          "efecto": "Topspin",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.25,
+          "y": 0.77
+        },
+        {
+          "zona": "Esquina · derecha",
+          "efecto": "Topspin",
+          "velocidad": 6,
+          "segundos": 3.5,
+          "x": 0.89,
+          "y": 0.9
+        },
+        {
+          "zona": "Fondo",
+          "efecto": "Liftado",
+          "velocidad": 5,
+          "segundos": 3,
+          "x": 0.5,
+          "y": 0.77
         }
       ]
     }
   ],
-  "entreno": [
-    {
-      "id": "p-fondo-dr",
-      "minutos": 20
-    },
-    {
-      "id": "r-41"
-    }
-  ]
+  "entreno": [],
+  "ordenes": [
+    "lanzar",
+    "lanzar_entreno",
+    "pausar",
+    "seguir",
+    "parar",
+    "averia",
+    "siguiente",
+    "ajustar_velocidad",
+    "ajustar_ritmo",
+    "disparo_unico",
+    "lanzar_partido",
+    "marcar_punto",
+    "elegir_deporte",
+    "elegir_lado",
+    "real_punto",
+    "real_deshacer",
+    "real_terminar",
+    "real_propuesta",
+    "vision_empezar",
+    "vision_parar",
+    "vision_jugada",
+    "vision_seguimiento",
+    "resumen_guardar",
+    "resumen_cerrar",
+    "actividad"
+  ],
+  "deporte": "padel",
+  "lado": "toda",
+  "partido": {
+    "puntos": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "pausaS": 15,
+    "sinComprobar": true
+  }
 }
