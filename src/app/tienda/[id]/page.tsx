@@ -34,6 +34,8 @@ export default async function Articulo({ params }: { params: Promise<{ id: strin
           className="product-page__fotos galeria--tienda"
           etiqueta="Otras vistas del artículo"
           pie={a.fotos[0].orientativa ? "Imagen orientativa" : undefined}
+          modelo3d={a.modelo3d}
+          nombre={a.nombre}
           fotos={a.fotos.map((f, i) => ({ src: f.src, alt: f.alt, ancho: f.ancho, alto: f.alto, nombre: i === 0 ? "Vista principal" : "Otra vista" }))}
         />
         <div className="stack">
@@ -41,7 +43,7 @@ export default async function Articulo({ params }: { params: Promise<{ id: strin
           <h1 className="display display--md">{a.nombre}</h1>
           <p className="lede">{a.resumen}</p>
           <Price texto={a.precioTexto} envio={tienda.envio.texto} />
-          <BotonAnadir id={a.id} tallas={a.tallas} />
+          <BotonAnadir id={a.id} tallas={a.tallas} nombre={a.nombre} precioTexto={a.precioTexto} />
           <AvisoMuestra />
           <div className="prose">
             <h2>Descripción</h2>
