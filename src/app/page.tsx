@@ -24,7 +24,7 @@ export default function Inicio() {
       <section
         id="pista"
         className="act act--pista act--intro"
-        data-texto="b"
+        data-texto="a"
         data-sc-act="pin"
         data-sc-span="1.2"
         data-sc-drift="#0b0d10"
