@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 const sinJs = `
 .world [data-sc-act]{--sc-p:1!important}
 .pista__frame{--t:1!important}
-.act--intro .pista__copy,.act--intro .sc-scrim,.act--intro .pista__haze{opacity:1!important;animation:none!important}
+.act--intro .pista__copy,.act--intro .sc-scrim,.act--intro .pista__haze,.act--intro .intro__final{opacity:1!important;animation:none!important}
 [data-sc-cue],[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}
 .train__punch{position:relative!important;top:auto!important;padding-top:60vh}
 .train__lede{position:relative!important;top:auto!important;padding-top:var(--sc-8)}

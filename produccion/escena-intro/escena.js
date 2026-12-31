@@ -16,6 +16,8 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { crearMaquina } from "../escena-2/maquina2.js";
 import { materialPelota, texturaLogo } from "../escena-2/comun.js";
 import { texturaCesped, texturaMalla, texturaRed } from "../escena-2/escena.js";
@@ -53,7 +55,7 @@ export async function montar(canvas, w, h) {
   r.setSize(w, h, false);
   r.setPixelRatio(1);
   r.shadowMap.enabled = true;
-  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.shadowMap.type = THREE.VSMShadowMap; // sombras suaves (penumbra variable con el desenfoque)
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 0.9;
   r.outputColorSpace = THREE.SRGBColorSpace;
@@ -61,7 +63,7 @@ export async function montar(canvas, w, h) {
 
   const sc = new THREE.Scene();
   sc.background = new THREE.Color(0x020306);
-  sc.fog = new THREE.Fog(0x020306, 22, 50);
+  sc.fog = new THREE.FogExp2(0x03050b, 0.018); // bruma ligera: da profundidad y recoge la luz de los focos
   sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
 
   // ---------- pista (igual que la escena 2) ----------
@@ -124,9 +126,32 @@ export async function montar(canvas, w, h) {
     }
     const L = new THREE.SpotLight(0xf3f6ff, 0, 34, 1.0, 0.75, 1.5);
     L.position.set(x * 0.97, 6.5, z); L.target.position.set(-x * 0.2, 0, z + (z < 10 ? 1.5 : -1.5));
-    L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.0004; L.shadow.normalBias = 0.02; L.shadow.radius = 4;
+    L.castShadow = true; L.shadow.mapSize.set(2048, 2048); L.shadow.bias = -0.0002; L.shadow.normalBias = 0.01; L.shadow.radius = 9; L.shadow.blurSamples = 16;
     sc.add(L, L.target); gr.luces.push(L);
+    // haz volumétrico: cono aditivo que se desvanece a lo largo y por los bordes
+    const desde = L.position.clone(), hasta = L.target.position.clone();
+    const largo = desde.distanceTo(hasta) * 1.05;
+    const haz = new THREE.Mesh(new THREE.ConeGeometry(Math.tan(0.62) * largo, largo, 48, 1, true), new THREE.ShaderMaterial({
+      uniforms: { k: { value: 0 }, color: { value: new THREE.Color(0xdfe8ff) } },
+      vertexShader: `varying vec3 vN; varying vec3 vV; varying float vY;
+        void main() { vY = (position.y / ${largo.toFixed(3)}) + 0.5; vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float k; uniform vec3 color; varying vec3 vN; varying vec3 vV; varying float vY;
+        void main() { float borde = pow(abs(dot(normalize(vN), normalize(vV))), 2.2);
+          float largo = pow(vY, 1.6); gl_FragColor = vec4(color * k * 0.03 * borde * largo, 1.0); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+    }));
+    haz.position.copy(desde).add(hasta).multiplyScalar(0.5);
+    haz.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), hasta.clone().sub(desde).normalize());
+    haz.position.copy(desde).add(hasta.clone().sub(desde).normalize().multiplyScalar(largo / 2));
+    sc.add(haz); gr.haces = gr.haces || []; gr.haces.push(haz.material);
   });
+  // polvo en suspensión: solo se ve dentro de los haces (lo ilumina la luz que pasa)
+  const nPolvo = 500, posPolvo = new Float32Array(nPolvo * 3), rp = (() => { let a = 99; return () => ((a = (a * 16807) % 2147483647) / 2147483647); })();
+  for (let i = 0; i < nPolvo; i++) { posPolvo[i * 3] = (rp() - 0.5) * 10; posPolvo[i * 3 + 1] = rp() * 5.5; posPolvo[i * 3 + 2] = 1 + rp() * 16; }
+  const geoPolvo = new THREE.BufferGeometry(); geoPolvo.setAttribute("position", new THREE.BufferAttribute(posPolvo, 3));
+  const matPolvo = new THREE.PointsMaterial({ color: 0xdfe8ff, size: vertical ? 0.008 : 0.007, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const polvo = new THREE.Points(geoPolvo, matPolvo); sc.add(polvo);
 
   // ---------- máquina (logo como la real: solo HAMMER) ----------
   const logo = await texturaLogo(THREE, "/public/marca/hammer-logo.svg", "#c9ccd1", "");
@@ -139,6 +164,9 @@ export async function montar(canvas, w, h) {
   tenue.position.set(-0.9, 2.6, MAQ_Z - 1.4); tenue.target.position.set(0, 0.45, MAQ_Z); sc.add(tenue, tenue.target);
   const clave = new THREE.SpotLight(0xe8eeff, 0, 6, 0.6, 0.8, 1.5);
   clave.position.set(1.0, 2.0, MAQ_Z - 2.0); clave.target.position.set(0, 0.45, MAQ_Z); sc.add(clave, clave.target);
+  // contraluz: recorta la silueta de la máquina contra el fondo cuando ya hay luz
+  const contra = new THREE.SpotLight(0xcfdcff, 0, 7, 0.5, 0.7, 1.5);
+  contra.position.set(0.4, 2.3, MAQ_Z + 2.6); contra.target.position.set(0, 0.55, MAQ_Z); sc.add(contra, contra.target);
   // destello en la boca al lanzar
   const fogonazo = new THREE.PointLight(0xe6ff7a, 0, 1.6, 2); sc.add(fogonazo);
 
@@ -157,9 +185,31 @@ export async function montar(canvas, w, h) {
   const comp = new EffectComposer(r, rt);
   comp.setPixelRatio(1); comp.setSize(w, h);
   comp.addPass(new RenderPass(sc, cam));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.4, 0.5, 2.2);
+  // oclusión ambiental (rincones, bajo la máquina, entre las bolas)
+  const ao = new GTAOPass(sc, cam, w, h);
+  ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.4, thickness: 1.2, scale: 1, samples: 16 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+  ao.blendIntensity = 0.9;
+  comp.addPass(ao);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.55, 0.65, 1.6);
   comp.addPass(bloom);
   comp.addPass(new OutputPass());
+  // gradación de color: sombras frías, luces algo cálidas, contraste suave y viñeta
+  comp.addPass(new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, vin: { value: vertical ? 0.32 : 0.4 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float vin; varying vec2 vUv;
+      void main() {
+        vec3 c = texture2D(tDiffuse, vUv).rgb;
+        float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        c = mix(c, c * vec3(0.92, 1.0, 1.1), 1.0 - smoothstep(0.0, 0.45, l));     // sombras hacia azul
+        c = mix(c, c * vec3(1.05, 1.02, 0.95), smoothstep(0.5, 1.0, l));          // luces algo cálidas
+        c = (c - 0.5) * 1.06 + 0.5;                                               // contraste
+        c = mix(vec3(l), c, 1.08);                                                // saturación
+        vec2 d = vUv - 0.5; c *= 1.0 - vin * smoothstep(0.25, 0.85, length(d * vec2(1.0, 0.85)));
+        gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+      }`,
+  }));
 
   const salidaLocal = maq.userData.salida.clone();
   const tmp = new THREE.Vector3();
@@ -172,11 +222,15 @@ export async function montar(canvas, w, h) {
     for (const [gr, k] of [[grupos.fondo, kf], [grupos.delante, kd]]) {
       gr.leds.forEach((m) => { m.emissiveIntensity = 6 * k; });
       gr.luces.forEach((L) => { L.intensity = 46 * k; });
+      (gr.haces || []).forEach((m) => { m.uniforms.k.value = k; });
     }
+    matPolvo.opacity = 0.2 * Math.min(1, Math.max(kf, kd));
+    polvo.position.set(Math.sin(t * 0.3) * 0.08, t * 0.025, t * 0.04);
     const amb = Math.max(kf, kd) > 0 ? clamp((t - T.focosFondo) / 0.8) : 0;
     hemi.intensity = 0.005 + 0.2 * amb;
     sc.environmentIntensity = 0.008 + 0.14 * amb;
-    clave.intensity = 7 * clamp((t - T.focosDelante) / 0.5);
+    clave.intensity = 9 * clamp((t - T.focosDelante) / 0.5);
+    contra.intensity = 10 * clamp((t - T.focosFondo) / 0.6);
     tenue.intensity = 1.6 * (1 - 0.6 * amb);
 
     // giro de la máquina hacia la cámara, con peso: amago hacia atrás, pasa un poco y se asienta

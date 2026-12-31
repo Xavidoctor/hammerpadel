@@ -442,6 +442,9 @@ html.hp-static [data-sc-stagger] > * {
   html:not(.hp-static) .act--intro:not(.intro--texto) .pista__copy,
   html:not(.hp-static) .act--intro:not(.intro--texto) .sc-scrim,
   html:not(.hp-static) .act--intro:not(.intro--texto) .pista__haze { opacity: 0; animation: intro-seguro 0s 7s forwards; }
+  /* La foto final no se enseña antes de que empiece la intro (si no, se ve un instante
+     la pista encendida y luego se apaga). */
+  html:not(.hp-static) .act--intro:not(.intro--texto):not(.intro--fin) .intro__final { opacity: 0; animation: intro-seguro 0s 7s forwards; }
   .act--intro.intro--texto:not(.intro--saltada) .sc-scrim,
   .act--intro.intro--texto:not(.intro--saltada) .pista__haze { animation: intro-sube .9s ease-out both; }
   /* Tres formas de entrar el titular (data-texto en la sección; vista previa con ?texto=a|b|c). */
