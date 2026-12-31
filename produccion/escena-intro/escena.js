@@ -21,12 +21,15 @@ import { materialPelota, texturaLogo } from "../escena-2/comun.js";
 import { texturaCesped, texturaMalla, texturaRed } from "../escena-2/escena.js";
 
 /** Duración y momentos clave en segundos. IMPACTO lo usa la web para sacar el titular. */
-export const DURACION = 5;
+export const DURACION = 5.5;
 export const T = {
-  focosFondo: 0.55, focosDelante: 0.95,
-  giro0: 1.55, giro1: 2.6,
-  lanza: 2.8, IMPACTO: 3.25,
+  focosFondo: 0.5, focosDelante: 0.9,
+  giro0: 1.35, giro1: 2.55,
+  lanza: 2.75, IMPACTO: 3.55,
 };
+// Cámara: rodea la máquina desde un lado (ORBITA rad) hasta el frente mientras se
+// encienden los focos; después de la bola sigue derivando muy despacio.
+const ORBITA = 0.32;
 const MAQ_Z = 3.4;
 const R_BOLA = 0.0335;
 const YAW0 = -2.05;      // boca hacia la derecha de la pantalla y algo hacia la cámara (como en la foto)
@@ -160,6 +163,7 @@ export async function montar(canvas, w, h) {
 
   const salidaLocal = maq.userData.salida.clone();
   const tmp = new THREE.Vector3();
+  const EJE_Y = new THREE.Vector3(0, 1, 0);
 
   function fotograma(p) {
     const t = clamp(p) * DURACION;
@@ -175,18 +179,25 @@ export async function montar(canvas, w, h) {
     clave.intensity = 7 * clamp((t - T.focosDelante) / 0.5);
     tenue.intensity = 1.6 * (1 - 0.6 * amb);
 
-    // giro de la máquina hacia la cámara
-    const kg = suave5((t - T.giro0) / (T.giro1 - T.giro0));
-    maq.rotation.y = YAW0 + (YAW1 - YAW0) * kg;
+    // giro de la máquina hacia la cámara, con peso: amago hacia atrás, pasa un poco y se asienta
+    const ug = clamp((t - T.giro0) / (T.giro1 - T.giro0));
+    const amago = -0.06 * Math.sin(clamp(ug / 0.18) * Math.PI);
+    const pasa = 0.07 * Math.sin(clamp((ug - 0.7) / 0.3) * Math.PI) * (ug > 0.7 ? 1 : 0);
+    maq.rotation.y = YAW0 + (YAW1 - YAW0) * (suave5(ug) + pasa) + amago * (YAW1 - YAW0);
     // pequeño retroceso al disparar
     const tr = t - T.lanza;
     const retro = tr > 0 && tr < 0.35 ? Math.sin((tr / 0.35) * Math.PI) * Math.exp(-tr * 6) : 0;
     maq.position.z = MAQ_Z + 0.012 * retro;
 
-    // cámara: avance suave durante toda la intro
+    // cámara: avance suave + arco alrededor de la máquina (todo el encuadre gira en torno a ella)
     const kc = suave(t / DURACION);
     cam.position.lerpVectors(C0, C1, kc);
     tmp.lerpVectors(mira0, mira1, kc);
+    const ang = ORBITA * (1 - suave(t / T.giro1)) - 0.05 * suave((t - T.IMPACTO) / (DURACION - T.IMPACTO));
+    const piv = new THREE.Vector3(0, 0, MAQ_Z);
+    cam.position.sub(piv).applyAxisAngle(EJE_Y, ang).add(piv);
+    tmp.sub(piv).applyAxisAngle(EJE_Y, ang).add(piv);
+    cam.position.y -= 0.18 * (1 - suave(t / T.giro1)); // arranca más bajo y sube
     // tras el impacto, un temblor corto que se apaga
     const ti = t - T.IMPACTO;
     if (ti > 0) { const a = 0.012 * Math.exp(-ti * 7); cam.position.x += Math.sin(ti * 70) * a; cam.position.y += Math.cos(ti * 55) * a * 0.6; }
@@ -200,7 +211,7 @@ export async function montar(canvas, w, h) {
     fogonazo.intensity = tr > 0 ? 1.4 * Math.exp(-tr * 14) : 0;
     const dur = T.IMPACTO - T.lanza;
     if (tr > 0 && tr < dur) {
-      const u = tr / dur;
+      const u = 1 - Math.pow(1 - tr / dur, 1.8); // sale rápida y frena al llegar: cámara lenta antes del golpe
       const dest = cam.position.clone().add(new THREE.Vector3(0, -0.01, 0));
       const pos = o.clone().lerp(dest, u);
       pos.y += Math.sin(u * Math.PI) * 0.18; // arco ligero

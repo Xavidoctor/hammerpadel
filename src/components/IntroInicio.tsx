@@ -16,7 +16,7 @@ import { varianteVideo } from "./ScrollCraftStage";
  * - El logo y el menú, discretos durante la intro; con ?intro=sin-menu, ocultos
  *   hasta el impacto (para comparar las dos opciones).
  */
-const IMPACTO = 3.25; // segundos; igual que T.IMPACTO en produccion/escena-intro/escena.js
+const IMPACTO = 3.55; // segundos; igual que T.IMPACTO en produccion/escena-intro/escena.js
 const CLAVE = "hp-intro-vista";
 
 export function IntroInicio({ video, videoMovil, inicio, inicioMovil }: {
