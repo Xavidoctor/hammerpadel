@@ -34,7 +34,11 @@ export function IntroInicio({ video, videoMovil, inicio, inicioMovil }: {
     let vista = false;
     try { vista = sessionStorage.getItem(CLAVE) === "1"; } catch {}
     const ligero = html.classList.contains("hp-static") || localStorage.getItem("hp-sin-animacion") === "1";
-    const forzar = new URLSearchParams(location.search).get("intro"); // vista previa: ?intro=siempre | sin-menu
+    const params = new URLSearchParams(location.search);
+    const forzar = params.get("intro"); // vista previa: ?intro=siempre | sin-menu
+    // Forma de entrar el titular (vista previa para elegir): ?texto=a | b | c
+    const t = params.get("texto");
+    if (t && /^[abc]$/.test(t)) raiz.dataset.texto = t;
     const sinMenu = forzar === "sin-menu";
 
     const final = () => {
@@ -95,5 +99,31 @@ export function IntroInicio({ video, videoMovil, inicio, inicioMovil }: {
       <video ref={vid} className="intro__video" muted playsInline preload="auto" disablePictureInPicture />
       <span className="intro__destello" />
     </div>
+  );
+}
+
+/**
+ * Texto del titular troceado en palabras (y letras) para animarlo. Los lectores de
+ * pantalla y los buscadores leen el texto entero (sr-only); los trozos van ocultos.
+ */
+export function TextoAnimado({ texto, className, letras = false }: { texto: string; className: string; letras?: boolean }) {
+  let n = 0;
+  const palabras = texto.split(" ");
+  return (
+    <span className={className}>
+      <span className="sr-only">{texto}</span>
+      <span aria-hidden="true" className="ta">
+        {palabras.map((p, i) => (
+          <span key={i}>
+            <span className="ta__palabra" style={{ ["--p" as string]: i }}>
+              {letras
+                ? [...p].map((l, j) => <span key={j} className="ta__letra" style={{ ["--l" as string]: n++ }}>{l}</span>)
+                : <span className="ta__in">{p}</span>}
+            </span>
+            {i < palabras.length - 1 ? " " : null}
+          </span>
+        ))}
+      </span>
+    </span>
   );
 }

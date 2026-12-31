@@ -444,18 +444,53 @@ html.hp-static [data-sc-stagger] > * {
   html:not(.hp-static) .act--intro:not(.intro--texto) .pista__haze { opacity: 0; animation: intro-seguro 0s 7s forwards; }
   .act--intro.intro--texto:not(.intro--saltada) .sc-scrim,
   .act--intro.intro--texto:not(.intro--saltada) .pista__haze { animation: intro-sube .9s ease-out both; }
-  .act--intro.intro--texto:not(.intro--saltada) .hero-title__brand { animation: intro-marca .9s cubic-bezier(.16,1,.3,1) both; }
-  .act--intro.intro--texto:not(.intro--saltada) .hero-title__claim { animation: intro-sube .7s .25s cubic-bezier(.16,1,.3,1) both; }
-  .act--intro.intro--texto:not(.intro--saltada) .hero-sub { animation: intro-sube .7s .45s cubic-bezier(.16,1,.3,1) both; }
-  .act--intro.intro--texto:not(.intro--saltada) .cta-row,
-  .act--intro.intro--texto:not(.intro--saltada) .motion-toggle { animation: intro-sube .7s .6s cubic-bezier(.16,1,.3,1) both; }
+  /* Tres formas de entrar el titular (data-texto en la sección; vista previa con ?texto=a|b|c). */
+  .act--intro.intro--texto:not(.intro--saltada) :is(.hero-sub) { animation: intro-sube .7s .75s cubic-bezier(.16,1,.3,1) both; }
+  .act--intro.intro--texto:not(.intro--saltada) :is(.cta-row, .motion-toggle) { animation: intro-sube .7s .95s cubic-bezier(.16,1,.3,1) both; }
+
+  /* A · Impacto: el titular se abre en círculo desde donde golpea la bola y las letras
+     pasan del amarillo de la pelota al blanco. */
+  .act--intro[data-texto="a"].intro--texto:not(.intro--saltada) .hero-title { animation: ta-iris .9s cubic-bezier(.2,.8,.2,1) both; }
+  .act--intro[data-texto="a"].intro--texto:not(.intro--saltada) .ta__letra { animation: ta-golpe .9s calc(var(--l) * 18ms) cubic-bezier(.16,1,.3,1) both; }
+  .act--intro[data-texto="a"].intro--texto:not(.intro--saltada) .hero-title__claim .ta { animation: intro-sube .7s .4s cubic-bezier(.16,1,.3,1) both; }
+
+  /* B · Letra a letra: cada letra sube desde detrás de una línea invisible y la frase
+     entra palabra a palabra. */
+  .act--intro[data-texto="b"] .ta__palabra { overflow: clip; overflow-clip-margin: .06em; padding-bottom: .04em; }
+  .act--intro[data-texto="b"].intro--texto:not(.intro--saltada) .ta__letra { animation: ta-sube-letra .75s calc(var(--l) * 32ms) cubic-bezier(.16,1,.3,1) both; }
+  .act--intro[data-texto="b"].intro--texto:not(.intro--saltada) .hero-title__claim .ta__in { animation: ta-sube-letra .7s calc(.45s + var(--p) * 70ms) cubic-bezier(.16,1,.3,1) both; }
+
+  /* C · Barrido de luz: un foco recorre el titular de izquierda a derecha y lo deja
+     encendido, con un brillo amarillo que pasa por las letras. */
+  .act--intro[data-texto="c"].intro--texto:not(.intro--saltada) :is(.hero-title__brand, .hero-title__claim) .ta {
+    background: linear-gradient(100deg, var(--sc-ink) 0 42%, #fff 47%, var(--sc-accent) 50%, #fff 53%, var(--sc-ink) 58% 100%) 100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%); mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+    -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    animation: ta-barrido 1.1s cubic-bezier(.45,.05,.2,1) both;
+  }
+  .act--intro[data-texto="c"].intro--texto:not(.intro--saltada) .hero-title__claim .ta { animation-delay: .35s; animation-duration: .9s; }
+}
+.ta__palabra { display: inline-block; white-space: nowrap; }
+.ta__letra, .ta__in { display: inline-block; }
+@keyframes ta-iris {
+  0% { clip-path: circle(0% at 75% 45%); }
+  100% { clip-path: circle(150% at 75% 45%); }
+}
+@keyframes ta-golpe {
+  0% { opacity: 0; transform: scale(1.25); color: var(--sc-accent); filter: blur(6px); }
+  45% { opacity: 1; color: var(--sc-accent); filter: blur(0); }
+  100% { opacity: 1; transform: none; color: inherit; }
+}
+@keyframes ta-sube-letra {
+  0% { transform: translate3d(0, 105%, 0); }
+  100% { transform: none; }
+}
+@keyframes ta-barrido {
+  0% { background-position: 100% 0; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  100% { background-position: 0 0; -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
 @keyframes intro-seguro { to { opacity: 1; } }
-@keyframes intro-marca {
-  0% { opacity: 0; transform: translate3d(0, .35em, 0) scale(1.08); filter: blur(14px); letter-spacing: .08em; }
-  60% { filter: blur(0px); }
-  100% { opacity: 1; transform: none; filter: none; }
-}
 @keyframes intro-sube {
   0% { opacity: 0; transform: translate3d(0, 1.2rem, 0); }
   100% { opacity: 1; transform: none; }

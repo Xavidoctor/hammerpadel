@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AppMockup } from "@/components/AppMockup";
 import { ZonaRecogebolas } from "@/components/ZonaRecogebolas";
-import { IntroInicio } from "@/components/IntroInicio";
+import { IntroInicio, TextoAnimado } from "@/components/IntroInicio";
 import { EtiquetasMapa } from "@/components/EtiquetasMapa";
 import { ProductPhoto } from "@/components/ProductPhoto";
 import { ProductVideo } from "@/components/ProductVideo";
@@ -24,6 +24,7 @@ export default function Inicio() {
       <section
         id="pista"
         className="act act--pista act--intro"
+        data-texto="b"
         data-sc-act="pin"
         data-sc-span="1.2"
         data-sc-drift="#0b0d10"
@@ -41,8 +42,8 @@ export default function Inicio() {
           <div className="sc-scrim sc-scrim--lead only-wide" aria-hidden="true" />
           <div className="pista__copy">
             <h1 id="t-hero" className="hero-title">
-              <span className="hero-title__brand">Hammer Tech Sports</span>
-              <span className="hero-title__claim">Tu entrenamiento. Tu ritmo. Tu pista.</span>
+              <TextoAnimado className="hero-title__brand" texto="Hammer Tech Sports" letras />
+              <TextoAnimado className="hero-title__claim" texto="Tu entrenamiento. Tu ritmo. Tu pista." />
             </h1>
             <p className="hero-sub">
               Alquila la máquina lanzapelotas por {alquiler.precioTexto} la sesión de 90 minutos en{" "}
