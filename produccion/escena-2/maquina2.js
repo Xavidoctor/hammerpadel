@@ -16,18 +16,43 @@ export function crearMaquina(THREE, { logo } = {}) {
   g.name = "maquina";
 
   // ---------- materiales: plástico negro mate texturizado ----------
-  const grano = (m, k = 0.14) => {
+  // Grano del plástico texturizado: relieve fino calculado en el shader a partir de la
+  // posición en el objeto (normal mapping procedural, no "baila" al mover la cámara) y
+  // rugosidad que varía con el mismo ruido (PBR).
+  const grano = (m, k = 0.14, relieve = 1) => {
     m.onBeforeCompile = (s) => {
-      s.fragmentShader = s.fragmentShader.replace("#include <roughnessmap_fragment>",
-        `#include <roughnessmap_fragment>
-         float gr = fract(sin(dot(floor(vViewPosition.xy*1100.0), vec2(12.9898,78.233)))*43758.5453);
-         roughnessFactor = clamp(roughnessFactor + (gr-0.5)*${k.toFixed(2)}, 0.0, 1.0);`);
+      s.vertexShader = s.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vPO;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvPO = position;");
+      s.fragmentShader = s.fragmentShader
+        .replace("#include <common>", `#include <common>
+          varying vec3 vPO;
+          float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+          float vn(vec3 p) {
+            vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                       mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+          }
+          float grano(vec3 p) { return vn(p * 650.0) * 0.55 + vn(p * 1700.0) * 0.3 + vn(p * 90.0) * 0.15; }`)
+        .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+          float gr = grano(vPO);
+          roughnessFactor = clamp(roughnessFactor + (gr - 0.5) * ${k.toFixed(2)}, 0.0, 1.0);`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+          {
+            vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
+            float hg = grano(vPO) * ${(0.0009 * relieve).toFixed(5)};
+            float dhx = dFdx(hg), dhy = dFdy(hg);
+            vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
+            float det = dot(dpx, r1);
+            vec3 gradH = sign(det) * (dhx * r1 + dhy * r2);
+            normal = normalize(abs(det) * normal - gradH);
+          }`);
     };
     return m;
   };
   const plastico = grano(new THREE.MeshPhysicalMaterial({ color: 0x111214, roughness: 0.66, clearcoat: 0.15, clearcoatRoughness: 0.6, envMapIntensity: 1.8 }));
   const cuello = grano(new THREE.MeshPhysicalMaterial({ color: 0x0f1012, roughness: 0.4, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 2.2 }));
-  const goma = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.95 });
+  const goma = grano(new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.92 }), 0.1, 1.6);
   const metal = new THREE.MeshStandardMaterial({ color: 0xb7bcc2, roughness: 0.3, metalness: 0.95 });
   const negro = new THREE.MeshBasicMaterial({ color: 0x030304 });
   const interior = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, roughness: 0.9, side: THREE.DoubleSide });
