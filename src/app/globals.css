@@ -183,25 +183,25 @@ main { flex: 1; }
 .foot__blur { position: absolute; inset: 0; }
 .foot__blur--1 {
   backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 25%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 35%, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent 35%, #000 60%);
 }
 .foot__blur--2 {
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 20%, #000 55%);
-  mask-image: linear-gradient(to bottom, transparent 20%, #000 55%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 75%);
+  mask-image: linear-gradient(to bottom, transparent 50%, #000 75%);
 }
 .foot__blur--3 {
   backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000 80%);
-  mask-image: linear-gradient(to bottom, transparent 45%, #000 80%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000 90%);
+  mask-image: linear-gradient(to bottom, transparent 65%, #000 90%);
 }
 .foot__fade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, var(--sc-canvas) 100%); }
 
 /* Entrada suave del logo al llegar al pie (solo navegadores con scroll-driven animations). */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .foot__giant-logo { animation: foot-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .foot__giant-logo { animation: foot-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
   }
 }
 @keyframes foot-rise {
