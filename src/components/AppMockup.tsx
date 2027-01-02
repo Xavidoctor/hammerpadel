@@ -1,9 +1,9 @@
 import { app } from "@/content/app";
 
 /**
- * Maqueta de la app HammerPadel Control en dos móviles.
+ * Maqueta de la app 2train Hammer en dos móviles.
  * ILUSTRACIÓN: no hay capturas reales todavía. Solo enseña funciones confirmadas por Xavi
- * (Bluetooth con la máquina, entrenamientos preparados para 1 a 4 personas, personalizables,
+ * (Bluetooth con la máquina, series preparadas para 1 a 4 personas, «Mis series», «Mi entreno»,
  * se preparan antes de llegar a la pista). Sin batería, velocidades ni otros datos inventados.
  * Decorativa (aria-hidden): el texto real de la sección ya cuenta lo mismo.
  */
@@ -50,17 +50,17 @@ export function AppMockup({ className = "" }: { className?: string }) {
             </div>
             <p className="tel__nombre">Hammer X MAX</p>
             <p className="tel__estado"><span className="tel__punto" />Conectada por Bluetooth</p>
-            <p className="tel__boton tel__boton--borde">Elegir entrenamiento</p>
+            <p className="tel__boton tel__boton--borde">Empezar mi entreno</p>
           </div>
         </div>
 
-        {/* delante: entrenamientos preparados */}
+        {/* delante: series preparadas */}
         <div className="tel tel--delante">
           <div className="tel__pantalla">
             <Barra />
             <p className="tel__app">{app.nombre}</p>
             <p className="tel__con"><span className="tel__punto" />Hammer X MAX conectada</p>
-            <p className="tel__tit">Entrenamientos</p>
+            <p className="tel__tit">Series preparadas</p>
             <div className="tel__seg">
               <span>Individual</span>
               <span className="is-on">Grupo · hasta 4</span>
@@ -72,12 +72,12 @@ export function AppMockup({ className = "" }: { className?: string }) {
               ))}
             </div>
             <ul className="tel__lista">
-              <li className="is-on"><b>Derecha</b><span>Preparado</span></li>
-              <li><b>Revés</b><span>Preparado</span></li>
-              <li><b>Bandeja</b><span>Preparado</span></li>
-              <li className="tel__mio"><b>Mi entrenamiento</b><span>Personalizado</span></li>
+              <li className="is-on"><b>Derecha</b><span>Preparada</span></li>
+              <li><b>Revés</b><span>Preparada</span></li>
+              <li><b>Bandeja</b><span>Preparada</span></li>
+              <li className="tel__mio"><b>Mi serie</b><span>Mis series</span></li>
             </ul>
-            <p className="tel__boton">Lista para la pista</p>
+            <p className="tel__boton">Añadir a mi entreno</p>
           </div>
         </div>
       </div>

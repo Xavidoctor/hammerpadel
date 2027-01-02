@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Exportar modelos 3D de la tienda</title>
+<style>html, body { margin: 0; background: #15171b; } canvas { display: block; }</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { MODELOS_3D as PALAS } from "./modelos3d.js";
+import { MODELOS_3D_ACCESORIOS } from "./modelos3d-accesorios.js";
+const MODELOS_3D = { ...PALAS, ...MODELOS_3D_ACCESORIOS };
+
+window.ids = Object.keys(MODELOS_3D);
+window.exportar = async (id) => {
+  const obj = MODELOS_3D[id]();
+  const scene = new THREE.Scene(); scene.add(obj);
+  const glb = await new GLTFExporter().parseAsync(scene, { binary: true, maxTextureSize: 2048 });
+  const b = new Uint8Array(glb); let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+
+// vista previa del GLB ya exportado (misma luz que el visor de la web)
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(900, 900); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+window.previa = async (url, az, el, zoom = 1, objetivo = null) => {
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.9;
+  const key = new THREE.DirectionalLight("#fff", 2.2); key.position.set(-0.6, 1.2, 1); scene.add(key);
+  const rim = new THREE.DirectionalLight("#9fb4ff", 1.4); rim.position.set(1, 0.5, -1.2); scene.add(rim);
+  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
+  scene.add(g.scene);
+  const box = new THREE.Box3().setFromObject(g.scene), c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;
+  if (objetivo) c.set(...objetivo);
+  const cam = new THREE.PerspectiveCamera(28, 1, 0.005, 10);
+  const A = THREE.MathUtils.degToRad(az), E = THREE.MathUtils.degToRad(el);
+  cam.position.copy(c).add(new THREE.Vector3(Math.sin(A) * Math.cos(E), Math.sin(E), Math.cos(A) * Math.cos(E)).multiplyScalar(r / Math.sin(THREE.MathUtils.degToRad(14)) / zoom));
+  cam.lookAt(c);
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+window.listo = true;
+</script>
+</body>
+</html>

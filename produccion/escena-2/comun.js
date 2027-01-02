@@ -1,5 +1,5 @@
 // Utilidades compartidas por el visor y el render de la escena 2.
-export async function texturaLogo(THREE, url, color = "#c9ccd1") {
+export async function texturaLogo(THREE, url, color = "#c9ccd1", subtitulo = "PADEL") {
   const svg = await (await fetch(url)).text();
   const coloreado = svg.replace('fill="currentColor"', `fill="${color}"`);
   const img = new Image();
@@ -11,7 +11,7 @@ export async function texturaLogo(THREE, url, color = "#c9ccd1") {
   x.drawImage(img, 0, 0, W, W * img.height / img.width);
   x.fillStyle = color; x.font = "500 110px Arial, sans-serif"; x.textAlign = "center";
   x.letterSpacing = "30px";
-  x.fillText("PADEL", W / 2, H - 25);
+  if (subtitulo) x.fillText(subtitulo, W / 2, H - 25);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
@@ -46,7 +46,7 @@ export function materialPelota(THREE) {
       const costura = Math.max(0, Math.min(1, (0.045 - d) / 0.012));
       const ruido = rnd();
       const o = (j * W + i) * 4;
-      const r = 178 + ruido * 34, g = 212 + ruido * 26, bl = 18 + ruido * 26;
+      const r = 186 + ruido * 34, g = 226 + ruido * 26, bl = 12 + ruido * 22;
       img.data[o] = r + (245 - r) * costura; img.data[o + 1] = g + (245 - g) * costura; img.data[o + 2] = bl + (238 - bl) * costura; img.data[o + 3] = 255;
       const h = 150 + ruido * 105 - costura * 90;
       ib.data[o] = ib.data[o + 1] = ib.data[o + 2] = h; ib.data[o + 3] = 255;
@@ -58,7 +58,7 @@ export function materialPelota(THREE) {
   _fieltro = new THREE.MeshPhysicalMaterial({
     map, bumpMap: bump, bumpScale: 0.6, roughness: 0.95,
     sheen: 0.6, sheenColor: new THREE.Color(0xd4f03c), sheenRoughness: 0.6,
-    emissive: 0x2a3500, emissiveIntensity: 0.25,
+    emissive: 0x7a9a00, emissiveIntensity: 0.55,
   });
   return _fieltro;
 }
