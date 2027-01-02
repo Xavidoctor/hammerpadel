@@ -191,6 +191,8 @@ export async function montar(canvas, w, h) {
   // centro del rectángulo que abarca los pueblos (con Xàbia, la media quedaba desplazada)
   const caja = new THREE.Box3().setFromPoints(puntos);
   const centro = caja.getCenter(new THREE.Vector3()).setY(0);
+  // en vertical el mapa baja un poco (punto de mira al norte) para no quedar bajo el titular y la lista de pueblos
+  if (vertical) { centro.z -= 4000; centro.x -= 900; }
   const DIST0 = vertical ? 42000 : 25000;          // vista cenital: los ocho pueblos y la costa
   const final = vertical
     ? { t: new THREE.Vector3(-2.6, 0.2, 6.2), d: 6.2, e: 0.5, az: 0.9 }
