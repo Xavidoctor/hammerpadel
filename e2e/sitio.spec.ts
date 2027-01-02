@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PAGINAS = ["/", "/comprar", "/recogebolas", "/alquiler", "/alquiler/denia", "/alquiler/ondara", "/alquiler/la-xara", "/alquiler/pedreguer", "/alquiler/el-verger", "/alquiler/els-poblets", "/como-funciona", "/entrenamientos", "/clubes", "/soporte", "/contacto", "/legal", "/legal/aviso-legal", "/legal/privacidad", "/legal/cookies", "/legal/condiciones-alquiler", "/legal/condiciones-venta"];
+const PAGINAS = ["/", "/comprar", "/recogebolas", "/alquiler", "/alquiler/denia", "/alquiler/ondara", "/alquiler/la-xara", "/alquiler/pedreguer", "/alquiler/el-verger", "/alquiler/els-poblets", "/alquiler/gata-de-gorgos", "/alquiler/xabia", "/como-funciona", "/entrenamientos", "/clubes", "/soporte", "/contacto", "/legal", "/legal/aviso-legal", "/legal/privacidad", "/legal/cookies", "/legal/condiciones-alquiler", "/legal/condiciones-venta"];
 
 test.describe("páginas", () => {
   for (const ruta of PAGINAS) {
@@ -28,7 +28,7 @@ test.describe("precios confirmados", () => {
     expect(html).toContain("75 €");
     expect(html).toContain("32 €");
     expect(html).toContain("60 pelotas");
-    for (const l of ["Dénia", "Ondara", "La Xara", "Pedreguer", "El Verger", "Els Poblets"]) expect(html).toContain(l);
+    for (const l of ["Dénia", "Ondara", "La Xara", "Pedreguer", "El Verger", "Els Poblets", "Gata de Gorgos", "Xàbia"]) expect(html).toContain(l);
   });
 });
 
@@ -273,7 +273,7 @@ test.describe("menú: cierre automático", () => {
 });
 
 test.describe("alquiler por localidad", () => {
-  for (const [id, nombre] of [["denia", "Dénia"], ["ondara", "Ondara"], ["la-xara", "La Xara"], ["pedreguer", "Pedreguer"], ["el-verger", "El Verger"], ["els-poblets", "Els Poblets"]]) {
+  for (const [id, nombre] of [["denia", "Dénia"], ["ondara", "Ondara"], ["la-xara", "La Xara"], ["pedreguer", "Pedreguer"], ["el-verger", "El Verger"], ["els-poblets", "Els Poblets"], ["gata-de-gorgos", "Gata de Gorgos"], ["xabia", "Xàbia"]]) {
     test(`/alquiler/${id}: H1 propio, datos estructurados, enlace a reserva y noindex sin datos locales`, async ({ page }) => {
       await page.goto(`/alquiler/${id}`);
       await expect(page.locator("h1")).toContainText(nombre);
@@ -296,7 +296,7 @@ test.describe("alquiler por localidad", () => {
 
   test("/alquiler enlaza a todas las localidades", async ({ page }) => {
     await page.goto("/alquiler");
-    for (const nombre of ["Dénia", "Ondara", "La Xara", "Pedreguer", "El Verger", "Els Poblets"]) {
+    for (const nombre of ["Dénia", "Ondara", "La Xara", "Pedreguer", "El Verger", "Els Poblets", "Gata de Gorgos", "Xàbia"]) {
       await expect(page.getByRole("link", { name: `Alquiler de máquina de pádel y tenis en ${nombre}` })).toBeVisible();
     }
   });

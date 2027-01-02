@@ -51,6 +51,8 @@ export const AJUSTES: Ajustes = {
   // "deja y vuelve" (si le conviene, igualmente puede quedarse).
   // [CONFIRMADO] El Verger y Els Poblets: igual que Dénia y La Xara (según el
   // momento se quedan o se van), así que también "deja y vuelve".
+  // [PENDIENTE] Gata de Gorgos y Xàbia (2-1-2027): sin decidir; "deja y vuelve"
+  // por defecto. Trayectos con los mismos 10/20 min que el resto.
   modo: "deja_y_vuelve",
   modoPorLocalidad: { ondara: "se_queda", pedreguer: "se_queda" },
 };

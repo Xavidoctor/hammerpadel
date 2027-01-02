@@ -1,6 +1,6 @@
 // Escena 3 · Alquiler: «Elige tu pueblo, te la llevamos a tu pista».
-// 1) Vista cenital de un mapa oscuro de la Marina Alta: Pedreguer, Ondara, La Xara
-//    y Dénia se encienden una tras otra, unidas por una línea de ruta.
+// 1) Vista cenital de un mapa oscuro de la Marina Alta: los ocho pueblos (Gata de
+//    Gorgos y Xàbia desde el 2-1-2027) se encienden uno tras otro, unidas por una línea de ruta.
 // 2) La cámara baja como un dron sobre Dénia y el mapa se convierte en una pista
 //    iluminada.
 // 3) Entra rodando la Hammer X MAX y se coloca en la pista.
@@ -21,11 +21,13 @@ import { texturaCesped, texturaRed } from "../escena-2/escena.js";
 
 // Orden de encendido = orden de la ruta. Coordenadas aproximadas (centro urbano).
 export const PUEBLOS = [
-  { nombre: "Els Poblets", lon: 0.0221, lat: 38.8578, p: 0.04, lado: "der" },
-  { nombre: "El Verger", lon: 0.011, lat: 38.846, p: 0.08, lado: "izq" },
-  { nombre: "Ondara", lon: 0.0172, lat: 38.8281, p: 0.12, lado: "izq" },
-  { nombre: "Pedreguer", lon: 0.0342, lat: 38.7931, p: 0.16, lado: "der" },
-  { nombre: "La Xara", lon: 0.0727, lat: 38.8217, p: 0.2, lado: "abajo" },
+  { nombre: "Els Poblets", lon: 0.0221, lat: 38.8578, p: 0.03, lado: "der" },
+  { nombre: "El Verger", lon: 0.011, lat: 38.846, p: 0.06, lado: "izq" },
+  { nombre: "Ondara", lon: 0.0172, lat: 38.8281, p: 0.09, lado: "izq" },
+  { nombre: "Pedreguer", lon: 0.0342, lat: 38.7931, p: 0.12, lado: "izq" },
+  { nombre: "La Xara", lon: 0.0727, lat: 38.8217, p: 0.15, lado: "arriba" },
+  { nombre: "Gata de Gorgos", lon: 0.0856, lat: 38.7747, p: 0.18, lado: "abajo" },
+  { nombre: "Xàbia", lon: 0.1658, lat: 38.7895, p: 0.21, lado: "der", ladoHtml: "arriba" }, // en escritorio, a la derecha se cortaba
   { nombre: "Dénia", lon: 0.1057, lat: 38.8408, p: 0.24, lado: "der" },
 ];
 const ACENTO = 0xd7ff1e;
@@ -49,7 +51,7 @@ export async function montar(canvas, w, h) {
   const textoHtml = !vertical;
   // Escritorio: el mapa se desplaza a la derecha (desplazamiento de lente) para dejar libre
   // la columna del titular; el desplazamiento desaparece al bajar a la pista.
-  const DESPLAZA = vertical ? 0 : 0.08;
+  const DESPLAZA = vertical ? 0 : 0.17;
 
   const sc = new THREE.Scene();
   sc.background = new THREE.Color(0x05070c);
@@ -113,7 +115,7 @@ export async function montar(canvas, w, h) {
     const hs = new THREE.Sprite(hm); hs.position.set(pos.x, 80, pos.z); hs.renderOrder = 9; mapa.add(hs);
     const et = etiqueta(q.nombre); et.position.set(pos.x, 100, pos.z); mapa.add(et);
     // cada etiqueta a un lado para que no se pisen
-    if (q.lado === "izq") et.center.set(1.08, 0.5); else if (q.lado === "abajo") et.center.set(0.5, 1.25); else et.center.set(-0.08, 0.5);
+    if (q.lado === "izq") et.center.set(1.08, 0.5); else if (q.lado === "abajo") et.center.set(0.5, 1.25); else if (q.lado === "arriba") et.center.set(0.5, -0.35); else et.center.set(-0.08, 0.5);
     return { q, d, dm, hs, hm, et };
   });
 
@@ -186,8 +188,12 @@ export async function montar(canvas, w, h) {
 
   // ================= CÁMARA =================
   const cam = new THREE.PerspectiveCamera(vertical ? 58 : 42, w / h, 0.05, 300000);
-  const centro = puntos.reduce((a, b) => a.clone().add(b), new THREE.Vector3()).multiplyScalar(1 / puntos.length).setY(0);
-  const DIST0 = vertical ? 33000 : 21000;          // vista cenital: los cuatro pueblos y la costa
+  // centro del rectángulo que abarca los pueblos (con Xàbia, la media quedaba desplazada)
+  const caja = new THREE.Box3().setFromPoints(puntos);
+  const centro = caja.getCenter(new THREE.Vector3()).setY(0);
+  // en vertical el mapa baja un poco (punto de mira al norte) para no quedar bajo el titular y la lista de pueblos
+  if (vertical) { centro.z -= 4000; centro.x -= 900; }
+  const DIST0 = vertical ? 42000 : 27000;          // vista cenital: los ocho pueblos y la costa
   const final = vertical
     ? { t: new THREE.Vector3(-2.6, 0.2, 6.2), d: 6.2, e: 0.5, az: 0.9 }
     : { t: new THREE.Vector3(-1.4, 0.45, 3.6), d: 5.2, e: 0.3, az: 1.1 };
@@ -308,7 +314,7 @@ export async function montar(canvas, w, h) {
       mar: proyecta(marTxt, fm * 0.9, 0),
     };
   }
-  return { fotograma, pueblos: PUEBLOS.map((q) => ({ nombre: q.nombre, lado: q.lado })) };
+  return { fotograma, pueblos: PUEBLOS.map((q) => ({ nombre: q.nombre, lado: textoHtml ? q.ladoHtml ?? q.lado : q.lado })) };
 }
 
 function halotex(THREE) {
