@@ -22,6 +22,8 @@ export type Ajustes = {
   recogida: Minutos;
   trasladoMismaLocalidad: Minutos;
   trasladoEntreLocalidades: Minutos;
+  /** Trayecto entre pueblos más largo si sale de o llega a esta localidad (prevalece si es mayor). */
+  trasladoDesdeOHacia?: Partial<Record<string, Minutos>>;
   /** Margen mínimo entre el momento de reservar y el inicio de la sesión. */
   antelacionMinima: Minutos;
   /** Días que se muestran para reservar (hoy incluido). */
@@ -42,6 +44,7 @@ export const AJUSTES: Ajustes = {
   recogida: 3, // [CONFIRMADO] 3 min
   trasladoMismaLocalidad: 10, // [CONFIRMADO]
   trasladoEntreLocalidades: 20, // [CONFIRMADO]
+  trasladoDesdeOHacia: { xabia: 30 }, // [CONFIRMADO] Xavi 2-1-2027: 30 min desde o hacia Xàbia
   antelacionMinima: 6 * 60, // [CONFIRMADO] 6 h
   diasVista: 14, // [PROPUESTA]
   // [CONFIRMADO] Lunes a domingo: no hay días cerrados por defecto (los
@@ -52,7 +55,8 @@ export const AJUSTES: Ajustes = {
   // [CONFIRMADO] El Verger y Els Poblets: igual que Dénia y La Xara (según el
   // momento se quedan o se van), así que también "deja y vuelve".
   // [PENDIENTE] Gata de Gorgos y Xàbia (2-1-2027): sin decidir; "deja y vuelve"
-  // por defecto. Trayectos con los mismos 10/20 min que el resto.
+  // por defecto. Trayectos: 10 min dentro del pueblo y 20 entre pueblos, salvo
+  // desde o hacia Xàbia, que son 30 (Xavi, 2-1-2027).
   modo: "deja_y_vuelve",
   modoPorLocalidad: { ondara: "se_queda", pedreguer: "se_queda" },
 };
@@ -75,5 +79,7 @@ export const REPARTIDORES = [
 
 /** Minutos de trayecto de un repartidor entre dos localidades. */
 export function traslado(aj: Ajustes, desde: string, hasta: string): Minutos {
-  return desde === hasta ? aj.trasladoMismaLocalidad : aj.trasladoEntreLocalidades;
+  if (desde === hasta) return aj.trasladoMismaLocalidad;
+  const esp = aj.trasladoDesdeOHacia ?? {};
+  return Math.max(aj.trasladoEntreLocalidades, esp[desde] ?? 0, esp[hasta] ?? 0);
 }

@@ -14,6 +14,7 @@ Fase B programada: con `DATABASE_URL` configurada, las reservas se graban como *
 | Localidades | Pedreguer, Ondara, El Verger, Els Poblets, Gata de Gorgos, La Xara, Dénia y Xàbia (y urbanizaciones y pistas privadas) | Confirmado (Gata y Xàbia, 2-1-2027) |
 | Durante la sesión | se quedan en Ondara y Pedreguer; en Dénia y La Xara pueden irse y volver | Confirmado |
 | Durante la sesión en El Verger y Els Poblets | según el momento se quedan o se van: se cuenta como «deja y vuelve» | Confirmado |
+| Trayecto desde o hacia Xàbia | 30 min (el resto entre pueblos, 20) | Confirmado (2-1-2027) |
 | Durante la sesión en Gata de Gorgos y Xàbia | sin decidir: se cuenta como «deja y vuelve», texto neutro en la web | Pendiente |
 | Montaje / recogida | 3 / 3 min | Confirmado |
 | Antelación mínima | 6 h | Confirmado |
