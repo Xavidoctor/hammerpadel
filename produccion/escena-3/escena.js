@@ -27,7 +27,7 @@ export const PUEBLOS = [
   { nombre: "Pedreguer", lon: 0.0342, lat: 38.7931, p: 0.12, lado: "izq" },
   { nombre: "La Xara", lon: 0.0727, lat: 38.8217, p: 0.15, lado: "arriba" },
   { nombre: "Gata de Gorgos", lon: 0.0856, lat: 38.7747, p: 0.18, lado: "abajo" },
-  { nombre: "Xàbia", lon: 0.1658, lat: 38.7895, p: 0.21, lado: "der" },
+  { nombre: "Xàbia", lon: 0.1658, lat: 38.7895, p: 0.21, lado: "der", ladoHtml: "arriba" }, // en escritorio, a la derecha se cortaba
   { nombre: "Dénia", lon: 0.1057, lat: 38.8408, p: 0.24, lado: "der" },
 ];
 const ACENTO = 0xd7ff1e;
@@ -51,7 +51,7 @@ export async function montar(canvas, w, h) {
   const textoHtml = !vertical;
   // Escritorio: el mapa se desplaza a la derecha (desplazamiento de lente) para dejar libre
   // la columna del titular; el desplazamiento desaparece al bajar a la pista.
-  const DESPLAZA = vertical ? 0 : 0.08;
+  const DESPLAZA = vertical ? 0 : 0.17;
 
   const sc = new THREE.Scene();
   sc.background = new THREE.Color(0x05070c);
@@ -193,7 +193,7 @@ export async function montar(canvas, w, h) {
   const centro = caja.getCenter(new THREE.Vector3()).setY(0);
   // en vertical el mapa baja un poco (punto de mira al norte) para no quedar bajo el titular y la lista de pueblos
   if (vertical) { centro.z -= 4000; centro.x -= 900; }
-  const DIST0 = vertical ? 42000 : 25000;          // vista cenital: los ocho pueblos y la costa
+  const DIST0 = vertical ? 42000 : 27000;          // vista cenital: los ocho pueblos y la costa
   const final = vertical
     ? { t: new THREE.Vector3(-2.6, 0.2, 6.2), d: 6.2, e: 0.5, az: 0.9 }
     : { t: new THREE.Vector3(-1.4, 0.45, 3.6), d: 5.2, e: 0.3, az: 1.1 };
@@ -314,7 +314,7 @@ export async function montar(canvas, w, h) {
       mar: proyecta(marTxt, fm * 0.9, 0),
     };
   }
-  return { fotograma, pueblos: PUEBLOS.map((q) => ({ nombre: q.nombre, lado: q.lado })) };
+  return { fotograma, pueblos: PUEBLOS.map((q) => ({ nombre: q.nombre, lado: textoHtml ? q.ladoHtml ?? q.lado : q.lado })) };
 }
 
 function halotex(THREE) {
