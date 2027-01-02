@@ -684,6 +684,7 @@ html.hp-recogiendo, html.hp-recogiendo body { -webkit-user-select: none; user-se
 .mapa__pueblo--der { translate: 0.4em -50%; }
 .mapa__pueblo--izq { translate: calc(-100% - 0.4em) -50%; }
 .mapa__pueblo--abajo { translate: -50% 0.35em; }
+.mapa__pueblo--arriba { translate: -50% calc(-100% - 0.35em); }
 .mapa__pueblo--on { text-shadow: 0 0 18px rgb(214 255 0 / 0.35), 0 1px 10px rgb(0 0 0 / 0.55); }
 .mapa__mar { translate: -50% -50%; font-weight: 400; color: #4d6b93; text-shadow: none; }
 @media (max-aspect-ratio: 1/1) { .mapa__etiquetas { display: none; } }

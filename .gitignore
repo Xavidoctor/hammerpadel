@@ -14,3 +14,4 @@ playwright-report/
 
 # Netlify (carpeta local de netlify-cli)
 .netlify/
+render/

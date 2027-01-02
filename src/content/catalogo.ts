@@ -71,8 +71,10 @@ export const localidades = [
   { id: "el-verger", nombre: "El Verger" },
   { id: "ondara", nombre: "Ondara" },
   { id: "els-poblets", nombre: "Els Poblets" },
+  { id: "gata-de-gorgos", nombre: "Gata de Gorgos" },
   { id: "la-xara", nombre: "La Xara" },
   { id: "denia", nombre: "Dénia" },
+  { id: "xabia", nombre: "Xàbia" },
 ] as const;
 
 export type LocalidadId = (typeof localidades)[number]["id"];

@@ -6,7 +6,8 @@
  * inicio entre las 8:00 y las 20:30, de lunes a domingo, con 6 h de antelación
  * mínima, confirmadas a mano por el equipo, solo desde la web; se atienden
  * urbanizaciones y pistas privadas; 1 € por pelota perdida; al principio, pago
- * en efectivo en la sesión. El Verger y Els Poblets añadidos el 14-11-2026.
+ * en efectivo en la sesión. El Verger y Els Poblets añadidos el 14-11-2026;
+ * Gata de Gorgos y Xàbia, el 2-1-2027.
  * En Ondara y Pedreguer el equipo se queda cerca
  * durante la sesión.
  *
@@ -48,6 +49,8 @@ const keywords: Record<LocalidadId, string> = {
   pedreguer: "Alquiler de máquina lanzapelotas en Pedreguer",
   "el-verger": "Alquiler de máquina de pádel y tenis en El Verger",
   "els-poblets": "Alquiler de máquina de pádel y tenis en Els Poblets",
+  "gata-de-gorgos": "Alquiler de máquina de pádel y tenis en Gata de Gorgos",
+  xabia: "Alquiler de máquina de pádel y tenis en Xàbia",
 };
 
 const entregaCerca = "Montamos la máquina en unos minutos y nos quedamos cerca durante toda la sesión, por si necesitas algo. Al terminar, la recogemos.";
@@ -63,6 +66,10 @@ const entregas: Record<LocalidadId, string> = {
   // [CONFIRMADO] 14-11-2026: en El Verger y Els Poblets depende del momento.
   "el-verger": entregaSegun,
   "els-poblets": entregaSegun,
+  // [PENDIENTE] 2-1-2027: en Gata de Gorgos y Xàbia aún no se sabe si se quedan;
+  // texto neutro, como en El Verger.
+  "gata-de-gorgos": entregaSegun,
+  xabia: entregaSegun,
 };
 
 /** Datos locales verificados. Vacío hasta que Hammer Tech Sports los facilite. */
